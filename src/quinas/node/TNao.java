@@ -4,6 +4,7 @@ package quinas.node;
 
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class TNao extends Token
 {
     public TNao(String text)
@@ -18,6 +19,7 @@ public final class TNao extends Token
         setPos(pos);
     }
 
+    @Override
     public Object clone()
     {
       return new TNao(getText(), getLine(), getPos());

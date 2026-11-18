@@ -7,29 +7,29 @@ import quinas.node.*;
 
 public class AnalysisAdapter implements Analysis
 {
-    private Hashtable in;
-    private Hashtable out;
+    private Hashtable<Node,Object> in;
+    private Hashtable<Node,Object> out;
 
     public Object getIn(Node node)
     {
-        if(in == null)
+        if(this.in == null)
         {
             return null;
         }
 
-        return in.get(node);
+        return this.in.get(node);
     }
 
-    public void setIn(Node node, Object in)
+    public void setIn(Node node, Object o)
     {
         if(this.in == null)
         {
-            this.in = new Hashtable(1);
+            this.in = new Hashtable<Node,Object>(1);
         }
 
-        if(in != null)
+        if(o != null)
         {
-            this.in.put(node, in);
+            this.in.put(node, o);
         }
         else
         {
@@ -39,111 +39,42 @@ public class AnalysisAdapter implements Analysis
 
     public Object getOut(Node node)
     {
-        if(out == null)
+        if(this.out == null)
         {
             return null;
         }
 
-        return out.get(node);
+        return this.out.get(node);
     }
 
-    public void setOut(Node node, Object out)
+    public void setOut(Node node, Object o)
     {
         if(this.out == null)
         {
-            this.out = new Hashtable(1);
+            this.out = new Hashtable<Node,Object>(1);
         }
 
-        if(out != null)
+        if(o != null)
         {
-            this.out.put(node, out);
+            this.out.put(node, o);
         }
         else
         {
             this.out.remove(node);
         }
     }
+
     public void caseStart(Start node)
     {
         defaultCase(node);
     }
 
-    public void caseAExp(AExp node)
+    public void caseAPrograma(APrograma node)
     {
         defaultCase(node);
     }
 
-    public void caseAFuncaoInicialDefFuncao(AFuncaoInicialDefFuncao node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseAVazioDefFuncao(AVazioDefFuncao node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseACorpoFuncaoDefFuncao(ACorpoFuncaoDefFuncao node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseACorpoFuncao(ACorpoFuncao node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseADefAssinaturaFuncao(ADefAssinaturaFuncao node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseAIdFuncaoDefIdFuncao(AIdFuncaoDefIdFuncao node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseAFuncaoPrimeiraClasseDefIdFuncao(AFuncaoPrimeiraClasseDefIdFuncao node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseAComArgsChamadaFuncao(AComArgsChamadaFuncao node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseASemArgsChamadaFuncao(ASemArgsChamadaFuncao node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseAParamModeloDefParam(AParamModeloDefParam node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseASemArgsDefParam(ASemArgsDefParam node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseAVazioListaParam(AVazioListaParam node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseAElementosListaParam(AElementosListaParam node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseAPrimeiroArgElementosParam(APrimeiroArgElementosParam node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseAArgsSeguintesElementosParam(AArgsSeguintesElementosParam node)
+    public void caseADecFuncao(ADecFuncao node)
     {
         defaultCase(node);
     }
@@ -158,172 +89,112 @@ public class AnalysisAdapter implements Analysis
         defaultCase(node);
     }
 
-    public void caseADefExpressao(ADefExpressao node)
+    public void caseAAssinatura(AAssinatura node)
     {
         defaultCase(node);
     }
 
-    public void caseADefCorpoExpressao(ADefCorpoExpressao node)
+    public void caseATipoParametroAssinatura(ATipoParametroAssinatura node)
     {
         defaultCase(node);
     }
 
-    public void caseAOuOperadorOu(AOuOperadorOu node)
+    public void caseAAssinaturaParametroAssinatura(AAssinaturaParametroAssinatura node)
     {
         defaultCase(node);
     }
 
-    public void caseABaseOperadorOu(ABaseOperadorOu node)
+    public void caseAOuExp(AOuExp node)
     {
         defaultCase(node);
     }
 
-    public void caseAEOperadorE(AEOperadorE node)
+    public void caseAEExp(AEExp node)
     {
         defaultCase(node);
     }
 
-    public void caseABaseOperadorE(ABaseOperadorE node)
+    public void caseAMaiorQueExp(AMaiorQueExp node)
     {
         defaultCase(node);
     }
 
-    public void caseAMaiorQueOperadorRelacional(AMaiorQueOperadorRelacional node)
+    public void caseAMenorQueExp(AMenorQueExp node)
     {
         defaultCase(node);
     }
 
-    public void caseAMenorQueOperadorRelacional(AMenorQueOperadorRelacional node)
+    public void caseAIgualExp(AIgualExp node)
     {
         defaultCase(node);
     }
 
-    public void caseAIgualOperadorRelacional(AIgualOperadorRelacional node)
+    public void caseASomaExp(ASomaExp node)
     {
         defaultCase(node);
     }
 
-    public void caseABaseOperadorRelacional(ABaseOperadorRelacional node)
+    public void caseASubtracaoExp(ASubtracaoExp node)
     {
         defaultCase(node);
     }
 
-    public void caseASomaOperadorAditivo(ASomaOperadorAditivo node)
+    public void caseAMultiplicacaoExp(AMultiplicacaoExp node)
     {
         defaultCase(node);
     }
 
-    public void caseASubtracaoOperadorAditivo(ASubtracaoOperadorAditivo node)
+    public void caseADivisaoRealExp(ADivisaoRealExp node)
     {
         defaultCase(node);
     }
 
-    public void caseABaseOperadorAditivo(ABaseOperadorAditivo node)
+    public void caseADivisaoInteiraExp(ADivisaoInteiraExp node)
     {
         defaultCase(node);
     }
 
-    public void caseAMultiplicacaoOperadorMultiplicativo(AMultiplicacaoOperadorMultiplicativo node)
+    public void caseARestoExp(ARestoExp node)
     {
         defaultCase(node);
     }
 
-    public void caseADivisaoRealOperadorMultiplicativo(ADivisaoRealOperadorMultiplicativo node)
+    public void caseAPotenciaExp(APotenciaExp node)
     {
         defaultCase(node);
     }
 
-    public void caseADivisaoInteiraOperadorMultiplicativo(ADivisaoInteiraOperadorMultiplicativo node)
+    public void caseANegativoExp(ANegativoExp node)
     {
         defaultCase(node);
     }
 
-    public void caseARestoOperadorMultiplicativo(ARestoOperadorMultiplicativo node)
+    public void caseANegacaoExp(ANegacaoExp node)
     {
         defaultCase(node);
     }
 
-    public void caseABaseOperadorMultiplicativo(ABaseOperadorMultiplicativo node)
+    public void caseANumeroExp(ANumeroExp node)
     {
         defaultCase(node);
     }
 
-    public void caseAPotenciaExpPotencia(APotenciaExpPotencia node)
+    public void caseABooleanoExp(ABooleanoExp node)
     {
         defaultCase(node);
     }
 
-    public void caseABaseExpPotencia(ABaseExpPotencia node)
+    public void caseAIdExp(AIdExp node)
     {
         defaultCase(node);
     }
 
-    public void caseAOperadorNegativoOperadorUnario(AOperadorNegativoOperadorUnario node)
+    public void caseAIdconstExp(AIdconstExp node)
     {
         defaultCase(node);
     }
 
-    public void caseAOperadorNegacaoOperadorUnario(AOperadorNegacaoOperadorUnario node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseABaseOperadorUnario(ABaseOperadorUnario node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseANumeroTermoPrimario(ANumeroTermoPrimario node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseAIdTermoPrimario(AIdTermoPrimario node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseAIdConstTermoPrimario(AIdConstTermoPrimario node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseABlocoExpTermoPrimario(ABlocoExpTermoPrimario node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseAChamadaTermoPrimario(AChamadaTermoPrimario node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseAGuardaTermoPrimario(AGuardaTermoPrimario node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseAAgrupamentoTermoPrimario(AAgrupamentoTermoPrimario node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseASemArgsDefListaArgs(ASemArgsDefListaArgs node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseAArgUnicoDefListaArgs(AArgUnicoDefListaArgs node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseAArgSeguinteDefListaArgs(AArgSeguinteDefListaArgs node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseADefId(ADefId node)
+    public void caseAChamadaExp(AChamadaExp node)
     {
         defaultCase(node);
     }
@@ -333,22 +204,7 @@ public class AnalysisAdapter implements Analysis
         defaultCase(node);
     }
 
-    public void caseAComConstantesBlocoInterno(AComConstantesBlocoInterno node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseASemConstantesBlocoInterno(ASemConstantesBlocoInterno node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseADefGuarda(ADefGuarda node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseAGuardaExpressaoExpGuarda(AGuardaExpressaoExpGuarda node)
+    public void caseAGuardaExp(AGuardaExp node)
     {
         defaultCase(node);
     }
@@ -358,12 +214,17 @@ public class AnalysisAdapter implements Analysis
         defaultCase(node);
     }
 
-    public void caseAGuardaCasoPadraoExpGuarda(AGuardaCasoPadraoExpGuarda node)
+    public void caseADefConst(ADefConst node)
     {
         defaultCase(node);
     }
 
-    public void caseADefConst(ADefConst node)
+    public void caseAExpArg(AExpArg node)
+    {
+        defaultCase(node);
+    }
+
+    public void caseAIdfuncaoArg(AIdfuncaoArg node)
     {
         defaultCase(node);
     }
@@ -588,7 +449,8 @@ public class AnalysisAdapter implements Analysis
         defaultCase(node);
     }
 
-    public void defaultCase(Node node)
+    public void defaultCase(@SuppressWarnings("unused") Node node)
     {
+        // do nothing
     }
 }

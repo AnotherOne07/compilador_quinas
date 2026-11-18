@@ -4,6 +4,7 @@ package quinas.node;
 
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class TKwBooleano extends Token
 {
     public TKwBooleano()
@@ -18,6 +19,7 @@ public final class TKwBooleano extends Token
         setPos(pos);
     }
 
+    @Override
     public Object clone()
     {
       return new TKwBooleano(getLine(), getPos());
@@ -28,7 +30,8 @@ public final class TKwBooleano extends Token
         ((Analysis) sw).caseTKwBooleano(this);
     }
 
-    public void setText(String text)
+    @Override
+    public void setText(@SuppressWarnings("unused") String text)
     {
         throw new RuntimeException("Cannot change TKwBooleano text.");
     }

@@ -4,6 +4,7 @@ package quinas.node;
 
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class TKwNumero extends Token
 {
     public TKwNumero()
@@ -18,6 +19,7 @@ public final class TKwNumero extends Token
         setPos(pos);
     }
 
+    @Override
     public Object clone()
     {
       return new TKwNumero(getLine(), getPos());
@@ -28,7 +30,8 @@ public final class TKwNumero extends Token
         ((Analysis) sw).caseTKwNumero(this);
     }
 
-    public void setText(String text)
+    @Override
+    public void setText(@SuppressWarnings("unused") String text)
     {
         throw new RuntimeException("Cannot change TKwNumero text.");
     }

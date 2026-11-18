@@ -4,20 +4,22 @@ package quinas.node;
 
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class TDeclaracaoConstante extends Token
 {
     public TDeclaracaoConstante()
     {
-        super.setText("�");
+        super.setText("¨");
     }
 
     public TDeclaracaoConstante(int line, int pos)
     {
-        super.setText("�");
+        super.setText("¨");
         setLine(line);
         setPos(pos);
     }
 
+    @Override
     public Object clone()
     {
       return new TDeclaracaoConstante(getLine(), getPos());
@@ -28,7 +30,8 @@ public final class TDeclaracaoConstante extends Token
         ((Analysis) sw).caseTDeclaracaoConstante(this);
     }
 
-    public void setText(String text)
+    @Override
+    public void setText(@SuppressWarnings("unused") String text)
     {
         throw new RuntimeException("Cannot change TDeclaracaoConstante text.");
     }

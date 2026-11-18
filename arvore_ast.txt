@@ -1,0 +1,304 @@
+Start
+  | APrograma
+  |   | ADecFuncao
+  |   |   | ATipoNumeroDefTipo
+  |   |   |   | numero  (TKwNumero)
+  |   |   | ObterFatorVento  (TIdfuncao)
+  |   |   | ANumeroExp
+  |   |   |   | ANumeroRealNumero
+  |   |   |   |   | 1,05  (TNumeralReal)
+  |   | ADecFuncao
+  |   |   | ATipoNumeroDefTipo
+  |   |   |   | numero  (TKwNumero)
+  |   |   | AplicarCorrecaoVento  (TIdfuncao)
+  |   |   | ADefParamIdParametro
+  |   |   |   | ATipoNumeroDefTipo
+  |   |   |   |   | numero  (TKwNumero)
+  |   |   |   | alcance  (TId)
+  |   |   | ADefParamFuncaoParametro
+  |   |   |   | AAssinatura
+  |   |   |   |   | ATipoNumeroDefTipo
+  |   |   |   |   |   | numero  (TKwNumero)
+  |   |   |   |   | ProvedorVento  (TIdfuncao)
+  |   |   | AMultiplicacaoExp
+  |   |   |   | AIdExp
+  |   |   |   |   | alcance  (TId)
+  |   |   |   | AChamadaExp
+  |   |   |   |   | Logaritmo  (TIdfuncao)
+  |   |   |   |   | AExpArg
+  |   |   |   |   |   | ASomaExp
+  |   |   |   |   |   |   | AChamadaExp
+  |   |   |   |   |   |   |   | ProvedorVento  (TIdfuncao)
+  |   |   |   |   |   |   | ANumeroExp
+  |   |   |   |   |   |   |   | ANumeroRealNumero
+  |   |   |   |   |   |   |   |   | 9,0  (TNumeralReal)
+  |   | ADecFuncao
+  |   |   | ATipoNumeroDefTipo
+  |   |   |   | numero  (TKwNumero)
+  |   |   | ProcessarFator  (TIdfuncao)
+  |   |   | ADefParamIdParametro
+  |   |   |   | ATipoNumeroDefTipo
+  |   |   |   |   | numero  (TKwNumero)
+  |   |   |   | alc  (TId)
+  |   |   | ADefParamFuncaoParametro
+  |   |   |   | AAssinatura
+  |   |   |   |   | ATipoNumeroDefTipo
+  |   |   |   |   |   | numero  (TKwNumero)
+  |   |   |   |   | Transformar  (TIdfuncao)
+  |   |   |   |   | ATipoParametroAssinatura
+  |   |   |   |   |   | ATipoNumeroDefTipo
+  |   |   |   |   |   |   | numero  (TKwNumero)
+  |   |   |   |   | AAssinaturaParametroAssinatura
+  |   |   |   |   |   | AAssinatura
+  |   |   |   |   |   |   | ATipoNumeroDefTipo
+  |   |   |   |   |   |   |   | numero  (TKwNumero)
+  |   |   |   |   |   |   | Provedor  (TIdfuncao)
+  |   |   | AChamadaExp
+  |   |   |   | Transformar  (TIdfuncao)
+  |   |   |   | AExpArg
+  |   |   |   |   | AIdExp
+  |   |   |   |   |   | alc  (TId)
+  |   |   |   | AIdfuncaoArg
+  |   |   |   |   | ObterFatorVento  (TIdfuncao)
+  |   | ADecFuncao
+  |   |   | ATipoNumeroDefTipo
+  |   |   |   | numero  (TKwNumero)
+  |   |   | CalcularDistancia  (TIdfuncao)
+  |   |   | ADefParamIdParametro
+  |   |   |   | ATipoNumeroDefTipo
+  |   |   |   |   | numero  (TKwNumero)
+  |   |   |   | angulo  (TId)
+  |   |   | ADefParamIdParametro
+  |   |   |   | ATipoNumeroDefTipo
+  |   |   |   |   | numero  (TKwNumero)
+  |   |   |   | velocidade  (TId)
+  |   |   | ADivisaoRealExp
+  |   |   |   | AMultiplicacaoExp
+  |   |   |   |   | AMultiplicacaoExp
+  |   |   |   |   |   | AMultiplicacaoExp
+  |   |   |   |   |   |   | ANumeroExp
+  |   |   |   |   |   |   |   | ANumeroRealNumero
+  |   |   |   |   |   |   |   |   | 2,0  (TNumeralReal)
+  |   |   |   |   |   |   | APotenciaExp
+  |   |   |   |   |   |   |   | AIdExp
+  |   |   |   |   |   |   |   |   | velocidade  (TId)
+  |   |   |   |   |   |   |   | ANumeroExp
+  |   |   |   |   |   |   |   |   | ANumeroRealNumero
+  |   |   |   |   |   |   |   |   |   | 2,0  (TNumeralReal)
+  |   |   |   |   |   | AChamadaExp
+  |   |   |   |   |   |   | Cosseno  (TIdfuncao)
+  |   |   |   |   |   |   | AExpArg
+  |   |   |   |   |   |   |   | AIdExp
+  |   |   |   |   |   |   |   |   | angulo  (TId)
+  |   |   |   |   | AChamadaExp
+  |   |   |   |   |   | Seno  (TIdfuncao)
+  |   |   |   |   |   | AExpArg
+  |   |   |   |   |   |   | AIdExp
+  |   |   |   |   |   |   |   | angulo  (TId)
+  |   |   |   | ANumeroExp
+  |   |   |   |   | ANumeroRealNumero
+  |   |   |   |   |   | 9,78216  (TNumeralReal)
+  |   | ADecFuncao
+  |   |   | ATipoNumeroDefTipo
+  |   |   |   | numero  (TKwNumero)
+  |   |   | BuscaTernaria  (TIdfuncao)
+  |   |   | ADefParamIdParametro
+  |   |   |   | ATipoNumeroDefTipo
+  |   |   |   |   | numero  (TKwNumero)
+  |   |   |   | ini  (TId)
+  |   |   | ADefParamIdParametro
+  |   |   |   | ATipoNumeroDefTipo
+  |   |   |   |   | numero  (TKwNumero)
+  |   |   |   | fim  (TId)
+  |   |   | ADefParamIdParametro
+  |   |   |   | ATipoNumeroDefTipo
+  |   |   |   |   | numero  (TKwNumero)
+  |   |   |   | velocidade  (TId)
+  |   |   | ADefParamIdParametro
+  |   |   |   | ATipoNumeroDefTipo
+  |   |   |   |   | numero  (TKwNumero)
+  |   |   |   | passos  (TId)
+  |   |   | AGuardaExp
+  |   |   |   | AExpGuarda
+  |   |   |   |   | AOuExp
+  |   |   |   |   |   | AIgualExp
+  |   |   |   |   |   |   | AIdExp
+  |   |   |   |   |   |   |   | passos  (TId)
+  |   |   |   |   |   |   | ANumeroExp
+  |   |   |   |   |   |   |   | ANumeroInteiroNumero
+  |   |   |   |   |   |   |   |   | 0  (TNumeralInt)
+  |   |   |   |   |   | AEExp
+  |   |   |   |   |   |   | AMenorQueExp
+  |   |   |   |   |   |   |   | ASubtracaoExp
+  |   |   |   |   |   |   |   |   | AIdExp
+  |   |   |   |   |   |   |   |   |   | fim  (TId)
+  |   |   |   |   |   |   |   |   | AIdExp
+  |   |   |   |   |   |   |   |   |   | ini  (TId)
+  |   |   |   |   |   |   |   | ANumeroExp
+  |   |   |   |   |   |   |   |   | ANumeroRealNumero
+  |   |   |   |   |   |   |   |   |   | 0,000001  (TNumeralReal)
+  |   |   |   |   |   |   | ANegacaoExp
+  |   |   |   |   |   |   |   | AMaiorQueExp
+  |   |   |   |   |   |   |   |   | ANegativoExp
+  |   |   |   |   |   |   |   |   |   | AIdExp
+  |   |   |   |   |   |   |   |   |   |   | velocidade  (TId)
+  |   |   |   |   |   |   |   |   | ANumeroExp
+  |   |   |   |   |   |   |   |   |   | ANumeroRealNumero
+  |   |   |   |   |   |   |   |   |   |   | 0,0  (TNumeralReal)
+  |   |   |   |   | ADivisaoRealExp
+  |   |   |   |   |   | ASomaExp
+  |   |   |   |   |   |   | AIdExp
+  |   |   |   |   |   |   |   | ini  (TId)
+  |   |   |   |   |   |   | AIdExp
+  |   |   |   |   |   |   |   | fim  (TId)
+  |   |   |   |   |   | ANumeroExp
+  |   |   |   |   |   |   | ANumeroRealNumero
+  |   |   |   |   |   |   |   | 2,0  (TNumeralReal)
+  |   |   |   | ABlocoExp
+  |   |   |   |   | ADefConst
+  |   |   |   |   |   | ATipoNumeroDefTipo
+  |   |   |   |   |   |   | numero  (TKwNumero)
+  |   |   |   |   |   | PASSOSREDUZIDOS  (TIdconst)
+  |   |   |   |   |   | ADivisaoInteiraExp
+  |   |   |   |   |   |   | AIdExp
+  |   |   |   |   |   |   |   | passos  (TId)
+  |   |   |   |   |   |   | ANumeroExp
+  |   |   |   |   |   |   |   | ANumeroInteiroNumero
+  |   |   |   |   |   |   |   |   | 2  (TNumeralInt)
+  |   |   |   |   | ADefConst
+  |   |   |   |   |   | ATipoNumeroDefTipo
+  |   |   |   |   |   |   | numero  (TKwNumero)
+  |   |   |   |   |   | RESTOPASSOS  (TIdconst)
+  |   |   |   |   |   | ARestoExp
+  |   |   |   |   |   |   | AIdExp
+  |   |   |   |   |   |   |   | passos  (TId)
+  |   |   |   |   |   |   | ANumeroExp
+  |   |   |   |   |   |   |   | ANumeroInteiroNumero
+  |   |   |   |   |   |   |   |   | 2  (TNumeralInt)
+  |   |   |   |   | ADefConst
+  |   |   |   |   |   | ATipoNumeroDefTipo
+  |   |   |   |   |   |   | numero  (TKwNumero)
+  |   |   |   |   |   | MUM  (TIdconst)
+  |   |   |   |   |   | ASomaExp
+  |   |   |   |   |   |   | AIdExp
+  |   |   |   |   |   |   |   | ini  (TId)
+  |   |   |   |   |   |   | ADivisaoRealExp
+  |   |   |   |   |   |   |   | ASubtracaoExp
+  |   |   |   |   |   |   |   |   | AIdExp
+  |   |   |   |   |   |   |   |   |   | fim  (TId)
+  |   |   |   |   |   |   |   |   | AIdExp
+  |   |   |   |   |   |   |   |   |   | ini  (TId)
+  |   |   |   |   |   |   |   | ANumeroExp
+  |   |   |   |   |   |   |   |   | ANumeroRealNumero
+  |   |   |   |   |   |   |   |   |   | 3,0  (TNumeralReal)
+  |   |   |   |   | ADefConst
+  |   |   |   |   |   | ATipoNumeroDefTipo
+  |   |   |   |   |   |   | numero  (TKwNumero)
+  |   |   |   |   |   | MDOIS  (TIdconst)
+  |   |   |   |   |   | ASubtracaoExp
+  |   |   |   |   |   |   | AIdExp
+  |   |   |   |   |   |   |   | fim  (TId)
+  |   |   |   |   |   |   | ADivisaoRealExp
+  |   |   |   |   |   |   |   | ASubtracaoExp
+  |   |   |   |   |   |   |   |   | AIdExp
+  |   |   |   |   |   |   |   |   |   | fim  (TId)
+  |   |   |   |   |   |   |   |   | AIdExp
+  |   |   |   |   |   |   |   |   |   | ini  (TId)
+  |   |   |   |   |   |   |   | ANumeroExp
+  |   |   |   |   |   |   |   |   | ANumeroRealNumero
+  |   |   |   |   |   |   |   |   |   | 3,0  (TNumeralReal)
+  |   |   |   |   | ADefConst
+  |   |   |   |   |   | ATipoNumeroDefTipo
+  |   |   |   |   |   |   | numero  (TKwNumero)
+  |   |   |   |   |   | DISTUM  (TIdconst)
+  |   |   |   |   |   | AChamadaExp
+  |   |   |   |   |   |   | ProcessarFator  (TIdfuncao)
+  |   |   |   |   |   |   | AExpArg
+  |   |   |   |   |   |   |   | AChamadaExp
+  |   |   |   |   |   |   |   |   | CalcularDistancia  (TIdfuncao)
+  |   |   |   |   |   |   |   |   | AExpArg
+  |   |   |   |   |   |   |   |   |   | AIdconstExp
+  |   |   |   |   |   |   |   |   |   |   | MUM  (TIdconst)
+  |   |   |   |   |   |   |   |   | AExpArg
+  |   |   |   |   |   |   |   |   |   | AIdExp
+  |   |   |   |   |   |   |   |   |   |   | velocidade  (TId)
+  |   |   |   |   |   |   | AIdfuncaoArg
+  |   |   |   |   |   |   |   | AplicarCorrecaoVento  (TIdfuncao)
+  |   |   |   |   | ADefConst
+  |   |   |   |   |   | ATipoNumeroDefTipo
+  |   |   |   |   |   |   | numero  (TKwNumero)
+  |   |   |   |   |   | DISTDOIS  (TIdconst)
+  |   |   |   |   |   | AChamadaExp
+  |   |   |   |   |   |   | ProcessarFator  (TIdfuncao)
+  |   |   |   |   |   |   | AExpArg
+  |   |   |   |   |   |   |   | AChamadaExp
+  |   |   |   |   |   |   |   |   | CalcularDistancia  (TIdfuncao)
+  |   |   |   |   |   |   |   |   | AExpArg
+  |   |   |   |   |   |   |   |   |   | AIdconstExp
+  |   |   |   |   |   |   |   |   |   |   | MDOIS  (TIdconst)
+  |   |   |   |   |   |   |   |   | AExpArg
+  |   |   |   |   |   |   |   |   |   | AIdExp
+  |   |   |   |   |   |   |   |   |   |   | velocidade  (TId)
+  |   |   |   |   |   |   | AIdfuncaoArg
+  |   |   |   |   |   |   |   | AplicarCorrecaoVento  (TIdfuncao)
+  |   |   |   |   | AGuardaExp
+  |   |   |   |   |   | AExpGuarda
+  |   |   |   |   |   |   | AMenorQueExp
+  |   |   |   |   |   |   |   | AIdconstExp
+  |   |   |   |   |   |   |   |   | DISTUM  (TIdconst)
+  |   |   |   |   |   |   |   | AIdconstExp
+  |   |   |   |   |   |   |   |   | DISTDOIS  (TIdconst)
+  |   |   |   |   |   |   | AChamadaExp
+  |   |   |   |   |   |   |   | BuscaTernaria  (TIdfuncao)
+  |   |   |   |   |   |   |   | AExpArg
+  |   |   |   |   |   |   |   |   | AIdconstExp
+  |   |   |   |   |   |   |   |   |   | MUM  (TIdconst)
+  |   |   |   |   |   |   |   | AExpArg
+  |   |   |   |   |   |   |   |   | AIdExp
+  |   |   |   |   |   |   |   |   |   | fim  (TId)
+  |   |   |   |   |   |   |   | AExpArg
+  |   |   |   |   |   |   |   |   | AIdExp
+  |   |   |   |   |   |   |   |   |   | velocidade  (TId)
+  |   |   |   |   |   |   |   | AExpArg
+  |   |   |   |   |   |   |   |   | ASomaExp
+  |   |   |   |   |   |   |   |   |   | AIdconstExp
+  |   |   |   |   |   |   |   |   |   |   | PASSOSREDUZIDOS  (TIdconst)
+  |   |   |   |   |   |   |   |   |   | AIdconstExp
+  |   |   |   |   |   |   |   |   |   |   | RESTOPASSOS  (TIdconst)
+  |   |   |   |   |   | AChamadaExp
+  |   |   |   |   |   |   | BuscaTernaria  (TIdfuncao)
+  |   |   |   |   |   |   | AExpArg
+  |   |   |   |   |   |   |   | AIdExp
+  |   |   |   |   |   |   |   |   | ini  (TId)
+  |   |   |   |   |   |   | AExpArg
+  |   |   |   |   |   |   |   | AIdconstExp
+  |   |   |   |   |   |   |   |   | MDOIS  (TIdconst)
+  |   |   |   |   |   |   | AExpArg
+  |   |   |   |   |   |   |   | AIdExp
+  |   |   |   |   |   |   |   |   | velocidade  (TId)
+  |   |   |   |   |   |   | AExpArg
+  |   |   |   |   |   |   |   | AIdconstExp
+  |   |   |   |   |   |   |   |   | PASSOSREDUZIDOS  (TIdconst)
+  |   | ADecFuncao
+  |   |   | ++  (TInicio)
+  |   |   | ATipoNumeroDefTipo
+  |   |   |   | numero  (TKwNumero)
+  |   |   | Principal  (TIdfuncao)
+  |   |   | AChamadaExp
+  |   |   |   | BuscaTernaria  (TIdfuncao)
+  |   |   |   | AExpArg
+  |   |   |   |   | ANumeroExp
+  |   |   |   |   |   | ANumeroRealNumero
+  |   |   |   |   |   |   | 0,0  (TNumeralReal)
+  |   |   |   | AExpArg
+  |   |   |   |   | ANumeroExp
+  |   |   |   |   |   | ANumeroRealNumero
+  |   |   |   |   |   |   | 1,571  (TNumeralReal)
+  |   |   |   | AExpArg
+  |   |   |   |   | ANumeroExp
+  |   |   |   |   |   | ANumeroRealNumero
+  |   |   |   |   |   |   | 30,0  (TNumeralReal)
+  |   |   |   | AExpArg
+  |   |   |   |   | ANumeroExp
+  |   |   |   |   |   | ANumeroInteiroNumero
+  |   |   |   |   |   |   | 20  (TNumeralInt)
