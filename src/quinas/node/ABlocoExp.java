@@ -5,34 +5,32 @@ package quinas.node;
 import java.util.*;
 import quinas.analysis.*;
 
-@SuppressWarnings("nls")
 public final class ABlocoExp extends PExp
 {
-    private final LinkedList<PDefConst> _constantes_ = new LinkedList<PDefConst>();
+    private final LinkedList _constantes_ = new TypedLinkedList(new Constantes_Cast());
     private PExp _corpo_;
 
     public ABlocoExp()
     {
-        // Constructor
     }
 
     public ABlocoExp(
-        @SuppressWarnings("hiding") List<PDefConst> _constantes_,
-        @SuppressWarnings("hiding") PExp _corpo_)
+        List _constantes_,
+        PExp _corpo_)
     {
-        // Constructor
-        setConstantes(_constantes_);
+        {
+            this._constantes_.clear();
+            this._constantes_.addAll(_constantes_);
+        }
 
         setCorpo(_corpo_);
 
     }
-
-    @Override
     public Object clone()
     {
         return new ABlocoExp(
-            cloneList(this._constantes_),
-            cloneNode(this._corpo_));
+            cloneList(_constantes_),
+            (PExp) cloneNode(_corpo_));
     }
 
     public void apply(Switch sw)
@@ -40,36 +38,27 @@ public final class ABlocoExp extends PExp
         ((Analysis) sw).caseABlocoExp(this);
     }
 
-    public LinkedList<PDefConst> getConstantes()
+    public LinkedList getConstantes()
     {
-        return this._constantes_;
+        return _constantes_;
     }
 
-    public void setConstantes(List<PDefConst> list)
+    public void setConstantes(List list)
     {
-        this._constantes_.clear();
-        this._constantes_.addAll(list);
-        for(PDefConst e : list)
-        {
-            if(e.parent() != null)
-            {
-                e.parent().removeChild(e);
-            }
-
-            e.parent(this);
-        }
+        _constantes_.clear();
+        _constantes_.addAll(list);
     }
 
     public PExp getCorpo()
     {
-        return this._corpo_;
+        return _corpo_;
     }
 
     public void setCorpo(PExp node)
     {
-        if(this._corpo_ != null)
+        if(_corpo_ != null)
         {
-            this._corpo_.parent(null);
+            _corpo_.parent(null);
         }
 
         if(node != null)
@@ -82,47 +71,40 @@ public final class ABlocoExp extends PExp
             node.parent(this);
         }
 
-        this._corpo_ = node;
+        _corpo_ = node;
     }
 
-    @Override
     public String toString()
     {
         return ""
-            + toString(this._constantes_)
-            + toString(this._corpo_);
+            + toString(_constantes_)
+            + toString(_corpo_);
     }
 
-    @Override
-    void removeChild(@SuppressWarnings("unused") Node child)
+    void removeChild(Node child)
     {
-        // Remove child
-        if(this._constantes_.remove(child))
+        if(_constantes_.remove(child))
         {
             return;
         }
 
-        if(this._corpo_ == child)
+        if(_corpo_ == child)
         {
-            this._corpo_ = null;
+            _corpo_ = null;
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 
-    @Override
-    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
+    void replaceChild(Node oldChild, Node newChild)
     {
-        // Replace child
-        for(ListIterator<PDefConst> i = this._constantes_.listIterator(); i.hasNext();)
+        for(ListIterator i = _constantes_.listIterator(); i.hasNext();)
         {
             if(i.next() == oldChild)
             {
                 if(newChild != null)
                 {
-                    i.set((PDefConst) newChild);
-                    newChild.parent(this);
+                    i.set(newChild);
                     oldChild.parent(null);
                     return;
                 }
@@ -133,12 +115,33 @@ public final class ABlocoExp extends PExp
             }
         }
 
-        if(this._corpo_ == oldChild)
+        if(_corpo_ == oldChild)
         {
             setCorpo((PExp) newChild);
             return;
         }
 
-        throw new RuntimeException("Not a child.");
+    }
+
+    private class Constantes_Cast implements Cast
+    {
+        public Object cast(Object o)
+        {
+            PDefConst node = (PDefConst) o;
+
+            if((node.parent() != null) &&
+                (node.parent() != ABlocoExp.this))
+            {
+                node.parent().removeChild(node);
+            }
+
+            if((node.parent() == null) ||
+                (node.parent() != ABlocoExp.this))
+            {
+                node.parent(ABlocoExp.this);
+            }
+
+            return node;
+        }
     }
 }

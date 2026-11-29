@@ -4,5 +4,4 @@ package quinas.node;
 
 public abstract class PPrograma extends Node
 {
-    // Empty body
 }

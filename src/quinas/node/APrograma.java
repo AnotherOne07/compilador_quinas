@@ -5,29 +5,27 @@ package quinas.node;
 import java.util.*;
 import quinas.analysis.*;
 
-@SuppressWarnings("nls")
 public final class APrograma extends PPrograma
 {
-    private final LinkedList<PDecFuncao> _decFuncao_ = new LinkedList<PDecFuncao>();
+    private final LinkedList _decFuncao_ = new TypedLinkedList(new DecFuncao_Cast());
 
     public APrograma()
     {
-        // Constructor
     }
 
     public APrograma(
-        @SuppressWarnings("hiding") List<PDecFuncao> _decFuncao_)
+        List _decFuncao_)
     {
-        // Constructor
-        setDecFuncao(_decFuncao_);
+        {
+            this._decFuncao_.clear();
+            this._decFuncao_.addAll(_decFuncao_);
+        }
 
     }
-
-    @Override
     public Object clone()
     {
         return new APrograma(
-            cloneList(this._decFuncao_));
+            cloneList(_decFuncao_));
     }
 
     public void apply(Switch sw)
@@ -35,57 +33,41 @@ public final class APrograma extends PPrograma
         ((Analysis) sw).caseAPrograma(this);
     }
 
-    public LinkedList<PDecFuncao> getDecFuncao()
+    public LinkedList getDecFuncao()
     {
-        return this._decFuncao_;
+        return _decFuncao_;
     }
 
-    public void setDecFuncao(List<PDecFuncao> list)
+    public void setDecFuncao(List list)
     {
-        this._decFuncao_.clear();
-        this._decFuncao_.addAll(list);
-        for(PDecFuncao e : list)
-        {
-            if(e.parent() != null)
-            {
-                e.parent().removeChild(e);
-            }
-
-            e.parent(this);
-        }
+        _decFuncao_.clear();
+        _decFuncao_.addAll(list);
     }
 
-    @Override
     public String toString()
     {
         return ""
-            + toString(this._decFuncao_);
+            + toString(_decFuncao_);
     }
 
-    @Override
-    void removeChild(@SuppressWarnings("unused") Node child)
+    void removeChild(Node child)
     {
-        // Remove child
-        if(this._decFuncao_.remove(child))
+        if(_decFuncao_.remove(child))
         {
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 
-    @Override
-    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
+    void replaceChild(Node oldChild, Node newChild)
     {
-        // Replace child
-        for(ListIterator<PDecFuncao> i = this._decFuncao_.listIterator(); i.hasNext();)
+        for(ListIterator i = _decFuncao_.listIterator(); i.hasNext();)
         {
             if(i.next() == oldChild)
             {
                 if(newChild != null)
                 {
-                    i.set((PDecFuncao) newChild);
-                    newChild.parent(this);
+                    i.set(newChild);
                     oldChild.parent(null);
                     return;
                 }
@@ -96,6 +78,27 @@ public final class APrograma extends PPrograma
             }
         }
 
-        throw new RuntimeException("Not a child.");
+    }
+
+    private class DecFuncao_Cast implements Cast
+    {
+        public Object cast(Object o)
+        {
+            PDecFuncao node = (PDecFuncao) o;
+
+            if((node.parent() != null) &&
+                (node.parent() != APrograma.this))
+            {
+                node.parent().removeChild(node);
+            }
+
+            if((node.parent() == null) ||
+                (node.parent() != APrograma.this))
+            {
+                node.parent(APrograma.this);
+            }
+
+            return node;
+        }
     }
 }

@@ -2,31 +2,27 @@
 
 package quinas.node;
 
+import java.util.*;
 import quinas.analysis.*;
 
-@SuppressWarnings("nls")
 public final class ATipoNumeroDefTipo extends PDefTipo
 {
     private TKwNumero _kwNumero_;
 
     public ATipoNumeroDefTipo()
     {
-        // Constructor
     }
 
     public ATipoNumeroDefTipo(
-        @SuppressWarnings("hiding") TKwNumero _kwNumero_)
+        TKwNumero _kwNumero_)
     {
-        // Constructor
         setKwNumero(_kwNumero_);
 
     }
-
-    @Override
     public Object clone()
     {
         return new ATipoNumeroDefTipo(
-            cloneNode(this._kwNumero_));
+            (TKwNumero) cloneNode(_kwNumero_));
     }
 
     public void apply(Switch sw)
@@ -36,14 +32,14 @@ public final class ATipoNumeroDefTipo extends PDefTipo
 
     public TKwNumero getKwNumero()
     {
-        return this._kwNumero_;
+        return _kwNumero_;
     }
 
     public void setKwNumero(TKwNumero node)
     {
-        if(this._kwNumero_ != null)
+        if(_kwNumero_ != null)
         {
-            this._kwNumero_.parent(null);
+            _kwNumero_.parent(null);
         }
 
         if(node != null)
@@ -56,39 +52,32 @@ public final class ATipoNumeroDefTipo extends PDefTipo
             node.parent(this);
         }
 
-        this._kwNumero_ = node;
+        _kwNumero_ = node;
     }
 
-    @Override
     public String toString()
     {
         return ""
-            + toString(this._kwNumero_);
+            + toString(_kwNumero_);
     }
 
-    @Override
-    void removeChild(@SuppressWarnings("unused") Node child)
+    void removeChild(Node child)
     {
-        // Remove child
-        if(this._kwNumero_ == child)
+        if(_kwNumero_ == child)
         {
-            this._kwNumero_ = null;
+            _kwNumero_ = null;
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 
-    @Override
-    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
+    void replaceChild(Node oldChild, Node newChild)
     {
-        // Replace child
-        if(this._kwNumero_ == oldChild)
+        if(_kwNumero_ == oldChild)
         {
             setKwNumero((TKwNumero) newChild);
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 }

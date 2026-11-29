@@ -4,5 +4,4 @@ package quinas.node;
 
 public abstract class PAssinatura extends Node
 {
-    // Empty body
 }

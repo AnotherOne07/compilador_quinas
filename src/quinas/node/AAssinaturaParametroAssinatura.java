@@ -2,31 +2,27 @@
 
 package quinas.node;
 
+import java.util.*;
 import quinas.analysis.*;
 
-@SuppressWarnings("nls")
 public final class AAssinaturaParametroAssinatura extends PParametroAssinatura
 {
     private PAssinatura _assinatura_;
 
     public AAssinaturaParametroAssinatura()
     {
-        // Constructor
     }
 
     public AAssinaturaParametroAssinatura(
-        @SuppressWarnings("hiding") PAssinatura _assinatura_)
+        PAssinatura _assinatura_)
     {
-        // Constructor
         setAssinatura(_assinatura_);
 
     }
-
-    @Override
     public Object clone()
     {
         return new AAssinaturaParametroAssinatura(
-            cloneNode(this._assinatura_));
+            (PAssinatura) cloneNode(_assinatura_));
     }
 
     public void apply(Switch sw)
@@ -36,14 +32,14 @@ public final class AAssinaturaParametroAssinatura extends PParametroAssinatura
 
     public PAssinatura getAssinatura()
     {
-        return this._assinatura_;
+        return _assinatura_;
     }
 
     public void setAssinatura(PAssinatura node)
     {
-        if(this._assinatura_ != null)
+        if(_assinatura_ != null)
         {
-            this._assinatura_.parent(null);
+            _assinatura_.parent(null);
         }
 
         if(node != null)
@@ -56,39 +52,32 @@ public final class AAssinaturaParametroAssinatura extends PParametroAssinatura
             node.parent(this);
         }
 
-        this._assinatura_ = node;
+        _assinatura_ = node;
     }
 
-    @Override
     public String toString()
     {
         return ""
-            + toString(this._assinatura_);
+            + toString(_assinatura_);
     }
 
-    @Override
-    void removeChild(@SuppressWarnings("unused") Node child)
+    void removeChild(Node child)
     {
-        // Remove child
-        if(this._assinatura_ == child)
+        if(_assinatura_ == child)
         {
-            this._assinatura_ = null;
+            _assinatura_ = null;
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 
-    @Override
-    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
+    void replaceChild(Node oldChild, Node newChild)
     {
-        // Replace child
-        if(this._assinatura_ == oldChild)
+        if(_assinatura_ == oldChild)
         {
             setAssinatura((PAssinatura) newChild);
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 }

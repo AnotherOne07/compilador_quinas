@@ -1,0 +1,275 @@
+Package quinas;
+
+Helpers
+    digito = ['0' .. '9'];
+    digito_binario = ['0' .. '1'];
+    minuscula = ['a' .. 'z'];
+    maiuscula = ['A' .. 'Z'];
+    letra = minuscula | maiuscula;
+    cr = 13;
+    lf = 10;
+    rc = 13;
+ 	nl = 10;
+    caractere = [0 .. 0xFFFF]; /* usando a tabela ascii estendida para cobrir acentuação */
+    sem_quebra = [caractere - [cr + lf]]; /* cr e lf são caracteres de quebra de linha */
+    sem_hifen = [caractere - '-'];
+    sem_barra = [caractere - '/'];
+
+States
+    inicio_linha, corpo_linha;
+
+Tokens
+    /* Palavras reservadas e literais booleanos */
+    {inicio_linha->corpo_linha, corpo_linha} kw_numero = 'numero';
+    {inicio_linha->corpo_linha, corpo_linha} kw_booleano = 'booleano';
+    {inicio_linha->corpo_linha, corpo_linha} lit_v = 'V';
+    {inicio_linha->corpo_linha, corpo_linha} lit_f = 'F';
+
+    /* Numerais */
+    {inicio_linha->corpo_linha, corpo_linha} numeral_real = digito+ ',' digito+;
+    {inicio_linha->corpo_linha, corpo_linha} numeral_int = digito+ | '0b' digito_binario+;
+
+    /* Operadores e pontuação */
+    {inicio_linha->corpo_linha, corpo_linha} inicio = '++';
+    {inicio_linha->corpo_linha, corpo_linha} soma = '+';
+    {inicio_linha->corpo_linha, corpo_linha} subtracao = '-';
+    {inicio_linha->corpo_linha, corpo_linha} multiplicacao = '.';
+    {inicio_linha->corpo_linha, corpo_linha} divisao_inteira = '//';
+    {inicio_linha->corpo_linha, corpo_linha} divisao_real = '/';
+    {inicio_linha->corpo_linha, corpo_linha} resto = 92;
+    {inicio_linha->corpo_linha, corpo_linha} potencia = 180;
+    {inicio_linha->corpo_linha, corpo_linha} maior_que = '>>';
+    {inicio_linha->corpo_linha, corpo_linha} menor_que = '<<';
+    {inicio_linha->corpo_linha, corpo_linha} igual = '==';
+    {inicio_linha->corpo_linha, corpo_linha} e = '^';
+    {inicio_linha->corpo_linha, corpo_linha} nao = 172;
+    {inicio_linha->corpo_linha, corpo_linha} ou = 'v';
+    {inicio_linha->corpo_linha, corpo_linha} abre_colchete = '[';
+    {inicio_linha->corpo_linha, corpo_linha} fecha_colchete = ']';
+    {inicio_linha->corpo_linha, corpo_linha} abre_agrupamento = '<';
+    {inicio_linha->corpo_linha, corpo_linha} fecha_agrupamento = '>';
+    {inicio_linha->corpo_linha, corpo_linha} dois_pontos = ':';
+    {inicio_linha->corpo_linha, corpo_linha} separador = '|';
+    {inicio_linha->corpo_linha, corpo_linha} guarda = '||';
+    {inicio_linha->corpo_linha, corpo_linha} atribuicao = '=';
+    {inicio_linha->corpo_linha, corpo_linha} caso_padrao = '#';
+    {inicio_linha->corpo_linha, corpo_linha} declaracao_constante = '¨';
+
+    /* Nomes completamente maiúsculos são reservados para constantes */
+    {inicio_linha->corpo_linha, corpo_linha} idconst = maiuscula maiuscula+;
+    {inicio_linha->corpo_linha, corpo_linha} idfuncao = maiuscula letra+;
+    {inicio_linha->corpo_linha, corpo_linha} id = minuscula letra+;
+
+    /* O comentário de bloco termina na primeira ocorrência de --/ */
+    {inicio_linha->corpo_linha, corpo_linha} comentario_bloco = '/--' (sem_hifen | '-' sem_hifen | '--' sem_barra)* '-'? '--/';
+    {inicio_linha, corpo_linha} comentario_linha = '--' sem_quebra*;
+    {inicio_linha->corpo_linha, corpo_linha} espacos = (' ' | 9)+;
+    {inicio_linha, corpo_linha->inicio_linha} quebra = cr lf | cr | lf;
+
+Ignored Tokens
+    comentario_bloco,
+    comentario_linha,
+    espacos,
+    quebra;
+    
+Productions
+
+    programa {-> programa} = 
+        dec_funcao+ {-> New programa([dec_funcao.dec_funcao])};
+
+    dec_funcao {-> dec_funcao} = 
+        inicio? [ac1]:abre_colchete def_tipo idfuncao [ac2]:abre_colchete lista_parametros [fc2]:fecha_colchete dois_pontos [ac3]:abre_colchete def_corpo_expressao [fc3]:fecha_colchete [fc1]:fecha_colchete
+        {-> New dec_funcao(inicio, def_tipo.def_tipo, idfuncao, [lista_parametros.parametro], def_corpo_expressao.exp)};
+
+    lista_parametros {-> parametro*} = 
+        {vazio} {-> []} |
+        {com_param} parametro resto_parametros* {-> [parametro.parametro, resto_parametros.parametro]};
+
+    resto_parametros {-> parametro} = 
+        separador parametro {-> parametro.parametro};
+
+    parametro {-> parametro} = 
+        {def_param_id} def_tipo id {-> New parametro.def_param_id(def_tipo.def_tipo, id)} |
+        {def_param_funcao} assinatura {-> New parametro.def_param_funcao(assinatura.assinatura)};
+
+    assinatura {-> assinatura} = 
+        def_tipo idfuncao abre_colchete parametros_assinatura fecha_colchete
+        {-> New assinatura(def_tipo.def_tipo, idfuncao, [parametros_assinatura.parametro_assinatura])};
+
+    parametros_assinatura {-> parametro_assinatura*} = 
+        {vazio} {-> []} |
+        {com_param} parametro_assinatura resto_parametros_assinatura* 
+        {-> [parametro_assinatura.parametro_assinatura, resto_parametros_assinatura.parametro_assinatura]};
+
+    resto_parametros_assinatura {-> parametro_assinatura} = 
+        separador parametro_assinatura {-> parametro_assinatura.parametro_assinatura};
+
+    parametro_assinatura {-> parametro_assinatura} = 
+        {tipo} def_tipo {-> New parametro_assinatura.tipo(def_tipo.def_tipo)} |
+        {assinatura} assinatura {-> New parametro_assinatura.assinatura(assinatura.assinatura)};
+
+    def_corpo_expressao {-> exp} = 
+        operador_ou {-> operador_ou.exp};
+
+    operador_ou {-> exp} = 
+        {ou} operador_ou ou operador_e {-> New exp.ou(operador_ou.exp, operador_e.exp)} |
+        {base} operador_e {-> operador_e.exp};
+
+    operador_e {-> exp} = 
+        {e} operador_e e operador_relacional {-> New exp.e(operador_e.exp, operador_relacional.exp)} |
+        {base} operador_relacional {-> operador_relacional.exp};
+
+    operador_relacional {-> exp} = 
+        {maior_que} operador_relacional maior_que operador_aditivo {-> New exp.maior_que(operador_relacional.exp, operador_aditivo.exp)} |
+        {menor_que} operador_relacional menor_que operador_aditivo {-> New exp.menor_que(operador_relacional.exp, operador_aditivo.exp)} |
+        {igual} operador_relacional igual operador_aditivo {-> New exp.igual(operador_relacional.exp, operador_aditivo.exp)} |
+        {base} operador_aditivo {-> operador_aditivo.exp};
+
+    exp_potencia {-> exp} = 
+    {potencia} operador_aditivo potencia exp_potencia {-> New exp.potencia(operador_aditivo.exp, exp_potencia.exp)} |
+    {base} operador_aditivo {-> operador_aditivo.exp};
+
+    operador_aditivo {-> exp} = 
+        {soma} operador_aditivo soma operador_multiplicativo {-> New exp.soma(operador_aditivo.exp, operador_multiplicativo.exp)} |
+        {subtracao} operador_aditivo subtracao operador_multiplicativo {-> New exp.subtracao(operador_aditivo.exp, operador_multiplicativo.exp)} |
+        {base} operador_multiplicativo {-> operador_multiplicativo.exp};
+
+    operador_multiplicativo {-> exp} = 
+        {multiplicacao} operador_multiplicativo multiplicacao operador_unario {-> New exp.multiplicacao(operador_multiplicativo.exp, operador_unario.exp)} |
+        {divisao_real} operador_multiplicativo divisao_real operador_unario {-> New exp.divisao_real(operador_multiplicativo.exp, operador_unario.exp)} |
+        {divisao_inteira} operador_multiplicativo divisao_inteira operador_unario {-> New exp.divisao_inteira(operador_multiplicativo.exp, operador_unario.exp)} |
+        {resto} operador_multiplicativo resto operador_unario {-> New exp.resto(operador_multiplicativo.exp, operador_unario.exp)} |
+        {base} operador_unario {-> operador_unario.exp};
+
+    operador_unario {-> exp} = 
+        {operador_negativo} subtracao operador_unario {-> New exp.negativo(operador_unario.exp)} |
+        {operador_negacao} nao operador_unario {-> New exp.negacao(operador_unario.exp)} |
+        {base} termo_primario {-> termo_primario.exp};
+
+    termo_primario {-> exp} = 
+        {numero} numero {-> New exp.numero(numero.numero)} |
+        {booleano} booleano {-> New exp.booleano(booleano.booleano)} |
+        {id} id {-> New exp.id(id)} |
+        {id_const} idconst {-> New exp.idconst(idconst)} |
+        {bloco_exp} bloco_exp {-> bloco_exp.exp} |
+        {chamada} chamada_funcao {-> chamada_funcao.exp} |
+        {guarda} def_guarda {-> def_guarda.exp} |
+        {agrupamento} abre_agrupamento def_corpo_expressao fecha_agrupamento {-> def_corpo_expressao.exp};
+
+    chamada_funcao {-> exp} = 
+        idfuncao abre_colchete def_lista_args fecha_colchete
+        {-> New exp.chamada(idfuncao, [def_lista_args.arg])};
+
+    def_lista_args {-> arg*} = 
+        {sem_args} {-> []} |
+        {com_args} arg resto_args* {-> [arg.arg, resto_args.arg]};
+
+    resto_args {-> arg} = 
+        separador arg {-> arg.arg};
+
+    arg {-> arg} = 
+        {exp} def_corpo_expressao {-> New arg.exp(def_corpo_expressao.exp)} |
+        {idfuncao} idfuncao {-> New arg.idfuncao(idfuncao)};
+
+    bloco_exp {-> exp} = 
+        abre_colchete def_const+ def_corpo_expressao fecha_colchete
+        {-> New exp.bloco([def_const.def_const], def_corpo_expressao.exp)};
+
+    def_guarda {-> exp} = 
+        abre_colchete exp_guarda+ guarda_caso_padrao fecha_colchete
+        {-> New exp.guarda([exp_guarda.exp_guarda], guarda_caso_padrao.exp)};
+
+    exp_guarda {-> exp_guarda} = 
+        guarda [esq]:def_corpo_expressao atribuicao [dir]:def_corpo_expressao
+        {-> New exp_guarda(esq.exp, dir.exp)};
+
+    guarda_caso_padrao {-> exp} = 
+        guarda caso_padrao atribuicao def_corpo_expressao
+        {-> def_corpo_expressao.exp};
+
+    def_const {-> def_const} = 
+        [ac_externo]:abre_colchete def_tipo idconst [ac_interno]:abre_colchete def_corpo_expressao [fc_interno]:fecha_colchete [fc_externo]:fecha_colchete
+        {-> New def_const(def_tipo.def_tipo, idconst, def_corpo_expressao.exp)};
+
+    def_tipo {-> def_tipo} = 
+        {tipo_numero} kw_numero {-> New def_tipo.tipo_numero(kw_numero)} |
+        {tipo_booleano} kw_booleano {-> New def_tipo.tipo_booleano(kw_booleano)};
+
+    numero {-> numero} = 
+        {numero_real} numeral_real {-> New numero.numero_real(numeral_real)} |
+        {numero_inteiro} numeral_int {-> New numero.numero_inteiro(numeral_int)};
+        
+    booleano {-> booleano} = 
+        {booleano_v} lit_v {-> New booleano.booleano_v(lit_v)} |
+        {booleano_f} lit_f {-> New booleano.booleano_f(lit_f)};
+
+Abstract Syntax Tree
+
+    /* Raiz e funções */
+    programa = 
+        dec_funcao+;
+
+    dec_funcao = 
+        inicio? def_tipo idfuncao [parametros]:parametro* [corpo]:exp;
+
+    /* Parâmetros e assinaturas */
+    parametro = 
+        {def_param_id} def_tipo id |
+        {def_param_funcao} assinatura;
+
+    assinatura = 
+        def_tipo idfuncao [parametros]:parametro_assinatura*;
+
+    parametro_assinatura = 
+        {tipo} def_tipo |
+        {assinatura} assinatura;
+
+    /* Expressões */
+    exp = 
+        {ou} [esq]:exp [dir]:exp |
+        {e} [esq]:exp [dir]:exp |
+        {maior_que} [esq]:exp [dir]:exp |
+        {menor_que} [esq]:exp [dir]:exp |
+        {igual} [esq]:exp [dir]:exp |
+        {soma} [esq]:exp [dir]:exp |
+        {subtracao} [esq]:exp [dir]:exp |
+        {multiplicacao} [esq]:exp [dir]:exp |
+        {divisao_real} [esq]:exp [dir]:exp |
+        {divisao_inteira} [esq]:exp [dir]:exp |
+        {resto} [esq]:exp [dir]:exp |
+        {potencia} [esq]:exp [dir]:exp |
+        {negativo} exp |
+        {negacao} exp |
+        {numero} numero |
+        {booleano} booleano |
+        {id} id |
+        {idconst} idconst |
+        {chamada} idfuncao [args]:arg* |
+        {bloco} [constantes]:def_const+ [corpo]:exp |
+        {guarda} [casos]:exp_guarda+ [padrao]:exp;
+
+    /* Guardas condicionais */
+    exp_guarda = 
+        [condicao]:exp [resultado]:exp;
+
+    /* Constantes locais */
+    def_const = 
+        def_tipo idconst [valor]:exp;
+
+    /* Argumentos de chamada */
+    arg = 
+        {exp} exp |
+        {idfuncao} idfuncao;
+
+    /* Tipos e literais */
+    def_tipo = 
+        {tipo_numero} kw_numero |
+        {tipo_booleano} kw_booleano;
+
+    numero = 
+        {numero_real} numeral_real |
+        {numero_inteiro} numeral_int;
+
+    booleano = 
+        {booleano_v} lit_v |
+        {booleano_f} lit_f;

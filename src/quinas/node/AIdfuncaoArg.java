@@ -2,31 +2,27 @@
 
 package quinas.node;
 
+import java.util.*;
 import quinas.analysis.*;
 
-@SuppressWarnings("nls")
 public final class AIdfuncaoArg extends PArg
 {
     private TIdfuncao _idfuncao_;
 
     public AIdfuncaoArg()
     {
-        // Constructor
     }
 
     public AIdfuncaoArg(
-        @SuppressWarnings("hiding") TIdfuncao _idfuncao_)
+        TIdfuncao _idfuncao_)
     {
-        // Constructor
         setIdfuncao(_idfuncao_);
 
     }
-
-    @Override
     public Object clone()
     {
         return new AIdfuncaoArg(
-            cloneNode(this._idfuncao_));
+            (TIdfuncao) cloneNode(_idfuncao_));
     }
 
     public void apply(Switch sw)
@@ -36,14 +32,14 @@ public final class AIdfuncaoArg extends PArg
 
     public TIdfuncao getIdfuncao()
     {
-        return this._idfuncao_;
+        return _idfuncao_;
     }
 
     public void setIdfuncao(TIdfuncao node)
     {
-        if(this._idfuncao_ != null)
+        if(_idfuncao_ != null)
         {
-            this._idfuncao_.parent(null);
+            _idfuncao_.parent(null);
         }
 
         if(node != null)
@@ -56,39 +52,32 @@ public final class AIdfuncaoArg extends PArg
             node.parent(this);
         }
 
-        this._idfuncao_ = node;
+        _idfuncao_ = node;
     }
 
-    @Override
     public String toString()
     {
         return ""
-            + toString(this._idfuncao_);
+            + toString(_idfuncao_);
     }
 
-    @Override
-    void removeChild(@SuppressWarnings("unused") Node child)
+    void removeChild(Node child)
     {
-        // Remove child
-        if(this._idfuncao_ == child)
+        if(_idfuncao_ == child)
         {
-            this._idfuncao_ = null;
+            _idfuncao_ = null;
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 
-    @Override
-    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
+    void replaceChild(Node oldChild, Node newChild)
     {
-        // Replace child
-        if(this._idfuncao_ == oldChild)
+        if(_idfuncao_ == oldChild)
         {
             setIdfuncao((TIdfuncao) newChild);
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 }

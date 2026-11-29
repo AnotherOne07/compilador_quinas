@@ -2,31 +2,27 @@
 
 package quinas.node;
 
+import java.util.*;
 import quinas.analysis.*;
 
-@SuppressWarnings("nls")
 public final class AExpArg extends PArg
 {
     private PExp _exp_;
 
     public AExpArg()
     {
-        // Constructor
     }
 
     public AExpArg(
-        @SuppressWarnings("hiding") PExp _exp_)
+        PExp _exp_)
     {
-        // Constructor
         setExp(_exp_);
 
     }
-
-    @Override
     public Object clone()
     {
         return new AExpArg(
-            cloneNode(this._exp_));
+            (PExp) cloneNode(_exp_));
     }
 
     public void apply(Switch sw)
@@ -36,14 +32,14 @@ public final class AExpArg extends PArg
 
     public PExp getExp()
     {
-        return this._exp_;
+        return _exp_;
     }
 
     public void setExp(PExp node)
     {
-        if(this._exp_ != null)
+        if(_exp_ != null)
         {
-            this._exp_.parent(null);
+            _exp_.parent(null);
         }
 
         if(node != null)
@@ -56,39 +52,32 @@ public final class AExpArg extends PArg
             node.parent(this);
         }
 
-        this._exp_ = node;
+        _exp_ = node;
     }
 
-    @Override
     public String toString()
     {
         return ""
-            + toString(this._exp_);
+            + toString(_exp_);
     }
 
-    @Override
-    void removeChild(@SuppressWarnings("unused") Node child)
+    void removeChild(Node child)
     {
-        // Remove child
-        if(this._exp_ == child)
+        if(_exp_ == child)
         {
-            this._exp_ = null;
+            _exp_ = null;
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 
-    @Override
-    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
+    void replaceChild(Node oldChild, Node newChild)
     {
-        // Replace child
-        if(this._exp_ == oldChild)
+        if(_exp_ == oldChild)
         {
             setExp((PExp) newChild);
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 }

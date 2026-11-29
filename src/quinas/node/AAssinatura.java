@@ -5,39 +5,37 @@ package quinas.node;
 import java.util.*;
 import quinas.analysis.*;
 
-@SuppressWarnings("nls")
 public final class AAssinatura extends PAssinatura
 {
     private PDefTipo _defTipo_;
     private TIdfuncao _idfuncao_;
-    private final LinkedList<PParametroAssinatura> _parametros_ = new LinkedList<PParametroAssinatura>();
+    private final LinkedList _parametros_ = new TypedLinkedList(new Parametros_Cast());
 
     public AAssinatura()
     {
-        // Constructor
     }
 
     public AAssinatura(
-        @SuppressWarnings("hiding") PDefTipo _defTipo_,
-        @SuppressWarnings("hiding") TIdfuncao _idfuncao_,
-        @SuppressWarnings("hiding") List<PParametroAssinatura> _parametros_)
+        PDefTipo _defTipo_,
+        TIdfuncao _idfuncao_,
+        List _parametros_)
     {
-        // Constructor
         setDefTipo(_defTipo_);
 
         setIdfuncao(_idfuncao_);
 
-        setParametros(_parametros_);
+        {
+            this._parametros_.clear();
+            this._parametros_.addAll(_parametros_);
+        }
 
     }
-
-    @Override
     public Object clone()
     {
         return new AAssinatura(
-            cloneNode(this._defTipo_),
-            cloneNode(this._idfuncao_),
-            cloneList(this._parametros_));
+            (PDefTipo) cloneNode(_defTipo_),
+            (TIdfuncao) cloneNode(_idfuncao_),
+            cloneList(_parametros_));
     }
 
     public void apply(Switch sw)
@@ -47,14 +45,14 @@ public final class AAssinatura extends PAssinatura
 
     public PDefTipo getDefTipo()
     {
-        return this._defTipo_;
+        return _defTipo_;
     }
 
     public void setDefTipo(PDefTipo node)
     {
-        if(this._defTipo_ != null)
+        if(_defTipo_ != null)
         {
-            this._defTipo_.parent(null);
+            _defTipo_.parent(null);
         }
 
         if(node != null)
@@ -67,19 +65,19 @@ public final class AAssinatura extends PAssinatura
             node.parent(this);
         }
 
-        this._defTipo_ = node;
+        _defTipo_ = node;
     }
 
     public TIdfuncao getIdfuncao()
     {
-        return this._idfuncao_;
+        return _idfuncao_;
     }
 
     public void setIdfuncao(TIdfuncao node)
     {
-        if(this._idfuncao_ != null)
+        if(_idfuncao_ != null)
         {
-            this._idfuncao_.parent(null);
+            _idfuncao_.parent(null);
         }
 
         if(node != null)
@@ -92,86 +90,70 @@ public final class AAssinatura extends PAssinatura
             node.parent(this);
         }
 
-        this._idfuncao_ = node;
+        _idfuncao_ = node;
     }
 
-    public LinkedList<PParametroAssinatura> getParametros()
+    public LinkedList getParametros()
     {
-        return this._parametros_;
+        return _parametros_;
     }
 
-    public void setParametros(List<PParametroAssinatura> list)
+    public void setParametros(List list)
     {
-        this._parametros_.clear();
-        this._parametros_.addAll(list);
-        for(PParametroAssinatura e : list)
-        {
-            if(e.parent() != null)
-            {
-                e.parent().removeChild(e);
-            }
-
-            e.parent(this);
-        }
+        _parametros_.clear();
+        _parametros_.addAll(list);
     }
 
-    @Override
     public String toString()
     {
         return ""
-            + toString(this._defTipo_)
-            + toString(this._idfuncao_)
-            + toString(this._parametros_);
+            + toString(_defTipo_)
+            + toString(_idfuncao_)
+            + toString(_parametros_);
     }
 
-    @Override
-    void removeChild(@SuppressWarnings("unused") Node child)
+    void removeChild(Node child)
     {
-        // Remove child
-        if(this._defTipo_ == child)
+        if(_defTipo_ == child)
         {
-            this._defTipo_ = null;
+            _defTipo_ = null;
             return;
         }
 
-        if(this._idfuncao_ == child)
+        if(_idfuncao_ == child)
         {
-            this._idfuncao_ = null;
+            _idfuncao_ = null;
             return;
         }
 
-        if(this._parametros_.remove(child))
+        if(_parametros_.remove(child))
         {
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 
-    @Override
-    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
+    void replaceChild(Node oldChild, Node newChild)
     {
-        // Replace child
-        if(this._defTipo_ == oldChild)
+        if(_defTipo_ == oldChild)
         {
             setDefTipo((PDefTipo) newChild);
             return;
         }
 
-        if(this._idfuncao_ == oldChild)
+        if(_idfuncao_ == oldChild)
         {
             setIdfuncao((TIdfuncao) newChild);
             return;
         }
 
-        for(ListIterator<PParametroAssinatura> i = this._parametros_.listIterator(); i.hasNext();)
+        for(ListIterator i = _parametros_.listIterator(); i.hasNext();)
         {
             if(i.next() == oldChild)
             {
                 if(newChild != null)
                 {
-                    i.set((PParametroAssinatura) newChild);
-                    newChild.parent(this);
+                    i.set(newChild);
                     oldChild.parent(null);
                     return;
                 }
@@ -182,6 +164,27 @@ public final class AAssinatura extends PAssinatura
             }
         }
 
-        throw new RuntimeException("Not a child.");
+    }
+
+    private class Parametros_Cast implements Cast
+    {
+        public Object cast(Object o)
+        {
+            PParametroAssinatura node = (PParametroAssinatura) o;
+
+            if((node.parent() != null) &&
+                (node.parent() != AAssinatura.this))
+            {
+                node.parent().removeChild(node);
+            }
+
+            if((node.parent() == null) ||
+                (node.parent() != AAssinatura.this))
+            {
+                node.parent(AAssinatura.this);
+            }
+
+            return node;
+        }
     }
 }

@@ -4,7 +4,6 @@ package quinas.node;
 
 import quinas.analysis.*;
 
-@SuppressWarnings("nls")
 public final class TIdconst extends Token
 {
     public TIdconst(String text)
@@ -19,7 +18,6 @@ public final class TIdconst extends Token
         setPos(pos);
     }
 
-    @Override
     public Object clone()
     {
       return new TIdconst(getText(), getLine(), getPos());

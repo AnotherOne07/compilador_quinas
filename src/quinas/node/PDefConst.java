@@ -4,5 +4,4 @@ package quinas.node;
 
 public abstract class PDefConst extends Node
 {
-    // Empty body
 }

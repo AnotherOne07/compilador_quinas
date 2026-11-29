@@ -4,5 +4,4 @@ package quinas.node;
 
 public abstract class PBooleano extends Node
 {
-    // Empty body
 }

@@ -4,7 +4,6 @@ package quinas.node;
 
 import quinas.analysis.*;
 
-@SuppressWarnings("nls")
 public final class TLitF extends Token
 {
     public TLitF()
@@ -19,7 +18,6 @@ public final class TLitF extends Token
         setPos(pos);
     }
 
-    @Override
     public Object clone()
     {
       return new TLitF(getLine(), getPos());
@@ -30,8 +28,7 @@ public final class TLitF extends Token
         ((Analysis) sw).caseTLitF(this);
     }
 
-    @Override
-    public void setText(@SuppressWarnings("unused") String text)
+    public void setText(String text)
     {
         throw new RuntimeException("Cannot change TLitF text.");
     }

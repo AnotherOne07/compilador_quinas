@@ -4,5 +4,4 @@ package quinas.node;
 
 public abstract class PNumero extends Node
 {
-    // Empty body
 }

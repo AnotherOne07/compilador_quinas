@@ -4,7 +4,6 @@ package quinas.node;
 
 import quinas.analysis.*;
 
-@SuppressWarnings("nls")
 public final class EOF extends Token
 {
     public EOF()
@@ -19,7 +18,6 @@ public final class EOF extends Token
         setPos(pos);
     }
 
-    @Override
     public Object clone()
     {
         return new EOF(getLine(), getPos());

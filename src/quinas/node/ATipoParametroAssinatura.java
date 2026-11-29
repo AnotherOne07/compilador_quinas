@@ -2,31 +2,27 @@
 
 package quinas.node;
 
+import java.util.*;
 import quinas.analysis.*;
 
-@SuppressWarnings("nls")
 public final class ATipoParametroAssinatura extends PParametroAssinatura
 {
     private PDefTipo _defTipo_;
 
     public ATipoParametroAssinatura()
     {
-        // Constructor
     }
 
     public ATipoParametroAssinatura(
-        @SuppressWarnings("hiding") PDefTipo _defTipo_)
+        PDefTipo _defTipo_)
     {
-        // Constructor
         setDefTipo(_defTipo_);
 
     }
-
-    @Override
     public Object clone()
     {
         return new ATipoParametroAssinatura(
-            cloneNode(this._defTipo_));
+            (PDefTipo) cloneNode(_defTipo_));
     }
 
     public void apply(Switch sw)
@@ -36,14 +32,14 @@ public final class ATipoParametroAssinatura extends PParametroAssinatura
 
     public PDefTipo getDefTipo()
     {
-        return this._defTipo_;
+        return _defTipo_;
     }
 
     public void setDefTipo(PDefTipo node)
     {
-        if(this._defTipo_ != null)
+        if(_defTipo_ != null)
         {
-            this._defTipo_.parent(null);
+            _defTipo_.parent(null);
         }
 
         if(node != null)
@@ -56,39 +52,32 @@ public final class ATipoParametroAssinatura extends PParametroAssinatura
             node.parent(this);
         }
 
-        this._defTipo_ = node;
+        _defTipo_ = node;
     }
 
-    @Override
     public String toString()
     {
         return ""
-            + toString(this._defTipo_);
+            + toString(_defTipo_);
     }
 
-    @Override
-    void removeChild(@SuppressWarnings("unused") Node child)
+    void removeChild(Node child)
     {
-        // Remove child
-        if(this._defTipo_ == child)
+        if(_defTipo_ == child)
         {
-            this._defTipo_ = null;
+            _defTipo_ = null;
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 
-    @Override
-    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
+    void replaceChild(Node oldChild, Node newChild)
     {
-        // Replace child
-        if(this._defTipo_ == oldChild)
+        if(_defTipo_ == oldChild)
         {
             setDefTipo((PDefTipo) newChild);
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 }
