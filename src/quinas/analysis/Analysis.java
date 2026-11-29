@@ -80,7 +80,6 @@ public interface Analysis extends Switch
     void caseTGuarda(TGuarda node);
     void caseTAtribuicao(TAtribuicao node);
     void caseTCasoPadrao(TCasoPadrao node);
-    void caseTDeclaracaoConstante(TDeclaracaoConstante node);
     void caseTIdconst(TIdconst node);
     void caseTIdfuncao(TIdfuncao node);
     void caseTId(TId node);

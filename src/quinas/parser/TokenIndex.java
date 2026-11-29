@@ -154,28 +154,23 @@ class TokenIndex extends AnalysisAdapter
         index = 28;
     }
 
-    public void caseTDeclaracaoConstante(TDeclaracaoConstante node)
+    public void caseTIdconst(TIdconst node)
     {
         index = 29;
     }
 
-    public void caseTIdconst(TIdconst node)
+    public void caseTIdfuncao(TIdfuncao node)
     {
         index = 30;
     }
 
-    public void caseTIdfuncao(TIdfuncao node)
+    public void caseTId(TId node)
     {
         index = 31;
     }
 
-    public void caseTId(TId node)
-    {
-        index = 32;
-    }
-
     public void caseEOF(EOF node)
     {
-        index = 33;
+        index = 32;
     }
 }

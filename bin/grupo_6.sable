@@ -53,7 +53,6 @@ Tokens
     {inicio_linha->corpo_linha, corpo_linha} guarda = '||';
     {inicio_linha->corpo_linha, corpo_linha} atribuicao = '=';
     {inicio_linha->corpo_linha, corpo_linha} caso_padrao = '#';
-    {inicio_linha->corpo_linha, corpo_linha} declaracao_constante = '¨';
 
     /* Nomes completamente maiúsculos são reservados para constantes */
     {inicio_linha->corpo_linha, corpo_linha} idconst = maiuscula maiuscula+;
@@ -125,21 +124,21 @@ Productions
         {igual} operador_relacional igual operador_aditivo {-> New exp.igual(operador_relacional.exp, operador_aditivo.exp)} |
         {base} operador_aditivo {-> operador_aditivo.exp};
 
-    exp_potencia {-> exp} = 
-    {potencia} operador_aditivo potencia exp_potencia {-> New exp.potencia(operador_aditivo.exp, exp_potencia.exp)} |
-    {base} operador_aditivo {-> operador_aditivo.exp};
-
     operador_aditivo {-> exp} = 
         {soma} operador_aditivo soma operador_multiplicativo {-> New exp.soma(operador_aditivo.exp, operador_multiplicativo.exp)} |
         {subtracao} operador_aditivo subtracao operador_multiplicativo {-> New exp.subtracao(operador_aditivo.exp, operador_multiplicativo.exp)} |
         {base} operador_multiplicativo {-> operador_multiplicativo.exp};
 
     operador_multiplicativo {-> exp} = 
-        {multiplicacao} operador_multiplicativo multiplicacao operador_unario {-> New exp.multiplicacao(operador_multiplicativo.exp, operador_unario.exp)} |
-        {divisao_real} operador_multiplicativo divisao_real operador_unario {-> New exp.divisao_real(operador_multiplicativo.exp, operador_unario.exp)} |
-        {divisao_inteira} operador_multiplicativo divisao_inteira operador_unario {-> New exp.divisao_inteira(operador_multiplicativo.exp, operador_unario.exp)} |
-        {resto} operador_multiplicativo resto operador_unario {-> New exp.resto(operador_multiplicativo.exp, operador_unario.exp)} |
-        {base} operador_unario {-> operador_unario.exp};
+        {multiplicacao} operador_multiplicativo multiplicacao exp_potencia {-> New exp.multiplicacao(operador_multiplicativo.exp, exp_potencia.exp)} |
+        {divisao_real} operador_multiplicativo divisao_real exp_potencia {-> New exp.divisao_real(operador_multiplicativo.exp, exp_potencia.exp)} |
+        {divisao_inteira} operador_multiplicativo divisao_inteira exp_potencia {-> New exp.divisao_inteira(operador_multiplicativo.exp, exp_potencia.exp)} |
+        {resto} operador_multiplicativo resto exp_potencia {-> New exp.resto(operador_multiplicativo.exp, exp_potencia.exp)} |
+        {base} exp_potencia {-> exp_potencia.exp};
+        
+     exp_potencia {-> exp} = 
+    {potencia} operador_unario potencia exp_potencia {-> New exp.potencia(operador_unario.exp, exp_potencia.exp)} |
+    {base} operador_unario {-> operador_unario.exp};
 
     operador_unario {-> exp} = 
         {operador_negativo} subtracao operador_unario {-> New exp.negativo(operador_unario.exp)} |

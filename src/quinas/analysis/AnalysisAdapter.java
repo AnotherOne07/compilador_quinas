@@ -403,11 +403,6 @@ public class AnalysisAdapter implements Analysis
         defaultCase(node);
     }
 
-    public void caseTDeclaracaoConstante(TDeclaracaoConstante node)
-    {
-        defaultCase(node);
-    }
-
     public void caseTIdconst(TIdconst node)
     {
         defaultCase(node);
