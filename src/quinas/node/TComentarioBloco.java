@@ -4,7 +4,6 @@ package quinas.node;
 
 import quinas.analysis.*;
 
-@SuppressWarnings("nls")
 public final class TComentarioBloco extends Token
 {
     public TComentarioBloco(String text)
@@ -19,7 +18,6 @@ public final class TComentarioBloco extends Token
         setPos(pos);
     }
 
-    @Override
     public Object clone()
     {
       return new TComentarioBloco(getText(), getLine(), getPos());

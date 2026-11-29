@@ -4,5 +4,4 @@ package quinas.node;
 
 public abstract class PDecFuncao extends Node
 {
-    // Empty body
 }

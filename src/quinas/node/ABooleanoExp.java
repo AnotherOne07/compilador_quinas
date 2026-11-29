@@ -2,31 +2,27 @@
 
 package quinas.node;
 
+import java.util.*;
 import quinas.analysis.*;
 
-@SuppressWarnings("nls")
 public final class ABooleanoExp extends PExp
 {
     private PBooleano _booleano_;
 
     public ABooleanoExp()
     {
-        // Constructor
     }
 
     public ABooleanoExp(
-        @SuppressWarnings("hiding") PBooleano _booleano_)
+        PBooleano _booleano_)
     {
-        // Constructor
         setBooleano(_booleano_);
 
     }
-
-    @Override
     public Object clone()
     {
         return new ABooleanoExp(
-            cloneNode(this._booleano_));
+            (PBooleano) cloneNode(_booleano_));
     }
 
     public void apply(Switch sw)
@@ -36,14 +32,14 @@ public final class ABooleanoExp extends PExp
 
     public PBooleano getBooleano()
     {
-        return this._booleano_;
+        return _booleano_;
     }
 
     public void setBooleano(PBooleano node)
     {
-        if(this._booleano_ != null)
+        if(_booleano_ != null)
         {
-            this._booleano_.parent(null);
+            _booleano_.parent(null);
         }
 
         if(node != null)
@@ -56,39 +52,32 @@ public final class ABooleanoExp extends PExp
             node.parent(this);
         }
 
-        this._booleano_ = node;
+        _booleano_ = node;
     }
 
-    @Override
     public String toString()
     {
         return ""
-            + toString(this._booleano_);
+            + toString(_booleano_);
     }
 
-    @Override
-    void removeChild(@SuppressWarnings("unused") Node child)
+    void removeChild(Node child)
     {
-        // Remove child
-        if(this._booleano_ == child)
+        if(_booleano_ == child)
         {
-            this._booleano_ = null;
+            _booleano_ = null;
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 
-    @Override
-    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
+    void replaceChild(Node oldChild, Node newChild)
     {
-        // Replace child
-        if(this._booleano_ == oldChild)
+        if(_booleano_ == oldChild)
         {
             setBooleano((PBooleano) newChild);
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 }

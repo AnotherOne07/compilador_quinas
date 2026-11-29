@@ -4,7 +4,6 @@ package quinas.node;
 
 import quinas.analysis.*;
 
-@SuppressWarnings("nls")
 public final class TDivisaoReal extends Token
 {
     public TDivisaoReal()
@@ -19,7 +18,6 @@ public final class TDivisaoReal extends Token
         setPos(pos);
     }
 
-    @Override
     public Object clone()
     {
       return new TDivisaoReal(getLine(), getPos());
@@ -30,8 +28,7 @@ public final class TDivisaoReal extends Token
         ((Analysis) sw).caseTDivisaoReal(this);
     }
 
-    @Override
-    public void setText(@SuppressWarnings("unused") String text)
+    public void setText(String text)
     {
         throw new RuntimeException("Cannot change TDivisaoReal text.");
     }

@@ -17,17 +17,14 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    public void defaultIn(@SuppressWarnings("unused") Node node)
+    public void defaultIn(Node node)
     {
-        // Do nothing
     }
 
-    public void defaultOut(@SuppressWarnings("unused") Node node)
+    public void defaultOut(Node node)
     {
-        // Do nothing
     }
 
-    @Override
     public void caseStart(Start node)
     {
         inStart(node);
@@ -46,15 +43,14 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseAPrograma(APrograma node)
     {
         inAPrograma(node);
         {
-            List<PDecFuncao> copy = new ArrayList<PDecFuncao>(node.getDecFuncao());
-            for(PDecFuncao e : copy)
+            Object temp[] = node.getDecFuncao().toArray();
+            for(int i = 0; i < temp.length; i++)
             {
-                e.apply(this);
+                ((PDecFuncao) temp[i]).apply(this);
             }
         }
         outAPrograma(node);
@@ -70,7 +66,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseADecFuncao(ADecFuncao node)
     {
         inADecFuncao(node);
@@ -87,10 +82,10 @@ public class DepthFirstAdapter extends AnalysisAdapter
             node.getIdfuncao().apply(this);
         }
         {
-            List<PParametro> copy = new ArrayList<PParametro>(node.getParametros());
-            for(PParametro e : copy)
+            Object temp[] = node.getParametros().toArray();
+            for(int i = 0; i < temp.length; i++)
             {
-                e.apply(this);
+                ((PParametro) temp[i]).apply(this);
             }
         }
         if(node.getCorpo() != null)
@@ -110,7 +105,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseADefParamIdParametro(ADefParamIdParametro node)
     {
         inADefParamIdParametro(node);
@@ -135,7 +129,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseADefParamFuncaoParametro(ADefParamFuncaoParametro node)
     {
         inADefParamFuncaoParametro(node);
@@ -156,7 +149,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseAAssinatura(AAssinatura node)
     {
         inAAssinatura(node);
@@ -169,10 +161,10 @@ public class DepthFirstAdapter extends AnalysisAdapter
             node.getIdfuncao().apply(this);
         }
         {
-            List<PParametroAssinatura> copy = new ArrayList<PParametroAssinatura>(node.getParametros());
-            for(PParametroAssinatura e : copy)
+            Object temp[] = node.getParametros().toArray();
+            for(int i = 0; i < temp.length; i++)
             {
-                e.apply(this);
+                ((PParametroAssinatura) temp[i]).apply(this);
             }
         }
         outAAssinatura(node);
@@ -188,7 +180,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseATipoParametroAssinatura(ATipoParametroAssinatura node)
     {
         inATipoParametroAssinatura(node);
@@ -209,7 +200,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseAAssinaturaParametroAssinatura(AAssinaturaParametroAssinatura node)
     {
         inAAssinaturaParametroAssinatura(node);
@@ -230,7 +220,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseAOuExp(AOuExp node)
     {
         inAOuExp(node);
@@ -255,7 +244,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseAEExp(AEExp node)
     {
         inAEExp(node);
@@ -280,7 +268,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseAMaiorQueExp(AMaiorQueExp node)
     {
         inAMaiorQueExp(node);
@@ -305,7 +292,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseAMenorQueExp(AMenorQueExp node)
     {
         inAMenorQueExp(node);
@@ -330,7 +316,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseAIgualExp(AIgualExp node)
     {
         inAIgualExp(node);
@@ -355,7 +340,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseASomaExp(ASomaExp node)
     {
         inASomaExp(node);
@@ -380,7 +364,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseASubtracaoExp(ASubtracaoExp node)
     {
         inASubtracaoExp(node);
@@ -405,7 +388,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseAMultiplicacaoExp(AMultiplicacaoExp node)
     {
         inAMultiplicacaoExp(node);
@@ -430,7 +412,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseADivisaoRealExp(ADivisaoRealExp node)
     {
         inADivisaoRealExp(node);
@@ -455,7 +436,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseADivisaoInteiraExp(ADivisaoInteiraExp node)
     {
         inADivisaoInteiraExp(node);
@@ -480,7 +460,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseARestoExp(ARestoExp node)
     {
         inARestoExp(node);
@@ -505,7 +484,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseAPotenciaExp(APotenciaExp node)
     {
         inAPotenciaExp(node);
@@ -530,7 +508,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseANegativoExp(ANegativoExp node)
     {
         inANegativoExp(node);
@@ -551,7 +528,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseANegacaoExp(ANegacaoExp node)
     {
         inANegacaoExp(node);
@@ -572,7 +548,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseANumeroExp(ANumeroExp node)
     {
         inANumeroExp(node);
@@ -593,7 +568,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseABooleanoExp(ABooleanoExp node)
     {
         inABooleanoExp(node);
@@ -614,7 +588,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseAIdExp(AIdExp node)
     {
         inAIdExp(node);
@@ -635,7 +608,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseAIdconstExp(AIdconstExp node)
     {
         inAIdconstExp(node);
@@ -656,7 +628,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseAChamadaExp(AChamadaExp node)
     {
         inAChamadaExp(node);
@@ -665,10 +636,10 @@ public class DepthFirstAdapter extends AnalysisAdapter
             node.getIdfuncao().apply(this);
         }
         {
-            List<PArg> copy = new ArrayList<PArg>(node.getArgs());
-            for(PArg e : copy)
+            Object temp[] = node.getArgs().toArray();
+            for(int i = 0; i < temp.length; i++)
             {
-                e.apply(this);
+                ((PArg) temp[i]).apply(this);
             }
         }
         outAChamadaExp(node);
@@ -684,15 +655,14 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseABlocoExp(ABlocoExp node)
     {
         inABlocoExp(node);
         {
-            List<PDefConst> copy = new ArrayList<PDefConst>(node.getConstantes());
-            for(PDefConst e : copy)
+            Object temp[] = node.getConstantes().toArray();
+            for(int i = 0; i < temp.length; i++)
             {
-                e.apply(this);
+                ((PDefConst) temp[i]).apply(this);
             }
         }
         if(node.getCorpo() != null)
@@ -712,15 +682,14 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseAGuardaExp(AGuardaExp node)
     {
         inAGuardaExp(node);
         {
-            List<PExpGuarda> copy = new ArrayList<PExpGuarda>(node.getCasos());
-            for(PExpGuarda e : copy)
+            Object temp[] = node.getCasos().toArray();
+            for(int i = 0; i < temp.length; i++)
             {
-                e.apply(this);
+                ((PExpGuarda) temp[i]).apply(this);
             }
         }
         if(node.getPadrao() != null)
@@ -740,7 +709,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseAExpGuarda(AExpGuarda node)
     {
         inAExpGuarda(node);
@@ -765,7 +733,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseADefConst(ADefConst node)
     {
         inADefConst(node);
@@ -794,7 +761,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseAExpArg(AExpArg node)
     {
         inAExpArg(node);
@@ -815,7 +781,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseAIdfuncaoArg(AIdfuncaoArg node)
     {
         inAIdfuncaoArg(node);
@@ -836,7 +801,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseATipoNumeroDefTipo(ATipoNumeroDefTipo node)
     {
         inATipoNumeroDefTipo(node);
@@ -857,7 +821,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseATipoBooleanoDefTipo(ATipoBooleanoDefTipo node)
     {
         inATipoBooleanoDefTipo(node);
@@ -878,7 +841,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseANumeroRealNumero(ANumeroRealNumero node)
     {
         inANumeroRealNumero(node);
@@ -899,7 +861,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseANumeroInteiroNumero(ANumeroInteiroNumero node)
     {
         inANumeroInteiroNumero(node);
@@ -920,7 +881,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseABooleanoVBooleano(ABooleanoVBooleano node)
     {
         inABooleanoVBooleano(node);
@@ -941,7 +901,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    @Override
     public void caseABooleanoFBooleano(ABooleanoFBooleano node)
     {
         inABooleanoFBooleano(node);

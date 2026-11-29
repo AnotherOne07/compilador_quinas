@@ -7,29 +7,29 @@ import quinas.node.*;
 
 public class AnalysisAdapter implements Analysis
 {
-    private Hashtable<Node,Object> in;
-    private Hashtable<Node,Object> out;
+    private Hashtable in;
+    private Hashtable out;
 
     public Object getIn(Node node)
     {
-        if(this.in == null)
+        if(in == null)
         {
             return null;
         }
 
-        return this.in.get(node);
+        return in.get(node);
     }
 
-    public void setIn(Node node, Object o)
+    public void setIn(Node node, Object in)
     {
         if(this.in == null)
         {
-            this.in = new Hashtable<Node,Object>(1);
+            this.in = new Hashtable(1);
         }
 
-        if(o != null)
+        if(in != null)
         {
-            this.in.put(node, o);
+            this.in.put(node, in);
         }
         else
         {
@@ -39,31 +39,30 @@ public class AnalysisAdapter implements Analysis
 
     public Object getOut(Node node)
     {
-        if(this.out == null)
+        if(out == null)
         {
             return null;
         }
 
-        return this.out.get(node);
+        return out.get(node);
     }
 
-    public void setOut(Node node, Object o)
+    public void setOut(Node node, Object out)
     {
         if(this.out == null)
         {
-            this.out = new Hashtable<Node,Object>(1);
+            this.out = new Hashtable(1);
         }
 
-        if(o != null)
+        if(out != null)
         {
-            this.out.put(node, o);
+            this.out.put(node, out);
         }
         else
         {
             this.out.remove(node);
         }
     }
-
     public void caseStart(Start node)
     {
         defaultCase(node);
@@ -449,8 +448,7 @@ public class AnalysisAdapter implements Analysis
         defaultCase(node);
     }
 
-    public void defaultCase(@SuppressWarnings("unused") Node node)
+    public void defaultCase(Node node)
     {
-        // do nothing
     }
 }

@@ -4,5 +4,4 @@ package quinas.node;
 
 public abstract class PParametroAssinatura extends Node
 {
-    // Empty body
 }

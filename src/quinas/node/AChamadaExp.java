@@ -5,34 +5,32 @@ package quinas.node;
 import java.util.*;
 import quinas.analysis.*;
 
-@SuppressWarnings("nls")
 public final class AChamadaExp extends PExp
 {
     private TIdfuncao _idfuncao_;
-    private final LinkedList<PArg> _args_ = new LinkedList<PArg>();
+    private final LinkedList _args_ = new TypedLinkedList(new Args_Cast());
 
     public AChamadaExp()
     {
-        // Constructor
     }
 
     public AChamadaExp(
-        @SuppressWarnings("hiding") TIdfuncao _idfuncao_,
-        @SuppressWarnings("hiding") List<PArg> _args_)
+        TIdfuncao _idfuncao_,
+        List _args_)
     {
-        // Constructor
         setIdfuncao(_idfuncao_);
 
-        setArgs(_args_);
+        {
+            this._args_.clear();
+            this._args_.addAll(_args_);
+        }
 
     }
-
-    @Override
     public Object clone()
     {
         return new AChamadaExp(
-            cloneNode(this._idfuncao_),
-            cloneList(this._args_));
+            (TIdfuncao) cloneNode(_idfuncao_),
+            cloneList(_args_));
     }
 
     public void apply(Switch sw)
@@ -42,14 +40,14 @@ public final class AChamadaExp extends PExp
 
     public TIdfuncao getIdfuncao()
     {
-        return this._idfuncao_;
+        return _idfuncao_;
     }
 
     public void setIdfuncao(TIdfuncao node)
     {
-        if(this._idfuncao_ != null)
+        if(_idfuncao_ != null)
         {
-            this._idfuncao_.parent(null);
+            _idfuncao_.parent(null);
         }
 
         if(node != null)
@@ -62,73 +60,57 @@ public final class AChamadaExp extends PExp
             node.parent(this);
         }
 
-        this._idfuncao_ = node;
+        _idfuncao_ = node;
     }
 
-    public LinkedList<PArg> getArgs()
+    public LinkedList getArgs()
     {
-        return this._args_;
+        return _args_;
     }
 
-    public void setArgs(List<PArg> list)
+    public void setArgs(List list)
     {
-        this._args_.clear();
-        this._args_.addAll(list);
-        for(PArg e : list)
-        {
-            if(e.parent() != null)
-            {
-                e.parent().removeChild(e);
-            }
-
-            e.parent(this);
-        }
+        _args_.clear();
+        _args_.addAll(list);
     }
 
-    @Override
     public String toString()
     {
         return ""
-            + toString(this._idfuncao_)
-            + toString(this._args_);
+            + toString(_idfuncao_)
+            + toString(_args_);
     }
 
-    @Override
-    void removeChild(@SuppressWarnings("unused") Node child)
+    void removeChild(Node child)
     {
-        // Remove child
-        if(this._idfuncao_ == child)
+        if(_idfuncao_ == child)
         {
-            this._idfuncao_ = null;
+            _idfuncao_ = null;
             return;
         }
 
-        if(this._args_.remove(child))
+        if(_args_.remove(child))
         {
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 
-    @Override
-    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
+    void replaceChild(Node oldChild, Node newChild)
     {
-        // Replace child
-        if(this._idfuncao_ == oldChild)
+        if(_idfuncao_ == oldChild)
         {
             setIdfuncao((TIdfuncao) newChild);
             return;
         }
 
-        for(ListIterator<PArg> i = this._args_.listIterator(); i.hasNext();)
+        for(ListIterator i = _args_.listIterator(); i.hasNext();)
         {
             if(i.next() == oldChild)
             {
                 if(newChild != null)
                 {
-                    i.set((PArg) newChild);
-                    newChild.parent(this);
+                    i.set(newChild);
                     oldChild.parent(null);
                     return;
                 }
@@ -139,6 +121,27 @@ public final class AChamadaExp extends PExp
             }
         }
 
-        throw new RuntimeException("Not a child.");
+    }
+
+    private class Args_Cast implements Cast
+    {
+        public Object cast(Object o)
+        {
+            PArg node = (PArg) o;
+
+            if((node.parent() != null) &&
+                (node.parent() != AChamadaExp.this))
+            {
+                node.parent().removeChild(node);
+            }
+
+            if((node.parent() == null) ||
+                (node.parent() != AChamadaExp.this))
+            {
+                node.parent(AChamadaExp.this);
+            }
+
+            return node;
+        }
     }
 }

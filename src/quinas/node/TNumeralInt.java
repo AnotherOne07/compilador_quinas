@@ -4,7 +4,6 @@ package quinas.node;
 
 import quinas.analysis.*;
 
-@SuppressWarnings("nls")
 public final class TNumeralInt extends Token
 {
     public TNumeralInt(String text)
@@ -19,7 +18,6 @@ public final class TNumeralInt extends Token
         setPos(pos);
     }
 
-    @Override
     public Object clone()
     {
       return new TNumeralInt(getText(), getLine(), getPos());

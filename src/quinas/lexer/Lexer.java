@@ -3,9 +3,9 @@
 package quinas.lexer;
 
 import java.io.*;
+import java.util.*;
 import quinas.node.*;
 
-@SuppressWarnings("nls")
 public class Lexer
 {
     protected Token token;
@@ -18,38 +18,36 @@ public class Lexer
     private boolean eof;
     private final StringBuffer text = new StringBuffer();
 
-    @SuppressWarnings("unused")
     protected void filter() throws LexerException, IOException
     {
-        // Do nothing
     }
 
-    public Lexer(@SuppressWarnings("hiding") PushbackReader in)
+    public Lexer(PushbackReader in)
     {
         this.in = in;
     }
  
     public Token peek() throws LexerException, IOException
     {
-        while(this.token == null)
+        while(token == null)
         {
-            this.token = getToken();
+            token = getToken();
             filter();
         }
 
-        return this.token;
+        return token;
     }
 
     public Token next() throws LexerException, IOException
     {
-        while(this.token == null)
+        while(token == null)
         {
-            this.token = getToken();
+            token = getToken();
             filter();
         }
 
-        Token result = this.token;
-        this.token = null;
+        Token result = token;
+        token = null;
         return result;
     }
 
@@ -57,8 +55,8 @@ public class Lexer
     {
         int dfa_state = 0;
 
-        int start_pos = this.pos;
-        int start_line = this.line;
+        int start_pos = pos;
+        int start_line = line;
 
         int accept_state = -1;
         int accept_token = -1;
@@ -66,9 +64,9 @@ public class Lexer
         int accept_pos = -1;
         int accept_line = -1;
 
-        @SuppressWarnings("hiding") int[][][] gotoTable = Lexer.gotoTable[this.state.id()];
-        @SuppressWarnings("hiding") int[] accept = Lexer.accept[this.state.id()];
-        this.text.setLength(0);
+        int[][][] gotoTable = this.gotoTable[state.id()];
+        int[] accept = this.accept[state.id()];
+        text.setLength(0);
 
         while(true)
         {
@@ -79,28 +77,28 @@ public class Lexer
                 switch(c)
                 {
                 case 10:
-                    if(this.cr)
+                    if(cr)
                     {
-                        this.cr = false;
+                        cr = false;
                     }
                     else
                     {
-                        this.line++;
-                        this.pos = 0;
+                        line++;
+                        pos = 0;
                     }
                     break;
                 case 13:
-                    this.line++;
-                    this.pos = 0;
-                    this.cr = true;
+                    line++;
+                    pos = 0;
+                    cr = true;
                     break;
                 default:
-                    this.pos++;
-                    this.cr = false;
+                    pos++;
+                    cr = false;
                     break;
-                }
+                };
 
-                this.text.append((char) c);
+                text.append((char) c);
 
                 do
                 {
@@ -144,9 +142,9 @@ public class Lexer
                 {
                     accept_state = dfa_state;
                     accept_token = accept[dfa_state];
-                    accept_length = this.text.length();
-                    accept_pos = this.pos;
-                    accept_line = this.line;
+                    accept_length = text.length();
+                    accept_pos = pos;
+                    accept_line = line;
                 }
             }
             else
@@ -157,12 +155,12 @@ public class Lexer
                     {
                     case 0:
                         {
-                            @SuppressWarnings("hiding") Token token = new0(
+                            Token token = new0(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -172,12 +170,12 @@ public class Lexer
                         }
                     case 1:
                         {
-                            @SuppressWarnings("hiding") Token token = new1(
+                            Token token = new1(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -187,12 +185,12 @@ public class Lexer
                         }
                     case 2:
                         {
-                            @SuppressWarnings("hiding") Token token = new2(
+                            Token token = new2(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -202,12 +200,12 @@ public class Lexer
                         }
                     case 3:
                         {
-                            @SuppressWarnings("hiding") Token token = new3(
+                            Token token = new3(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -217,13 +215,13 @@ public class Lexer
                         }
                     case 4:
                         {
-                            @SuppressWarnings("hiding") Token token = new4(
+                            Token token = new4(
                                 getText(accept_length),
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -233,13 +231,13 @@ public class Lexer
                         }
                     case 5:
                         {
-                            @SuppressWarnings("hiding") Token token = new5(
+                            Token token = new5(
                                 getText(accept_length),
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -249,12 +247,12 @@ public class Lexer
                         }
                     case 6:
                         {
-                            @SuppressWarnings("hiding") Token token = new6(
+                            Token token = new6(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -264,12 +262,12 @@ public class Lexer
                         }
                     case 7:
                         {
-                            @SuppressWarnings("hiding") Token token = new7(
+                            Token token = new7(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -279,12 +277,12 @@ public class Lexer
                         }
                     case 8:
                         {
-                            @SuppressWarnings("hiding") Token token = new8(
+                            Token token = new8(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -294,12 +292,12 @@ public class Lexer
                         }
                     case 9:
                         {
-                            @SuppressWarnings("hiding") Token token = new9(
+                            Token token = new9(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -309,12 +307,12 @@ public class Lexer
                         }
                     case 10:
                         {
-                            @SuppressWarnings("hiding") Token token = new10(
+                            Token token = new10(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -324,12 +322,12 @@ public class Lexer
                         }
                     case 11:
                         {
-                            @SuppressWarnings("hiding") Token token = new11(
+                            Token token = new11(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -339,13 +337,13 @@ public class Lexer
                         }
                     case 12:
                         {
-                            @SuppressWarnings("hiding") Token token = new12(
+                            Token token = new12(
                                 getText(accept_length),
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -355,13 +353,13 @@ public class Lexer
                         }
                     case 13:
                         {
-                            @SuppressWarnings("hiding") Token token = new13(
+                            Token token = new13(
                                 getText(accept_length),
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -371,12 +369,12 @@ public class Lexer
                         }
                     case 14:
                         {
-                            @SuppressWarnings("hiding") Token token = new14(
+                            Token token = new14(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -386,12 +384,12 @@ public class Lexer
                         }
                     case 15:
                         {
-                            @SuppressWarnings("hiding") Token token = new15(
+                            Token token = new15(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -401,12 +399,12 @@ public class Lexer
                         }
                     case 16:
                         {
-                            @SuppressWarnings("hiding") Token token = new16(
+                            Token token = new16(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -416,12 +414,12 @@ public class Lexer
                         }
                     case 17:
                         {
-                            @SuppressWarnings("hiding") Token token = new17(
+                            Token token = new17(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -431,13 +429,13 @@ public class Lexer
                         }
                     case 18:
                         {
-                            @SuppressWarnings("hiding") Token token = new18(
+                            Token token = new18(
                                 getText(accept_length),
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -447,12 +445,12 @@ public class Lexer
                         }
                     case 19:
                         {
-                            @SuppressWarnings("hiding") Token token = new19(
+                            Token token = new19(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -462,12 +460,12 @@ public class Lexer
                         }
                     case 20:
                         {
-                            @SuppressWarnings("hiding") Token token = new20(
+                            Token token = new20(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -477,12 +475,12 @@ public class Lexer
                         }
                     case 21:
                         {
-                            @SuppressWarnings("hiding") Token token = new21(
+                            Token token = new21(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -492,12 +490,12 @@ public class Lexer
                         }
                     case 22:
                         {
-                            @SuppressWarnings("hiding") Token token = new22(
+                            Token token = new22(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -507,12 +505,12 @@ public class Lexer
                         }
                     case 23:
                         {
-                            @SuppressWarnings("hiding") Token token = new23(
+                            Token token = new23(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -522,12 +520,12 @@ public class Lexer
                         }
                     case 24:
                         {
-                            @SuppressWarnings("hiding") Token token = new24(
+                            Token token = new24(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -537,12 +535,12 @@ public class Lexer
                         }
                     case 25:
                         {
-                            @SuppressWarnings("hiding") Token token = new25(
+                            Token token = new25(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -552,12 +550,12 @@ public class Lexer
                         }
                     case 26:
                         {
-                            @SuppressWarnings("hiding") Token token = new26(
+                            Token token = new26(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -567,12 +565,12 @@ public class Lexer
                         }
                     case 27:
                         {
-                            @SuppressWarnings("hiding") Token token = new27(
+                            Token token = new27(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -582,12 +580,12 @@ public class Lexer
                         }
                     case 28:
                         {
-                            @SuppressWarnings("hiding") Token token = new28(
+                            Token token = new28(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -597,12 +595,12 @@ public class Lexer
                         }
                     case 29:
                         {
-                            @SuppressWarnings("hiding") Token token = new29(
+                            Token token = new29(
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -612,13 +610,13 @@ public class Lexer
                         }
                     case 30:
                         {
-                            @SuppressWarnings("hiding") Token token = new30(
+                            Token token = new30(
                                 getText(accept_length),
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -628,13 +626,13 @@ public class Lexer
                         }
                     case 31:
                         {
-                            @SuppressWarnings("hiding") Token token = new31(
+                            Token token = new31(
                                 getText(accept_length),
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -644,13 +642,13 @@ public class Lexer
                         }
                     case 32:
                         {
-                            @SuppressWarnings("hiding") Token token = new32(
+                            Token token = new32(
                                 getText(accept_length),
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -660,13 +658,13 @@ public class Lexer
                         }
                     case 33:
                         {
-                            @SuppressWarnings("hiding") Token token = new33(
+                            Token token = new33(
                                 getText(accept_length),
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -676,13 +674,13 @@ public class Lexer
                         }
                     case 34:
                         {
-                            @SuppressWarnings("hiding") Token token = new34(
+                            Token token = new34(
                                 getText(accept_length),
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -692,13 +690,13 @@ public class Lexer
                         }
                     case 35:
                         {
-                            @SuppressWarnings("hiding") Token token = new35(
+                            Token token = new35(
                                 getText(accept_length),
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.CORPO_LINHA; break;
@@ -708,13 +706,13 @@ public class Lexer
                         }
                     case 36:
                         {
-                            @SuppressWarnings("hiding") Token token = new36(
+                            Token token = new36(
                                 getText(accept_length),
                                 start_line + 1,
                                 start_pos + 1);
                             pushBack(accept_length);
-                            this.pos = accept_pos;
-                            this.line = accept_line;
+                            pos = accept_pos;
+                            line = accept_line;
                             switch(state.id())
                             {
                                 case 1: state = State.INICIO_LINHA; break;
@@ -726,72 +724,74 @@ public class Lexer
                 }
                 else
                 {
-                    if(this.text.length() > 0)
+                    if(text.length() > 0)
                     {
                         throw new LexerException(
                             "[" + (start_line + 1) + "," + (start_pos + 1) + "]" +
-                            " Unknown token: " + this.text);
+                            " Unknown token: " + text);
                     }
-
-                    @SuppressWarnings("hiding") EOF token = new EOF(
-                        start_line + 1,
-                        start_pos + 1);
-                    return token;
+                    else
+                    {
+                        EOF token = new EOF(
+                            start_line + 1,
+                            start_pos + 1);
+                        return token;
+                    }
                 }
             }
         }
     }
 
-    Token new0(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TKwNumero(line, pos); }
-    Token new1(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TKwBooleano(line, pos); }
-    Token new2(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TLitV(line, pos); }
-    Token new3(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TLitF(line, pos); }
-    Token new4(@SuppressWarnings("hiding") String text, @SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TNumeralReal(text, line, pos); }
-    Token new5(@SuppressWarnings("hiding") String text, @SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TNumeralInt(text, line, pos); }
-    Token new6(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TInicio(line, pos); }
-    Token new7(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TSoma(line, pos); }
-    Token new8(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TSubtracao(line, pos); }
-    Token new9(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TMultiplicacao(line, pos); }
-    Token new10(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TDivisaoInteira(line, pos); }
-    Token new11(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TDivisaoReal(line, pos); }
-    Token new12(@SuppressWarnings("hiding") String text, @SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TResto(text, line, pos); }
-    Token new13(@SuppressWarnings("hiding") String text, @SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TPotencia(text, line, pos); }
-    Token new14(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TMaiorQue(line, pos); }
-    Token new15(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TMenorQue(line, pos); }
-    Token new16(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TIgual(line, pos); }
-    Token new17(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TE(line, pos); }
-    Token new18(@SuppressWarnings("hiding") String text, @SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TNao(text, line, pos); }
-    Token new19(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TOu(line, pos); }
-    Token new20(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TAbreColchete(line, pos); }
-    Token new21(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TFechaColchete(line, pos); }
-    Token new22(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TAbreAgrupamento(line, pos); }
-    Token new23(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TFechaAgrupamento(line, pos); }
-    Token new24(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TDoisPontos(line, pos); }
-    Token new25(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TSeparador(line, pos); }
-    Token new26(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TGuarda(line, pos); }
-    Token new27(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TAtribuicao(line, pos); }
-    Token new28(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TCasoPadrao(line, pos); }
-    Token new29(@SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TDeclaracaoConstante(line, pos); }
-    Token new30(@SuppressWarnings("hiding") String text, @SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TIdconst(text, line, pos); }
-    Token new31(@SuppressWarnings("hiding") String text, @SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TIdfuncao(text, line, pos); }
-    Token new32(@SuppressWarnings("hiding") String text, @SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TId(text, line, pos); }
-    Token new33(@SuppressWarnings("hiding") String text, @SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TComentarioBloco(text, line, pos); }
-    Token new34(@SuppressWarnings("hiding") String text, @SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TComentarioLinha(text, line, pos); }
-    Token new35(@SuppressWarnings("hiding") String text, @SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TEspacos(text, line, pos); }
-    Token new36(@SuppressWarnings("hiding") String text, @SuppressWarnings("hiding") int line, @SuppressWarnings("hiding") int pos) { return new TQuebra(text, line, pos); }
+    Token new0(int line, int pos) { return new TKwNumero(line, pos); }
+    Token new1(int line, int pos) { return new TKwBooleano(line, pos); }
+    Token new2(int line, int pos) { return new TLitV(line, pos); }
+    Token new3(int line, int pos) { return new TLitF(line, pos); }
+    Token new4(String text, int line, int pos) { return new TNumeralReal(text, line, pos); }
+    Token new5(String text, int line, int pos) { return new TNumeralInt(text, line, pos); }
+    Token new6(int line, int pos) { return new TInicio(line, pos); }
+    Token new7(int line, int pos) { return new TSoma(line, pos); }
+    Token new8(int line, int pos) { return new TSubtracao(line, pos); }
+    Token new9(int line, int pos) { return new TMultiplicacao(line, pos); }
+    Token new10(int line, int pos) { return new TDivisaoInteira(line, pos); }
+    Token new11(int line, int pos) { return new TDivisaoReal(line, pos); }
+    Token new12(String text, int line, int pos) { return new TResto(text, line, pos); }
+    Token new13(String text, int line, int pos) { return new TPotencia(text, line, pos); }
+    Token new14(int line, int pos) { return new TMaiorQue(line, pos); }
+    Token new15(int line, int pos) { return new TMenorQue(line, pos); }
+    Token new16(int line, int pos) { return new TIgual(line, pos); }
+    Token new17(int line, int pos) { return new TE(line, pos); }
+    Token new18(String text, int line, int pos) { return new TNao(text, line, pos); }
+    Token new19(int line, int pos) { return new TOu(line, pos); }
+    Token new20(int line, int pos) { return new TAbreColchete(line, pos); }
+    Token new21(int line, int pos) { return new TFechaColchete(line, pos); }
+    Token new22(int line, int pos) { return new TAbreAgrupamento(line, pos); }
+    Token new23(int line, int pos) { return new TFechaAgrupamento(line, pos); }
+    Token new24(int line, int pos) { return new TDoisPontos(line, pos); }
+    Token new25(int line, int pos) { return new TSeparador(line, pos); }
+    Token new26(int line, int pos) { return new TGuarda(line, pos); }
+    Token new27(int line, int pos) { return new TAtribuicao(line, pos); }
+    Token new28(int line, int pos) { return new TCasoPadrao(line, pos); }
+    Token new29(int line, int pos) { return new TDeclaracaoConstante(line, pos); }
+    Token new30(String text, int line, int pos) { return new TIdconst(text, line, pos); }
+    Token new31(String text, int line, int pos) { return new TIdfuncao(text, line, pos); }
+    Token new32(String text, int line, int pos) { return new TId(text, line, pos); }
+    Token new33(String text, int line, int pos) { return new TComentarioBloco(text, line, pos); }
+    Token new34(String text, int line, int pos) { return new TComentarioLinha(text, line, pos); }
+    Token new35(String text, int line, int pos) { return new TEspacos(text, line, pos); }
+    Token new36(String text, int line, int pos) { return new TQuebra(text, line, pos); }
 
     private int getChar() throws IOException
     {
-        if(this.eof)
+        if(eof)
         {
             return -1;
         }
 
-        int result = this.in.read();
+        int result = in.read();
 
         if(result == -1)
         {
-            this.eof = true;
+            eof = true;
         }
 
         return result;
@@ -799,29 +799,29 @@ public class Lexer
 
     private void pushBack(int acceptLength) throws IOException
     {
-        int length = this.text.length();
+        int length = text.length();
         for(int i = length - 1; i >= acceptLength; i--)
         {
-            this.eof = false;
+            eof = false;
 
-            this.in.unread(this.text.charAt(i));
+            in.unread(text.charAt(i));
         }
     }
 
-    protected void unread(@SuppressWarnings("hiding") Token token) throws IOException
+    protected void unread(Token token) throws IOException
     {
-        @SuppressWarnings("hiding") String text = token.getText();
+        String text = token.getText();
         int length = text.length();
 
         for(int i = length - 1; i >= 0; i--)
         {
-            this.eof = false;
+            eof = false;
 
-            this.in.unread(text.charAt(i));
+            in.unread(text.charAt(i));
         }
 
-        this.pos = token.getPos() - 1;
-        this.line = token.getLine() - 1;
+        pos = token.getPos() - 1;
+        line = token.getLine() - 1;
     }
 
     private String getText(int acceptLength)
@@ -829,7 +829,7 @@ public class Lexer
         StringBuffer s = new StringBuffer(acceptLength);
         for(int i = 0; i < acceptLength; i++)
         {
-            s.append(this.text.charAt(i));
+            s.append(text.charAt(i));
         }
 
         return s.toString();
@@ -1001,14 +1001,14 @@ public class Lexer
 
         private int id;
 
-        private State(@SuppressWarnings("hiding") int id)
+        private State(int id)
         {
             this.id = id;
         }
 
         public int id()
         {
-            return this.id;
+            return id;
         }
     }
 

@@ -2,31 +2,27 @@
 
 package quinas.node;
 
+import java.util.*;
 import quinas.analysis.*;
 
-@SuppressWarnings("nls")
 public final class ATipoBooleanoDefTipo extends PDefTipo
 {
     private TKwBooleano _kwBooleano_;
 
     public ATipoBooleanoDefTipo()
     {
-        // Constructor
     }
 
     public ATipoBooleanoDefTipo(
-        @SuppressWarnings("hiding") TKwBooleano _kwBooleano_)
+        TKwBooleano _kwBooleano_)
     {
-        // Constructor
         setKwBooleano(_kwBooleano_);
 
     }
-
-    @Override
     public Object clone()
     {
         return new ATipoBooleanoDefTipo(
-            cloneNode(this._kwBooleano_));
+            (TKwBooleano) cloneNode(_kwBooleano_));
     }
 
     public void apply(Switch sw)
@@ -36,14 +32,14 @@ public final class ATipoBooleanoDefTipo extends PDefTipo
 
     public TKwBooleano getKwBooleano()
     {
-        return this._kwBooleano_;
+        return _kwBooleano_;
     }
 
     public void setKwBooleano(TKwBooleano node)
     {
-        if(this._kwBooleano_ != null)
+        if(_kwBooleano_ != null)
         {
-            this._kwBooleano_.parent(null);
+            _kwBooleano_.parent(null);
         }
 
         if(node != null)
@@ -56,39 +52,32 @@ public final class ATipoBooleanoDefTipo extends PDefTipo
             node.parent(this);
         }
 
-        this._kwBooleano_ = node;
+        _kwBooleano_ = node;
     }
 
-    @Override
     public String toString()
     {
         return ""
-            + toString(this._kwBooleano_);
+            + toString(_kwBooleano_);
     }
 
-    @Override
-    void removeChild(@SuppressWarnings("unused") Node child)
+    void removeChild(Node child)
     {
-        // Remove child
-        if(this._kwBooleano_ == child)
+        if(_kwBooleano_ == child)
         {
-            this._kwBooleano_ = null;
+            _kwBooleano_ = null;
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 
-    @Override
-    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
+    void replaceChild(Node oldChild, Node newChild)
     {
-        // Replace child
-        if(this._kwBooleano_ == oldChild)
+        if(_kwBooleano_ == oldChild)
         {
             setKwBooleano((TKwBooleano) newChild);
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 }

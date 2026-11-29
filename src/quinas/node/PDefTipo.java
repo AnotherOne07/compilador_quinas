@@ -4,5 +4,4 @@ package quinas.node;
 
 public abstract class PDefTipo extends Node
 {
-    // Empty body
 }

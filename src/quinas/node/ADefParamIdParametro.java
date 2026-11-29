@@ -2,9 +2,9 @@
 
 package quinas.node;
 
+import java.util.*;
 import quinas.analysis.*;
 
-@SuppressWarnings("nls")
 public final class ADefParamIdParametro extends PParametro
 {
     private PDefTipo _defTipo_;
@@ -12,26 +12,22 @@ public final class ADefParamIdParametro extends PParametro
 
     public ADefParamIdParametro()
     {
-        // Constructor
     }
 
     public ADefParamIdParametro(
-        @SuppressWarnings("hiding") PDefTipo _defTipo_,
-        @SuppressWarnings("hiding") TId _id_)
+        PDefTipo _defTipo_,
+        TId _id_)
     {
-        // Constructor
         setDefTipo(_defTipo_);
 
         setId(_id_);
 
     }
-
-    @Override
     public Object clone()
     {
         return new ADefParamIdParametro(
-            cloneNode(this._defTipo_),
-            cloneNode(this._id_));
+            (PDefTipo) cloneNode(_defTipo_),
+            (TId) cloneNode(_id_));
     }
 
     public void apply(Switch sw)
@@ -41,14 +37,14 @@ public final class ADefParamIdParametro extends PParametro
 
     public PDefTipo getDefTipo()
     {
-        return this._defTipo_;
+        return _defTipo_;
     }
 
     public void setDefTipo(PDefTipo node)
     {
-        if(this._defTipo_ != null)
+        if(_defTipo_ != null)
         {
-            this._defTipo_.parent(null);
+            _defTipo_.parent(null);
         }
 
         if(node != null)
@@ -61,19 +57,19 @@ public final class ADefParamIdParametro extends PParametro
             node.parent(this);
         }
 
-        this._defTipo_ = node;
+        _defTipo_ = node;
     }
 
     public TId getId()
     {
-        return this._id_;
+        return _id_;
     }
 
     public void setId(TId node)
     {
-        if(this._id_ != null)
+        if(_id_ != null)
         {
-            this._id_.parent(null);
+            _id_.parent(null);
         }
 
         if(node != null)
@@ -86,52 +82,45 @@ public final class ADefParamIdParametro extends PParametro
             node.parent(this);
         }
 
-        this._id_ = node;
+        _id_ = node;
     }
 
-    @Override
     public String toString()
     {
         return ""
-            + toString(this._defTipo_)
-            + toString(this._id_);
+            + toString(_defTipo_)
+            + toString(_id_);
     }
 
-    @Override
-    void removeChild(@SuppressWarnings("unused") Node child)
+    void removeChild(Node child)
     {
-        // Remove child
-        if(this._defTipo_ == child)
+        if(_defTipo_ == child)
         {
-            this._defTipo_ = null;
+            _defTipo_ = null;
             return;
         }
 
-        if(this._id_ == child)
+        if(_id_ == child)
         {
-            this._id_ = null;
+            _id_ = null;
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 
-    @Override
-    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
+    void replaceChild(Node oldChild, Node newChild)
     {
-        // Replace child
-        if(this._defTipo_ == oldChild)
+        if(_defTipo_ == oldChild)
         {
             setDefTipo((PDefTipo) newChild);
             return;
         }
 
-        if(this._id_ == oldChild)
+        if(_id_ == oldChild)
         {
             setId((TId) newChild);
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 }

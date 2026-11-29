@@ -2,9 +2,9 @@
 
 package quinas.node;
 
+import java.util.*;
 import quinas.analysis.*;
 
-@SuppressWarnings("nls")
 public final class AExpGuarda extends PExpGuarda
 {
     private PExp _condicao_;
@@ -12,26 +12,22 @@ public final class AExpGuarda extends PExpGuarda
 
     public AExpGuarda()
     {
-        // Constructor
     }
 
     public AExpGuarda(
-        @SuppressWarnings("hiding") PExp _condicao_,
-        @SuppressWarnings("hiding") PExp _resultado_)
+        PExp _condicao_,
+        PExp _resultado_)
     {
-        // Constructor
         setCondicao(_condicao_);
 
         setResultado(_resultado_);
 
     }
-
-    @Override
     public Object clone()
     {
         return new AExpGuarda(
-            cloneNode(this._condicao_),
-            cloneNode(this._resultado_));
+            (PExp) cloneNode(_condicao_),
+            (PExp) cloneNode(_resultado_));
     }
 
     public void apply(Switch sw)
@@ -41,14 +37,14 @@ public final class AExpGuarda extends PExpGuarda
 
     public PExp getCondicao()
     {
-        return this._condicao_;
+        return _condicao_;
     }
 
     public void setCondicao(PExp node)
     {
-        if(this._condicao_ != null)
+        if(_condicao_ != null)
         {
-            this._condicao_.parent(null);
+            _condicao_.parent(null);
         }
 
         if(node != null)
@@ -61,19 +57,19 @@ public final class AExpGuarda extends PExpGuarda
             node.parent(this);
         }
 
-        this._condicao_ = node;
+        _condicao_ = node;
     }
 
     public PExp getResultado()
     {
-        return this._resultado_;
+        return _resultado_;
     }
 
     public void setResultado(PExp node)
     {
-        if(this._resultado_ != null)
+        if(_resultado_ != null)
         {
-            this._resultado_.parent(null);
+            _resultado_.parent(null);
         }
 
         if(node != null)
@@ -86,52 +82,45 @@ public final class AExpGuarda extends PExpGuarda
             node.parent(this);
         }
 
-        this._resultado_ = node;
+        _resultado_ = node;
     }
 
-    @Override
     public String toString()
     {
         return ""
-            + toString(this._condicao_)
-            + toString(this._resultado_);
+            + toString(_condicao_)
+            + toString(_resultado_);
     }
 
-    @Override
-    void removeChild(@SuppressWarnings("unused") Node child)
+    void removeChild(Node child)
     {
-        // Remove child
-        if(this._condicao_ == child)
+        if(_condicao_ == child)
         {
-            this._condicao_ = null;
+            _condicao_ = null;
             return;
         }
 
-        if(this._resultado_ == child)
+        if(_resultado_ == child)
         {
-            this._resultado_ = null;
+            _resultado_ = null;
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 
-    @Override
-    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
+    void replaceChild(Node oldChild, Node newChild)
     {
-        // Replace child
-        if(this._condicao_ == oldChild)
+        if(_condicao_ == oldChild)
         {
             setCondicao((PExp) newChild);
             return;
         }
 
-        if(this._resultado_ == oldChild)
+        if(_resultado_ == oldChild)
         {
             setResultado((PExp) newChild);
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 }

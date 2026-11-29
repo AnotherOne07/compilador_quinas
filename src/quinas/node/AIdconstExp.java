@@ -2,31 +2,27 @@
 
 package quinas.node;
 
+import java.util.*;
 import quinas.analysis.*;
 
-@SuppressWarnings("nls")
 public final class AIdconstExp extends PExp
 {
     private TIdconst _idconst_;
 
     public AIdconstExp()
     {
-        // Constructor
     }
 
     public AIdconstExp(
-        @SuppressWarnings("hiding") TIdconst _idconst_)
+        TIdconst _idconst_)
     {
-        // Constructor
         setIdconst(_idconst_);
 
     }
-
-    @Override
     public Object clone()
     {
         return new AIdconstExp(
-            cloneNode(this._idconst_));
+            (TIdconst) cloneNode(_idconst_));
     }
 
     public void apply(Switch sw)
@@ -36,14 +32,14 @@ public final class AIdconstExp extends PExp
 
     public TIdconst getIdconst()
     {
-        return this._idconst_;
+        return _idconst_;
     }
 
     public void setIdconst(TIdconst node)
     {
-        if(this._idconst_ != null)
+        if(_idconst_ != null)
         {
-            this._idconst_.parent(null);
+            _idconst_.parent(null);
         }
 
         if(node != null)
@@ -56,39 +52,32 @@ public final class AIdconstExp extends PExp
             node.parent(this);
         }
 
-        this._idconst_ = node;
+        _idconst_ = node;
     }
 
-    @Override
     public String toString()
     {
         return ""
-            + toString(this._idconst_);
+            + toString(_idconst_);
     }
 
-    @Override
-    void removeChild(@SuppressWarnings("unused") Node child)
+    void removeChild(Node child)
     {
-        // Remove child
-        if(this._idconst_ == child)
+        if(_idconst_ == child)
         {
-            this._idconst_ = null;
+            _idconst_ = null;
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 
-    @Override
-    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
+    void replaceChild(Node oldChild, Node newChild)
     {
-        // Replace child
-        if(this._idconst_ == oldChild)
+        if(_idconst_ == oldChild)
         {
             setIdconst((TIdconst) newChild);
             return;
         }
 
-        throw new RuntimeException("Not a child.");
     }
 }

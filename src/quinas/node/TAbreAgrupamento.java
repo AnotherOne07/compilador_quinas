@@ -4,7 +4,6 @@ package quinas.node;
 
 import quinas.analysis.*;
 
-@SuppressWarnings("nls")
 public final class TAbreAgrupamento extends Token
 {
     public TAbreAgrupamento()
@@ -19,7 +18,6 @@ public final class TAbreAgrupamento extends Token
         setPos(pos);
     }
 
-    @Override
     public Object clone()
     {
       return new TAbreAgrupamento(getLine(), getPos());
@@ -30,8 +28,7 @@ public final class TAbreAgrupamento extends Token
         ((Analysis) sw).caseTAbreAgrupamento(this);
     }
 
-    @Override
-    public void setText(@SuppressWarnings("unused") String text)
+    public void setText(String text)
     {
         throw new RuntimeException("Cannot change TAbreAgrupamento text.");
     }

@@ -4,5 +4,4 @@ package quinas.node;
 
 public abstract class PArg extends Node
 {
-    // Empty body
 }
