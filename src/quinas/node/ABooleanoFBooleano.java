@@ -2,27 +2,31 @@
 
 package quinas.node;
 
-import java.util.*;
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class ABooleanoFBooleano extends PBooleano
 {
     private TLitF _litF_;
 
     public ABooleanoFBooleano()
     {
+        // Constructor
     }
 
     public ABooleanoFBooleano(
-        TLitF _litF_)
+        @SuppressWarnings("hiding") TLitF _litF_)
     {
+        // Constructor
         setLitF(_litF_);
 
     }
+
+    @Override
     public Object clone()
     {
         return new ABooleanoFBooleano(
-            (TLitF) cloneNode(_litF_));
+            cloneNode(this._litF_));
     }
 
     public void apply(Switch sw)
@@ -32,14 +36,14 @@ public final class ABooleanoFBooleano extends PBooleano
 
     public TLitF getLitF()
     {
-        return _litF_;
+        return this._litF_;
     }
 
     public void setLitF(TLitF node)
     {
-        if(_litF_ != null)
+        if(this._litF_ != null)
         {
-            _litF_.parent(null);
+            this._litF_.parent(null);
         }
 
         if(node != null)
@@ -52,32 +56,39 @@ public final class ABooleanoFBooleano extends PBooleano
             node.parent(this);
         }
 
-        _litF_ = node;
+        this._litF_ = node;
     }
 
+    @Override
     public String toString()
     {
         return ""
-            + toString(_litF_);
+            + toString(this._litF_);
     }
 
-    void removeChild(Node child)
+    @Override
+    void removeChild(@SuppressWarnings("unused") Node child)
     {
-        if(_litF_ == child)
+        // Remove child
+        if(this._litF_ == child)
         {
-            _litF_ = null;
+            this._litF_ = null;
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 
-    void replaceChild(Node oldChild, Node newChild)
+    @Override
+    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
-        if(_litF_ == oldChild)
+        // Replace child
+        if(this._litF_ == oldChild)
         {
             setLitF((TLitF) newChild);
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 }

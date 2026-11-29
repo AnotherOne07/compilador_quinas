@@ -9,173 +9,207 @@ class TokenIndex extends AnalysisAdapter
 {
     int index;
 
-    public void caseTKwNumero(TKwNumero node)
+    @Override
+    public void caseTKwNumero(@SuppressWarnings("unused") TKwNumero node)
     {
-        index = 0;
+        this.index = 0;
     }
 
-    public void caseTKwBooleano(TKwBooleano node)
+    @Override
+    public void caseTKwBooleano(@SuppressWarnings("unused") TKwBooleano node)
     {
-        index = 1;
+        this.index = 1;
     }
 
-    public void caseTLitV(TLitV node)
+    @Override
+    public void caseTLitV(@SuppressWarnings("unused") TLitV node)
     {
-        index = 2;
+        this.index = 2;
     }
 
-    public void caseTLitF(TLitF node)
+    @Override
+    public void caseTLitF(@SuppressWarnings("unused") TLitF node)
     {
-        index = 3;
+        this.index = 3;
     }
 
-    public void caseTNumeralReal(TNumeralReal node)
+    @Override
+    public void caseTNumeralReal(@SuppressWarnings("unused") TNumeralReal node)
     {
-        index = 4;
+        this.index = 4;
     }
 
-    public void caseTNumeralInt(TNumeralInt node)
+    @Override
+    public void caseTNumeralInt(@SuppressWarnings("unused") TNumeralInt node)
     {
-        index = 5;
+        this.index = 5;
     }
 
-    public void caseTInicio(TInicio node)
+    @Override
+    public void caseTInicio(@SuppressWarnings("unused") TInicio node)
     {
-        index = 6;
+        this.index = 6;
     }
 
-    public void caseTSoma(TSoma node)
+    @Override
+    public void caseTSoma(@SuppressWarnings("unused") TSoma node)
     {
-        index = 7;
+        this.index = 7;
     }
 
-    public void caseTSubtracao(TSubtracao node)
+    @Override
+    public void caseTSubtracao(@SuppressWarnings("unused") TSubtracao node)
     {
-        index = 8;
+        this.index = 8;
     }
 
-    public void caseTMultiplicacao(TMultiplicacao node)
+    @Override
+    public void caseTMultiplicacao(@SuppressWarnings("unused") TMultiplicacao node)
     {
-        index = 9;
+        this.index = 9;
     }
 
-    public void caseTDivisaoInteira(TDivisaoInteira node)
+    @Override
+    public void caseTDivisaoInteira(@SuppressWarnings("unused") TDivisaoInteira node)
     {
-        index = 10;
+        this.index = 10;
     }
 
-    public void caseTDivisaoReal(TDivisaoReal node)
+    @Override
+    public void caseTDivisaoReal(@SuppressWarnings("unused") TDivisaoReal node)
     {
-        index = 11;
+        this.index = 11;
     }
 
-    public void caseTResto(TResto node)
+    @Override
+    public void caseTResto(@SuppressWarnings("unused") TResto node)
     {
-        index = 12;
+        this.index = 12;
     }
 
-    public void caseTPotencia(TPotencia node)
+    @Override
+    public void caseTPotencia(@SuppressWarnings("unused") TPotencia node)
     {
-        index = 13;
+        this.index = 13;
     }
 
-    public void caseTMaiorQue(TMaiorQue node)
+    @Override
+    public void caseTMaiorQue(@SuppressWarnings("unused") TMaiorQue node)
     {
-        index = 14;
+        this.index = 14;
     }
 
-    public void caseTMenorQue(TMenorQue node)
+    @Override
+    public void caseTMenorQue(@SuppressWarnings("unused") TMenorQue node)
     {
-        index = 15;
+        this.index = 15;
     }
 
-    public void caseTIgual(TIgual node)
+    @Override
+    public void caseTIgual(@SuppressWarnings("unused") TIgual node)
     {
-        index = 16;
+        this.index = 16;
     }
 
-    public void caseTE(TE node)
+    @Override
+    public void caseTE(@SuppressWarnings("unused") TE node)
     {
-        index = 17;
+        this.index = 17;
     }
 
-    public void caseTNao(TNao node)
+    @Override
+    public void caseTNao(@SuppressWarnings("unused") TNao node)
     {
-        index = 18;
+        this.index = 18;
     }
 
-    public void caseTOu(TOu node)
+    @Override
+    public void caseTOu(@SuppressWarnings("unused") TOu node)
     {
-        index = 19;
+        this.index = 19;
     }
 
-    public void caseTAbreColchete(TAbreColchete node)
+    @Override
+    public void caseTAbreColchete(@SuppressWarnings("unused") TAbreColchete node)
     {
-        index = 20;
+        this.index = 20;
     }
 
-    public void caseTFechaColchete(TFechaColchete node)
+    @Override
+    public void caseTFechaColchete(@SuppressWarnings("unused") TFechaColchete node)
     {
-        index = 21;
+        this.index = 21;
     }
 
-    public void caseTAbreAgrupamento(TAbreAgrupamento node)
+    @Override
+    public void caseTAbreAgrupamento(@SuppressWarnings("unused") TAbreAgrupamento node)
     {
-        index = 22;
+        this.index = 22;
     }
 
-    public void caseTFechaAgrupamento(TFechaAgrupamento node)
+    @Override
+    public void caseTFechaAgrupamento(@SuppressWarnings("unused") TFechaAgrupamento node)
     {
-        index = 23;
+        this.index = 23;
     }
 
-    public void caseTDoisPontos(TDoisPontos node)
+    @Override
+    public void caseTDoisPontos(@SuppressWarnings("unused") TDoisPontos node)
     {
-        index = 24;
+        this.index = 24;
     }
 
-    public void caseTSeparador(TSeparador node)
+    @Override
+    public void caseTSeparador(@SuppressWarnings("unused") TSeparador node)
     {
-        index = 25;
+        this.index = 25;
     }
 
-    public void caseTGuarda(TGuarda node)
+    @Override
+    public void caseTGuarda(@SuppressWarnings("unused") TGuarda node)
     {
-        index = 26;
+        this.index = 26;
     }
 
-    public void caseTAtribuicao(TAtribuicao node)
+    @Override
+    public void caseTAtribuicao(@SuppressWarnings("unused") TAtribuicao node)
     {
-        index = 27;
+        this.index = 27;
     }
 
-    public void caseTCasoPadrao(TCasoPadrao node)
+    @Override
+    public void caseTCasoPadrao(@SuppressWarnings("unused") TCasoPadrao node)
     {
-        index = 28;
+        this.index = 28;
     }
 
-    public void caseTDeclaracaoConstante(TDeclaracaoConstante node)
+    @Override
+    public void caseTDeclaracaoConstante(@SuppressWarnings("unused") TDeclaracaoConstante node)
     {
-        index = 29;
+        this.index = 29;
     }
 
-    public void caseTIdconst(TIdconst node)
+    @Override
+    public void caseTIdconst(@SuppressWarnings("unused") TIdconst node)
     {
-        index = 30;
+        this.index = 30;
     }
 
-    public void caseTIdfuncao(TIdfuncao node)
+    @Override
+    public void caseTIdfuncao(@SuppressWarnings("unused") TIdfuncao node)
     {
-        index = 31;
+        this.index = 31;
     }
 
-    public void caseTId(TId node)
+    @Override
+    public void caseTId(@SuppressWarnings("unused") TId node)
     {
-        index = 32;
+        this.index = 32;
     }
 
-    public void caseEOF(EOF node)
+    @Override
+    public void caseEOF(@SuppressWarnings("unused") EOF node)
     {
-        index = 33;
+        this.index = 33;
     }
 }

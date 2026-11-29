@@ -4,4 +4,5 @@ package quinas.node;
 
 public interface Switch
 {
+        // Empty body
 }

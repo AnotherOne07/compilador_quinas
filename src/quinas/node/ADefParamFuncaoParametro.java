@@ -2,27 +2,31 @@
 
 package quinas.node;
 
-import java.util.*;
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class ADefParamFuncaoParametro extends PParametro
 {
-    private PDefIdFuncao _defIdFuncao_;
+    private PAssinatura _assinatura_;
 
     public ADefParamFuncaoParametro()
     {
+        // Constructor
     }
 
     public ADefParamFuncaoParametro(
-        PDefIdFuncao _defIdFuncao_)
+        @SuppressWarnings("hiding") PAssinatura _assinatura_)
     {
-        setDefIdFuncao(_defIdFuncao_);
+        // Constructor
+        setAssinatura(_assinatura_);
 
     }
+
+    @Override
     public Object clone()
     {
         return new ADefParamFuncaoParametro(
-            (PDefIdFuncao) cloneNode(_defIdFuncao_));
+            cloneNode(this._assinatura_));
     }
 
     public void apply(Switch sw)
@@ -30,16 +34,16 @@ public final class ADefParamFuncaoParametro extends PParametro
         ((Analysis) sw).caseADefParamFuncaoParametro(this);
     }
 
-    public PDefIdFuncao getDefIdFuncao()
+    public PAssinatura getAssinatura()
     {
-        return _defIdFuncao_;
+        return this._assinatura_;
     }
 
-    public void setDefIdFuncao(PDefIdFuncao node)
+    public void setAssinatura(PAssinatura node)
     {
-        if(_defIdFuncao_ != null)
+        if(this._assinatura_ != null)
         {
-            _defIdFuncao_.parent(null);
+            this._assinatura_.parent(null);
         }
 
         if(node != null)
@@ -52,32 +56,39 @@ public final class ADefParamFuncaoParametro extends PParametro
             node.parent(this);
         }
 
-        _defIdFuncao_ = node;
+        this._assinatura_ = node;
     }
 
+    @Override
     public String toString()
     {
         return ""
-            + toString(_defIdFuncao_);
+            + toString(this._assinatura_);
     }
 
-    void removeChild(Node child)
+    @Override
+    void removeChild(@SuppressWarnings("unused") Node child)
     {
-        if(_defIdFuncao_ == child)
+        // Remove child
+        if(this._assinatura_ == child)
         {
-            _defIdFuncao_ = null;
+            this._assinatura_ = null;
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 
-    void replaceChild(Node oldChild, Node newChild)
+    @Override
+    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
-        if(_defIdFuncao_ == oldChild)
+        // Replace child
+        if(this._assinatura_ == oldChild)
         {
-            setDefIdFuncao((PDefIdFuncao) newChild);
+            setAssinatura((PAssinatura) newChild);
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 }

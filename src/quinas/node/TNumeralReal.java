@@ -4,6 +4,7 @@ package quinas.node;
 
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class TNumeralReal extends Token
 {
     public TNumeralReal(String text)
@@ -18,6 +19,7 @@ public final class TNumeralReal extends Token
         setPos(pos);
     }
 
+    @Override
     public Object clone()
     {
       return new TNumeralReal(getText(), getLine(), getPos());

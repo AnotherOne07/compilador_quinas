@@ -4,6 +4,7 @@ package quinas.node;
 
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class TFechaAgrupamento extends Token
 {
     public TFechaAgrupamento()
@@ -18,6 +19,7 @@ public final class TFechaAgrupamento extends Token
         setPos(pos);
     }
 
+    @Override
     public Object clone()
     {
       return new TFechaAgrupamento(getLine(), getPos());
@@ -28,7 +30,8 @@ public final class TFechaAgrupamento extends Token
         ((Analysis) sw).caseTFechaAgrupamento(this);
     }
 
-    public void setText(String text)
+    @Override
+    public void setText(@SuppressWarnings("unused") String text)
     {
         throw new RuntimeException("Cannot change TFechaAgrupamento text.");
     }

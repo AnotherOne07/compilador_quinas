@@ -4,6 +4,7 @@ package quinas.node;
 
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class TInicio extends Token
 {
     public TInicio()
@@ -18,6 +19,7 @@ public final class TInicio extends Token
         setPos(pos);
     }
 
+    @Override
     public Object clone()
     {
       return new TInicio(getLine(), getPos());
@@ -28,7 +30,8 @@ public final class TInicio extends Token
         ((Analysis) sw).caseTInicio(this);
     }
 
-    public void setText(String text)
+    @Override
+    public void setText(@SuppressWarnings("unused") String text)
     {
         throw new RuntimeException("Cannot change TInicio text.");
     }

@@ -2,57 +2,41 @@
 
 package quinas.node;
 
-import java.util.*;
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class ADefConst extends PDefConst
 {
-    private TAbreColchete _acExterno_;
     private PDefTipo _defTipo_;
     private TIdconst _idconst_;
-    private TAbreColchete _acInterno_;
-    private PDefCorpoExpressao _defCorpoExpressao_;
-    private TFechaColchete _fcInterno_;
-    private TFechaColchete _fcExterno_;
+    private PExp _valor_;
 
     public ADefConst()
     {
+        // Constructor
     }
 
     public ADefConst(
-        TAbreColchete _acExterno_,
-        PDefTipo _defTipo_,
-        TIdconst _idconst_,
-        TAbreColchete _acInterno_,
-        PDefCorpoExpressao _defCorpoExpressao_,
-        TFechaColchete _fcInterno_,
-        TFechaColchete _fcExterno_)
+        @SuppressWarnings("hiding") PDefTipo _defTipo_,
+        @SuppressWarnings("hiding") TIdconst _idconst_,
+        @SuppressWarnings("hiding") PExp _valor_)
     {
-        setAcExterno(_acExterno_);
-
+        // Constructor
         setDefTipo(_defTipo_);
 
         setIdconst(_idconst_);
 
-        setAcInterno(_acInterno_);
-
-        setDefCorpoExpressao(_defCorpoExpressao_);
-
-        setFcInterno(_fcInterno_);
-
-        setFcExterno(_fcExterno_);
+        setValor(_valor_);
 
     }
+
+    @Override
     public Object clone()
     {
         return new ADefConst(
-            (TAbreColchete) cloneNode(_acExterno_),
-            (PDefTipo) cloneNode(_defTipo_),
-            (TIdconst) cloneNode(_idconst_),
-            (TAbreColchete) cloneNode(_acInterno_),
-            (PDefCorpoExpressao) cloneNode(_defCorpoExpressao_),
-            (TFechaColchete) cloneNode(_fcInterno_),
-            (TFechaColchete) cloneNode(_fcExterno_));
+            cloneNode(this._defTipo_),
+            cloneNode(this._idconst_),
+            cloneNode(this._valor_));
     }
 
     public void apply(Switch sw)
@@ -60,41 +44,16 @@ public final class ADefConst extends PDefConst
         ((Analysis) sw).caseADefConst(this);
     }
 
-    public TAbreColchete getAcExterno()
-    {
-        return _acExterno_;
-    }
-
-    public void setAcExterno(TAbreColchete node)
-    {
-        if(_acExterno_ != null)
-        {
-            _acExterno_.parent(null);
-        }
-
-        if(node != null)
-        {
-            if(node.parent() != null)
-            {
-                node.parent().removeChild(node);
-            }
-
-            node.parent(this);
-        }
-
-        _acExterno_ = node;
-    }
-
     public PDefTipo getDefTipo()
     {
-        return _defTipo_;
+        return this._defTipo_;
     }
 
     public void setDefTipo(PDefTipo node)
     {
-        if(_defTipo_ != null)
+        if(this._defTipo_ != null)
         {
-            _defTipo_.parent(null);
+            this._defTipo_.parent(null);
         }
 
         if(node != null)
@@ -107,19 +66,19 @@ public final class ADefConst extends PDefConst
             node.parent(this);
         }
 
-        _defTipo_ = node;
+        this._defTipo_ = node;
     }
 
     public TIdconst getIdconst()
     {
-        return _idconst_;
+        return this._idconst_;
     }
 
     public void setIdconst(TIdconst node)
     {
-        if(_idconst_ != null)
+        if(this._idconst_ != null)
         {
-            _idconst_.parent(null);
+            this._idconst_.parent(null);
         }
 
         if(node != null)
@@ -132,19 +91,19 @@ public final class ADefConst extends PDefConst
             node.parent(this);
         }
 
-        _idconst_ = node;
+        this._idconst_ = node;
     }
 
-    public TAbreColchete getAcInterno()
+    public PExp getValor()
     {
-        return _acInterno_;
+        return this._valor_;
     }
 
-    public void setAcInterno(TAbreColchete node)
+    public void setValor(PExp node)
     {
-        if(_acInterno_ != null)
+        if(this._valor_ != null)
         {
-            _acInterno_.parent(null);
+            this._valor_.parent(null);
         }
 
         if(node != null)
@@ -157,185 +116,65 @@ public final class ADefConst extends PDefConst
             node.parent(this);
         }
 
-        _acInterno_ = node;
+        this._valor_ = node;
     }
 
-    public PDefCorpoExpressao getDefCorpoExpressao()
-    {
-        return _defCorpoExpressao_;
-    }
-
-    public void setDefCorpoExpressao(PDefCorpoExpressao node)
-    {
-        if(_defCorpoExpressao_ != null)
-        {
-            _defCorpoExpressao_.parent(null);
-        }
-
-        if(node != null)
-        {
-            if(node.parent() != null)
-            {
-                node.parent().removeChild(node);
-            }
-
-            node.parent(this);
-        }
-
-        _defCorpoExpressao_ = node;
-    }
-
-    public TFechaColchete getFcInterno()
-    {
-        return _fcInterno_;
-    }
-
-    public void setFcInterno(TFechaColchete node)
-    {
-        if(_fcInterno_ != null)
-        {
-            _fcInterno_.parent(null);
-        }
-
-        if(node != null)
-        {
-            if(node.parent() != null)
-            {
-                node.parent().removeChild(node);
-            }
-
-            node.parent(this);
-        }
-
-        _fcInterno_ = node;
-    }
-
-    public TFechaColchete getFcExterno()
-    {
-        return _fcExterno_;
-    }
-
-    public void setFcExterno(TFechaColchete node)
-    {
-        if(_fcExterno_ != null)
-        {
-            _fcExterno_.parent(null);
-        }
-
-        if(node != null)
-        {
-            if(node.parent() != null)
-            {
-                node.parent().removeChild(node);
-            }
-
-            node.parent(this);
-        }
-
-        _fcExterno_ = node;
-    }
-
+    @Override
     public String toString()
     {
         return ""
-            + toString(_acExterno_)
-            + toString(_defTipo_)
-            + toString(_idconst_)
-            + toString(_acInterno_)
-            + toString(_defCorpoExpressao_)
-            + toString(_fcInterno_)
-            + toString(_fcExterno_);
+            + toString(this._defTipo_)
+            + toString(this._idconst_)
+            + toString(this._valor_);
     }
 
-    void removeChild(Node child)
+    @Override
+    void removeChild(@SuppressWarnings("unused") Node child)
     {
-        if(_acExterno_ == child)
+        // Remove child
+        if(this._defTipo_ == child)
         {
-            _acExterno_ = null;
+            this._defTipo_ = null;
             return;
         }
 
-        if(_defTipo_ == child)
+        if(this._idconst_ == child)
         {
-            _defTipo_ = null;
+            this._idconst_ = null;
             return;
         }
 
-        if(_idconst_ == child)
+        if(this._valor_ == child)
         {
-            _idconst_ = null;
+            this._valor_ = null;
             return;
         }
 
-        if(_acInterno_ == child)
-        {
-            _acInterno_ = null;
-            return;
-        }
-
-        if(_defCorpoExpressao_ == child)
-        {
-            _defCorpoExpressao_ = null;
-            return;
-        }
-
-        if(_fcInterno_ == child)
-        {
-            _fcInterno_ = null;
-            return;
-        }
-
-        if(_fcExterno_ == child)
-        {
-            _fcExterno_ = null;
-            return;
-        }
-
+        throw new RuntimeException("Not a child.");
     }
 
-    void replaceChild(Node oldChild, Node newChild)
+    @Override
+    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
-        if(_acExterno_ == oldChild)
-        {
-            setAcExterno((TAbreColchete) newChild);
-            return;
-        }
-
-        if(_defTipo_ == oldChild)
+        // Replace child
+        if(this._defTipo_ == oldChild)
         {
             setDefTipo((PDefTipo) newChild);
             return;
         }
 
-        if(_idconst_ == oldChild)
+        if(this._idconst_ == oldChild)
         {
             setIdconst((TIdconst) newChild);
             return;
         }
 
-        if(_acInterno_ == oldChild)
+        if(this._valor_ == oldChild)
         {
-            setAcInterno((TAbreColchete) newChild);
+            setValor((PExp) newChild);
             return;
         }
 
-        if(_defCorpoExpressao_ == oldChild)
-        {
-            setDefCorpoExpressao((PDefCorpoExpressao) newChild);
-            return;
-        }
-
-        if(_fcInterno_ == oldChild)
-        {
-            setFcInterno((TFechaColchete) newChild);
-            return;
-        }
-
-        if(_fcExterno_ == oldChild)
-        {
-            setFcExterno((TFechaColchete) newChild);
-            return;
-        }
-
+        throw new RuntimeException("Not a child.");
     }
 }

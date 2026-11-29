@@ -2,27 +2,31 @@
 
 package quinas.node;
 
-import java.util.*;
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class ATipoBooleanoDefTipo extends PDefTipo
 {
     private TKwBooleano _kwBooleano_;
 
     public ATipoBooleanoDefTipo()
     {
+        // Constructor
     }
 
     public ATipoBooleanoDefTipo(
-        TKwBooleano _kwBooleano_)
+        @SuppressWarnings("hiding") TKwBooleano _kwBooleano_)
     {
+        // Constructor
         setKwBooleano(_kwBooleano_);
 
     }
+
+    @Override
     public Object clone()
     {
         return new ATipoBooleanoDefTipo(
-            (TKwBooleano) cloneNode(_kwBooleano_));
+            cloneNode(this._kwBooleano_));
     }
 
     public void apply(Switch sw)
@@ -32,14 +36,14 @@ public final class ATipoBooleanoDefTipo extends PDefTipo
 
     public TKwBooleano getKwBooleano()
     {
-        return _kwBooleano_;
+        return this._kwBooleano_;
     }
 
     public void setKwBooleano(TKwBooleano node)
     {
-        if(_kwBooleano_ != null)
+        if(this._kwBooleano_ != null)
         {
-            _kwBooleano_.parent(null);
+            this._kwBooleano_.parent(null);
         }
 
         if(node != null)
@@ -52,32 +56,39 @@ public final class ATipoBooleanoDefTipo extends PDefTipo
             node.parent(this);
         }
 
-        _kwBooleano_ = node;
+        this._kwBooleano_ = node;
     }
 
+    @Override
     public String toString()
     {
         return ""
-            + toString(_kwBooleano_);
+            + toString(this._kwBooleano_);
     }
 
-    void removeChild(Node child)
+    @Override
+    void removeChild(@SuppressWarnings("unused") Node child)
     {
-        if(_kwBooleano_ == child)
+        // Remove child
+        if(this._kwBooleano_ == child)
         {
-            _kwBooleano_ = null;
+            this._kwBooleano_ = null;
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 
-    void replaceChild(Node oldChild, Node newChild)
+    @Override
+    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
-        if(_kwBooleano_ == oldChild)
+        // Replace child
+        if(this._kwBooleano_ == oldChild)
         {
             setKwBooleano((TKwBooleano) newChild);
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 }

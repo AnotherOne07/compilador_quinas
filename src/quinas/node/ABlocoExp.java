@@ -5,34 +5,34 @@ package quinas.node;
 import java.util.*;
 import quinas.analysis.*;
 
-public final class ABlocoExp extends PBlocoExp
+@SuppressWarnings("nls")
+public final class ABlocoExp extends PExp
 {
-    private TAbreColchete _abreColchete_;
-    private PBlocoInterno _blocoInterno_;
-    private TFechaColchete _fechaColchete_;
+    private final LinkedList<PDefConst> _constantes_ = new LinkedList<PDefConst>();
+    private PExp _corpo_;
 
     public ABlocoExp()
     {
+        // Constructor
     }
 
     public ABlocoExp(
-        TAbreColchete _abreColchete_,
-        PBlocoInterno _blocoInterno_,
-        TFechaColchete _fechaColchete_)
+        @SuppressWarnings("hiding") List<PDefConst> _constantes_,
+        @SuppressWarnings("hiding") PExp _corpo_)
     {
-        setAbreColchete(_abreColchete_);
+        // Constructor
+        setConstantes(_constantes_);
 
-        setBlocoInterno(_blocoInterno_);
-
-        setFechaColchete(_fechaColchete_);
+        setCorpo(_corpo_);
 
     }
+
+    @Override
     public Object clone()
     {
         return new ABlocoExp(
-            (TAbreColchete) cloneNode(_abreColchete_),
-            (PBlocoInterno) cloneNode(_blocoInterno_),
-            (TFechaColchete) cloneNode(_fechaColchete_));
+            cloneList(this._constantes_),
+            cloneNode(this._corpo_));
     }
 
     public void apply(Switch sw)
@@ -40,16 +40,36 @@ public final class ABlocoExp extends PBlocoExp
         ((Analysis) sw).caseABlocoExp(this);
     }
 
-    public TAbreColchete getAbreColchete()
+    public LinkedList<PDefConst> getConstantes()
     {
-        return _abreColchete_;
+        return this._constantes_;
     }
 
-    public void setAbreColchete(TAbreColchete node)
+    public void setConstantes(List<PDefConst> list)
     {
-        if(_abreColchete_ != null)
+        this._constantes_.clear();
+        this._constantes_.addAll(list);
+        for(PDefConst e : list)
         {
-            _abreColchete_.parent(null);
+            if(e.parent() != null)
+            {
+                e.parent().removeChild(e);
+            }
+
+            e.parent(this);
+        }
+    }
+
+    public PExp getCorpo()
+    {
+        return this._corpo_;
+    }
+
+    public void setCorpo(PExp node)
+    {
+        if(this._corpo_ != null)
+        {
+            this._corpo_.parent(null);
         }
 
         if(node != null)
@@ -62,108 +82,63 @@ public final class ABlocoExp extends PBlocoExp
             node.parent(this);
         }
 
-        _abreColchete_ = node;
+        this._corpo_ = node;
     }
 
-    public PBlocoInterno getBlocoInterno()
-    {
-        return _blocoInterno_;
-    }
-
-    public void setBlocoInterno(PBlocoInterno node)
-    {
-        if(_blocoInterno_ != null)
-        {
-            _blocoInterno_.parent(null);
-        }
-
-        if(node != null)
-        {
-            if(node.parent() != null)
-            {
-                node.parent().removeChild(node);
-            }
-
-            node.parent(this);
-        }
-
-        _blocoInterno_ = node;
-    }
-
-    public TFechaColchete getFechaColchete()
-    {
-        return _fechaColchete_;
-    }
-
-    public void setFechaColchete(TFechaColchete node)
-    {
-        if(_fechaColchete_ != null)
-        {
-            _fechaColchete_.parent(null);
-        }
-
-        if(node != null)
-        {
-            if(node.parent() != null)
-            {
-                node.parent().removeChild(node);
-            }
-
-            node.parent(this);
-        }
-
-        _fechaColchete_ = node;
-    }
-
+    @Override
     public String toString()
     {
         return ""
-            + toString(_abreColchete_)
-            + toString(_blocoInterno_)
-            + toString(_fechaColchete_);
+            + toString(this._constantes_)
+            + toString(this._corpo_);
     }
 
-    void removeChild(Node child)
+    @Override
+    void removeChild(@SuppressWarnings("unused") Node child)
     {
-        if(_abreColchete_ == child)
+        // Remove child
+        if(this._constantes_.remove(child))
         {
-            _abreColchete_ = null;
             return;
         }
 
-        if(_blocoInterno_ == child)
+        if(this._corpo_ == child)
         {
-            _blocoInterno_ = null;
+            this._corpo_ = null;
             return;
         }
 
-        if(_fechaColchete_ == child)
-        {
-            _fechaColchete_ = null;
-            return;
-        }
-
+        throw new RuntimeException("Not a child.");
     }
 
-    void replaceChild(Node oldChild, Node newChild)
+    @Override
+    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
-        if(_abreColchete_ == oldChild)
+        // Replace child
+        for(ListIterator<PDefConst> i = this._constantes_.listIterator(); i.hasNext();)
         {
-            setAbreColchete((TAbreColchete) newChild);
+            if(i.next() == oldChild)
+            {
+                if(newChild != null)
+                {
+                    i.set((PDefConst) newChild);
+                    newChild.parent(this);
+                    oldChild.parent(null);
+                    return;
+                }
+
+                i.remove();
+                oldChild.parent(null);
+                return;
+            }
+        }
+
+        if(this._corpo_ == oldChild)
+        {
+            setCorpo((PExp) newChild);
             return;
         }
 
-        if(_blocoInterno_ == oldChild)
-        {
-            setBlocoInterno((PBlocoInterno) newChild);
-            return;
-        }
-
-        if(_fechaColchete_ == oldChild)
-        {
-            setFechaColchete((TFechaColchete) newChild);
-            return;
-        }
-
+        throw new RuntimeException("Not a child.");
     }
 }

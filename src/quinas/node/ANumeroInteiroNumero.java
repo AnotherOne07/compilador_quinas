@@ -2,27 +2,31 @@
 
 package quinas.node;
 
-import java.util.*;
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class ANumeroInteiroNumero extends PNumero
 {
     private TNumeralInt _numeralInt_;
 
     public ANumeroInteiroNumero()
     {
+        // Constructor
     }
 
     public ANumeroInteiroNumero(
-        TNumeralInt _numeralInt_)
+        @SuppressWarnings("hiding") TNumeralInt _numeralInt_)
     {
+        // Constructor
         setNumeralInt(_numeralInt_);
 
     }
+
+    @Override
     public Object clone()
     {
         return new ANumeroInteiroNumero(
-            (TNumeralInt) cloneNode(_numeralInt_));
+            cloneNode(this._numeralInt_));
     }
 
     public void apply(Switch sw)
@@ -32,14 +36,14 @@ public final class ANumeroInteiroNumero extends PNumero
 
     public TNumeralInt getNumeralInt()
     {
-        return _numeralInt_;
+        return this._numeralInt_;
     }
 
     public void setNumeralInt(TNumeralInt node)
     {
-        if(_numeralInt_ != null)
+        if(this._numeralInt_ != null)
         {
-            _numeralInt_.parent(null);
+            this._numeralInt_.parent(null);
         }
 
         if(node != null)
@@ -52,32 +56,39 @@ public final class ANumeroInteiroNumero extends PNumero
             node.parent(this);
         }
 
-        _numeralInt_ = node;
+        this._numeralInt_ = node;
     }
 
+    @Override
     public String toString()
     {
         return ""
-            + toString(_numeralInt_);
+            + toString(this._numeralInt_);
     }
 
-    void removeChild(Node child)
+    @Override
+    void removeChild(@SuppressWarnings("unused") Node child)
     {
-        if(_numeralInt_ == child)
+        // Remove child
+        if(this._numeralInt_ == child)
         {
-            _numeralInt_ = null;
+            this._numeralInt_ = null;
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 
-    void replaceChild(Node oldChild, Node newChild)
+    @Override
+    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
-        if(_numeralInt_ == oldChild)
+        // Replace child
+        if(this._numeralInt_ == oldChild)
         {
             setNumeralInt((TNumeralInt) newChild);
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 }
