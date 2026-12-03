@@ -35,7 +35,7 @@ public class ASTDisplay extends DepthFirstAdapter {
 
         expandAll(tree);
 
-        /* Window listener para fechar a aplicaÁ„o ao fechar a janela */
+        /* Window listener para fechar a aplica√ß√£o ao fechar a janela */
         frame.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e) {
@@ -50,7 +50,7 @@ public class ASTDisplay extends DepthFirstAdapter {
     }
 
     /*
-     * Conforme encontramos nÛs n„o-terminais, adicionamos na pilha
+     * Conforme encontramos n√≥s n√£o-terminais, adicionamos na pilha
      */
     @Override
     public void defaultIn(Node node) {
@@ -61,8 +61,8 @@ public class ASTDisplay extends DepthFirstAdapter {
     }
 
     /*
-     * Ao sair de um n„o-terminal, o pai È o elemento anterior da pilha.
-     * Desempilhamos o nÛ atual e o adicionamos ao nÛ pai.
+     * Ao sair de um n√£o-terminal, o pai √© o elemento anterior da pilha.
+     * Desempilhamos o n√≥ atual e o adicionamos ao n√≥ pai.
      */
     @Override
     public void defaultOut(Node node) {
@@ -71,7 +71,7 @@ public class ASTDisplay extends DepthFirstAdapter {
     }
 
     /*
-     * Terminais - o pai est· no topo da pilha, ent„o apenas adicionamos a ele
+     * Terminais - o pai est√° no topo da pilha, ent√£o apenas adicionamos a ele
      */
     @Override
     public void defaultCase(Node node) {
@@ -81,11 +81,11 @@ public class ASTDisplay extends DepthFirstAdapter {
 
     @Override
     public void caseEOF(EOF node) {
-        // Ignora o token EOF para n„o sujar a ·rvore gr·fica
+        // Ignora o token EOF para n√£o sujar a √°rvore gr√°fica
     }
 
     /*
-     * Expande todos os nÛs da ·rvore automaticamente
+     * Expande todos os n√≥s da √°rvore automaticamente
      */
     public static void expandAll(JTree tree) {
         Object root = tree.getModel().getRoot();

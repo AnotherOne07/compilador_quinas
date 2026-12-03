@@ -1,0 +1,6 @@
+-- Programa nao possui funcao marcada com '++'
+[ numero Dobro [numero valor] :
+ [
+    valor . 2
+ ]
+]

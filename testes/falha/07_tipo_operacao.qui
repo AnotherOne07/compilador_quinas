@@ -1,0 +1,6 @@
+-- + exige operandos numericos
+++ [ numero Principal [] :
+ [
+    10 + V
+ ]
+]

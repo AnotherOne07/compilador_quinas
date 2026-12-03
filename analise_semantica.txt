@@ -1,0 +1,13 @@
+==================== TABELA DE SIMBOLOS ====================
+--- Escopo: GLOBAL (pai: nenhum) ---
+  Seno                 | FUNCAO     | real[numero]                   | def=true  | predefinida
+  Cosseno              | FUNCAO     | real[numero]                   | def=true  | predefinida
+  Tangente             | FUNCAO     | real[numero]                   | def=true  | predefinida
+  Logaritmo            | FUNCAO     | real[numero]                   | def=true  | predefinida
+  Pi                   | FUNCAO     | numero[]                       | def=true  | linha 2, col 12
+--- Escopo: FUNCAO Pi (pai: GLOBAL) ---
+  (vazio)
+--- Escopo: BLOCO_1 (pai: FUNCAO Pi) ---
+  PI                   | CONSTANTE  | numero                         | def=true  | linha 5, col 18
+============================================================
+ANALISE SEMANTICA CONCLUIDA COM SUCESSO (0 erros).

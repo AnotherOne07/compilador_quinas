@@ -1,0 +1,12 @@
+-- Mais de uma funcao marcada com '++'
+++ [ numero Primeira [] :
+ [
+    10
+ ]
+]
+
+++ [ numero Segunda [] :
+ [
+    20
+ ]
+]

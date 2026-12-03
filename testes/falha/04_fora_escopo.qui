@@ -1,0 +1,9 @@
+-- LOCAL fora de escopo apos fechamento do bloco
+++ [ numero Principal [] :
+ [
+    [
+        [ numero LOCAL [10] ]
+        LOCAL + 1
+    ] + LOCAL
+ ]
+]

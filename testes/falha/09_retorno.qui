@@ -1,0 +1,6 @@
+-- Retorno incompativel, esperado booleano, encontrado numero
+++ [ booleano Principal [numero valor] :
+ [
+    valor + 1
+ ]
+]

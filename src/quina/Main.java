@@ -7,6 +7,7 @@ import java.io.PrintWriter;
 import java.io.PushbackReader;
 import java.nio.charset.StandardCharsets;
 
+import quina.semantico.AnalisadorSemantico;
 import quinas.analysis.DepthFirstAdapter;
 import quinas.lexer.Lexer;
 import quinas.node.EOF;
@@ -19,11 +20,12 @@ public class Main {
 
 	public static void main(String[] args) {
 		try {
-			String file = "expressao.quinas";
-			
+			// Usa o arquivo passado por argumento (.qui) ou o arquivo padrao do projeto
+			String file = (args.length > 0) ? args[0] : "expressao.quinas";
+
 			Lexer lex = new Lexer(
 					new PushbackReader(new FileReader(file, StandardCharsets.UTF_8), 1024));
-			
+
 			Parser p = new Parser(lex);
 			Start tree = p.parse();
 
@@ -34,22 +36,24 @@ public class Main {
 			}
 
 			System.out.println("=== ARVORE SINTATICA ABSTRATA (AST) GERADA COM SUCESSO ===");
-			System.out.println("Arquivo gravado em: " + outputFile.getAbsolutePath());
-			System.out.println("(No Eclipse, clique no projeto e aperte F5 para atualizar a exibicao)");
+			System.out.println("Arquivo de entrada: " + file);
+			System.out.println("AST gravada em: " + outputFile.getAbsolutePath());
 			System.out.println("==========================================================");
 
-			// 2. Imprime no console tambem
-			PrintWriter consoleWriter = new PrintWriter(System.out, true, StandardCharsets.UTF_8);
-			printAST(tree, consoleWriter);
+			// 2. Executa a Analise Semantica (Etapa 5 - versao enxuta com pilha)
+			tree.apply(new AnalisadorSemantico());
+			System.out.println("=== ANALISE SEMANTICA CONCLUIDA COM SUCESSO ===");
 
-			// 3. Abre a interface grafica Swing
+			// 3. Abre a interface grafica Swing da AST
 			try {
 				tree.apply(new ASTDisplay());
 			} catch (java.awt.HeadlessException e) {
-				// Ignora se estiver executando em ambiente sem tela grafica (como terminal puro)
+				// Ignora se estiver executando em ambiente sem tela grafica
 			}
-		}
-		catch (Exception e) {
+		} catch (RuntimeException e) {
+			// Exibe apenas a mensagem limpa de erro semantico
+			System.err.println(e.getMessage());
+		} catch (Exception e) {
 			System.out.println("Erro: " + e.getMessage());
 			e.printStackTrace();
 		}
@@ -95,7 +99,4 @@ public class Main {
 		});
 		pw.flush();
 	}
-
 }
-
-
