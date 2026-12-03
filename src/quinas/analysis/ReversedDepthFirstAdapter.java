@@ -76,16 +76,16 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
             Object temp[] = node.getParametros().toArray();
             for(int i = temp.length - 1; i >= 0; i--)
             {
-                ((PParametro) temp[i]).apply(this);
+                ((PParam) temp[i]).apply(this);
             }
         }
         if(node.getIdfuncao() != null)
         {
             node.getIdfuncao().apply(this);
         }
-        if(node.getDefTipo() != null)
+        if(node.getTipo() != null)
         {
-            node.getDefTipo().apply(this);
+            node.getTipo().apply(this);
         }
         if(node.getInicio() != null)
         {
@@ -94,119 +94,59 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         outADecFuncao(node);
     }
 
-    public void inADefParamIdParametro(ADefParamIdParametro node)
+    public void inADefParamIdParam(ADefParamIdParam node)
     {
         defaultIn(node);
     }
 
-    public void outADefParamIdParametro(ADefParamIdParametro node)
+    public void outADefParamIdParam(ADefParamIdParam node)
     {
         defaultOut(node);
     }
 
-    public void caseADefParamIdParametro(ADefParamIdParametro node)
+    public void caseADefParamIdParam(ADefParamIdParam node)
     {
-        inADefParamIdParametro(node);
+        inADefParamIdParam(node);
         if(node.getId() != null)
         {
             node.getId().apply(this);
         }
-        if(node.getDefTipo() != null)
+        if(node.getTipo() != null)
         {
-            node.getDefTipo().apply(this);
+            node.getTipo().apply(this);
         }
-        outADefParamIdParametro(node);
+        outADefParamIdParam(node);
     }
 
-    public void inADefParamFuncaoParametro(ADefParamFuncaoParametro node)
+    public void inADefParamFuncaoParam(ADefParamFuncaoParam node)
     {
         defaultIn(node);
     }
 
-    public void outADefParamFuncaoParametro(ADefParamFuncaoParametro node)
+    public void outADefParamFuncaoParam(ADefParamFuncaoParam node)
     {
         defaultOut(node);
     }
 
-    public void caseADefParamFuncaoParametro(ADefParamFuncaoParametro node)
+    public void caseADefParamFuncaoParam(ADefParamFuncaoParam node)
     {
-        inADefParamFuncaoParametro(node);
-        if(node.getAssinatura() != null)
-        {
-            node.getAssinatura().apply(this);
-        }
-        outADefParamFuncaoParametro(node);
-    }
-
-    public void inAAssinatura(AAssinatura node)
-    {
-        defaultIn(node);
-    }
-
-    public void outAAssinatura(AAssinatura node)
-    {
-        defaultOut(node);
-    }
-
-    public void caseAAssinatura(AAssinatura node)
-    {
-        inAAssinatura(node);
+        inADefParamFuncaoParam(node);
         {
             Object temp[] = node.getParametros().toArray();
             for(int i = temp.length - 1; i >= 0; i--)
             {
-                ((PParametroAssinatura) temp[i]).apply(this);
+                ((PParam) temp[i]).apply(this);
             }
         }
         if(node.getIdfuncao() != null)
         {
             node.getIdfuncao().apply(this);
         }
-        if(node.getDefTipo() != null)
+        if(node.getTipo() != null)
         {
-            node.getDefTipo().apply(this);
+            node.getTipo().apply(this);
         }
-        outAAssinatura(node);
-    }
-
-    public void inATipoParametroAssinatura(ATipoParametroAssinatura node)
-    {
-        defaultIn(node);
-    }
-
-    public void outATipoParametroAssinatura(ATipoParametroAssinatura node)
-    {
-        defaultOut(node);
-    }
-
-    public void caseATipoParametroAssinatura(ATipoParametroAssinatura node)
-    {
-        inATipoParametroAssinatura(node);
-        if(node.getDefTipo() != null)
-        {
-            node.getDefTipo().apply(this);
-        }
-        outATipoParametroAssinatura(node);
-    }
-
-    public void inAAssinaturaParametroAssinatura(AAssinaturaParametroAssinatura node)
-    {
-        defaultIn(node);
-    }
-
-    public void outAAssinaturaParametroAssinatura(AAssinaturaParametroAssinatura node)
-    {
-        defaultOut(node);
-    }
-
-    public void caseAAssinaturaParametroAssinatura(AAssinaturaParametroAssinatura node)
-    {
-        inAAssinaturaParametroAssinatura(node);
-        if(node.getAssinatura() != null)
-        {
-            node.getAssinatura().apply(this);
-        }
-        outAAssinaturaParametroAssinatura(node);
+        outADefParamFuncaoParam(node);
     }
 
     public void inAOuExp(AOuExp node)
@@ -537,44 +477,84 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         outANegacaoExp(node);
     }
 
-    public void inANumeroExp(ANumeroExp node)
+    public void inARealExp(ARealExp node)
     {
         defaultIn(node);
     }
 
-    public void outANumeroExp(ANumeroExp node)
+    public void outARealExp(ARealExp node)
     {
         defaultOut(node);
     }
 
-    public void caseANumeroExp(ANumeroExp node)
+    public void caseARealExp(ARealExp node)
     {
-        inANumeroExp(node);
-        if(node.getNumero() != null)
+        inARealExp(node);
+        if(node.getNumeralReal() != null)
         {
-            node.getNumero().apply(this);
+            node.getNumeralReal().apply(this);
         }
-        outANumeroExp(node);
+        outARealExp(node);
     }
 
-    public void inABooleanoExp(ABooleanoExp node)
+    public void inAInteiroExp(AInteiroExp node)
     {
         defaultIn(node);
     }
 
-    public void outABooleanoExp(ABooleanoExp node)
+    public void outAInteiroExp(AInteiroExp node)
     {
         defaultOut(node);
     }
 
-    public void caseABooleanoExp(ABooleanoExp node)
+    public void caseAInteiroExp(AInteiroExp node)
     {
-        inABooleanoExp(node);
-        if(node.getBooleano() != null)
+        inAInteiroExp(node);
+        if(node.getNumeralInt() != null)
         {
-            node.getBooleano().apply(this);
+            node.getNumeralInt().apply(this);
         }
-        outABooleanoExp(node);
+        outAInteiroExp(node);
+    }
+
+    public void inAVerdadeiroExp(AVerdadeiroExp node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAVerdadeiroExp(AVerdadeiroExp node)
+    {
+        defaultOut(node);
+    }
+
+    public void caseAVerdadeiroExp(AVerdadeiroExp node)
+    {
+        inAVerdadeiroExp(node);
+        if(node.getLitV() != null)
+        {
+            node.getLitV().apply(this);
+        }
+        outAVerdadeiroExp(node);
+    }
+
+    public void inAFalsoExp(AFalsoExp node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAFalsoExp(AFalsoExp node)
+    {
+        defaultOut(node);
+    }
+
+    public void caseAFalsoExp(AFalsoExp node)
+    {
+        inAFalsoExp(node);
+        if(node.getLitF() != null)
+        {
+            node.getLitF().apply(this);
+        }
+        outAFalsoExp(node);
     }
 
     public void inAIdExp(AIdExp node)
@@ -617,6 +597,26 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         outAIdconstExp(node);
     }
 
+    public void inAFuncaoRefExp(AFuncaoRefExp node)
+    {
+        defaultIn(node);
+    }
+
+    public void outAFuncaoRefExp(AFuncaoRefExp node)
+    {
+        defaultOut(node);
+    }
+
+    public void caseAFuncaoRefExp(AFuncaoRefExp node)
+    {
+        inAFuncaoRefExp(node);
+        if(node.getIdfuncao() != null)
+        {
+            node.getIdfuncao().apply(this);
+        }
+        outAFuncaoRefExp(node);
+    }
+
     public void inAChamadaExp(AChamadaExp node)
     {
         defaultIn(node);
@@ -634,7 +634,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
             Object temp[] = node.getArgs().toArray();
             for(int i = temp.length - 1; i >= 0; i--)
             {
-                ((PArg) temp[i]).apply(this);
+                ((PExp) temp[i]).apply(this);
             }
         }
         if(node.getIdfuncao() != null)
@@ -743,170 +743,42 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         {
             node.getIdconst().apply(this);
         }
-        if(node.getDefTipo() != null)
+        if(node.getTipo() != null)
         {
-            node.getDefTipo().apply(this);
+            node.getTipo().apply(this);
         }
         outADefConst(node);
     }
 
-    public void inAExpArg(AExpArg node)
+    public void inANumeroTipo(ANumeroTipo node)
     {
         defaultIn(node);
     }
 
-    public void outAExpArg(AExpArg node)
+    public void outANumeroTipo(ANumeroTipo node)
     {
         defaultOut(node);
     }
 
-    public void caseAExpArg(AExpArg node)
+    public void caseANumeroTipo(ANumeroTipo node)
     {
-        inAExpArg(node);
-        if(node.getExp() != null)
-        {
-            node.getExp().apply(this);
-        }
-        outAExpArg(node);
+        inANumeroTipo(node);
+        outANumeroTipo(node);
     }
 
-    public void inAIdfuncaoArg(AIdfuncaoArg node)
+    public void inABooleanoTipo(ABooleanoTipo node)
     {
         defaultIn(node);
     }
 
-    public void outAIdfuncaoArg(AIdfuncaoArg node)
+    public void outABooleanoTipo(ABooleanoTipo node)
     {
         defaultOut(node);
     }
 
-    public void caseAIdfuncaoArg(AIdfuncaoArg node)
+    public void caseABooleanoTipo(ABooleanoTipo node)
     {
-        inAIdfuncaoArg(node);
-        if(node.getIdfuncao() != null)
-        {
-            node.getIdfuncao().apply(this);
-        }
-        outAIdfuncaoArg(node);
-    }
-
-    public void inATipoNumeroDefTipo(ATipoNumeroDefTipo node)
-    {
-        defaultIn(node);
-    }
-
-    public void outATipoNumeroDefTipo(ATipoNumeroDefTipo node)
-    {
-        defaultOut(node);
-    }
-
-    public void caseATipoNumeroDefTipo(ATipoNumeroDefTipo node)
-    {
-        inATipoNumeroDefTipo(node);
-        if(node.getKwNumero() != null)
-        {
-            node.getKwNumero().apply(this);
-        }
-        outATipoNumeroDefTipo(node);
-    }
-
-    public void inATipoBooleanoDefTipo(ATipoBooleanoDefTipo node)
-    {
-        defaultIn(node);
-    }
-
-    public void outATipoBooleanoDefTipo(ATipoBooleanoDefTipo node)
-    {
-        defaultOut(node);
-    }
-
-    public void caseATipoBooleanoDefTipo(ATipoBooleanoDefTipo node)
-    {
-        inATipoBooleanoDefTipo(node);
-        if(node.getKwBooleano() != null)
-        {
-            node.getKwBooleano().apply(this);
-        }
-        outATipoBooleanoDefTipo(node);
-    }
-
-    public void inANumeroRealNumero(ANumeroRealNumero node)
-    {
-        defaultIn(node);
-    }
-
-    public void outANumeroRealNumero(ANumeroRealNumero node)
-    {
-        defaultOut(node);
-    }
-
-    public void caseANumeroRealNumero(ANumeroRealNumero node)
-    {
-        inANumeroRealNumero(node);
-        if(node.getNumeralReal() != null)
-        {
-            node.getNumeralReal().apply(this);
-        }
-        outANumeroRealNumero(node);
-    }
-
-    public void inANumeroInteiroNumero(ANumeroInteiroNumero node)
-    {
-        defaultIn(node);
-    }
-
-    public void outANumeroInteiroNumero(ANumeroInteiroNumero node)
-    {
-        defaultOut(node);
-    }
-
-    public void caseANumeroInteiroNumero(ANumeroInteiroNumero node)
-    {
-        inANumeroInteiroNumero(node);
-        if(node.getNumeralInt() != null)
-        {
-            node.getNumeralInt().apply(this);
-        }
-        outANumeroInteiroNumero(node);
-    }
-
-    public void inABooleanoVBooleano(ABooleanoVBooleano node)
-    {
-        defaultIn(node);
-    }
-
-    public void outABooleanoVBooleano(ABooleanoVBooleano node)
-    {
-        defaultOut(node);
-    }
-
-    public void caseABooleanoVBooleano(ABooleanoVBooleano node)
-    {
-        inABooleanoVBooleano(node);
-        if(node.getLitV() != null)
-        {
-            node.getLitV().apply(this);
-        }
-        outABooleanoVBooleano(node);
-    }
-
-    public void inABooleanoFBooleano(ABooleanoFBooleano node)
-    {
-        defaultIn(node);
-    }
-
-    public void outABooleanoFBooleano(ABooleanoFBooleano node)
-    {
-        defaultOut(node);
-    }
-
-    public void caseABooleanoFBooleano(ABooleanoFBooleano node)
-    {
-        inABooleanoFBooleano(node);
-        if(node.getLitF() != null)
-        {
-            node.getLitF().apply(this);
-        }
-        outABooleanoFBooleano(node);
+        inABooleanoTipo(node);
+        outABooleanoTipo(node);
     }
 }

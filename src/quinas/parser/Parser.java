@@ -393,232 +393,220 @@ public class Parser
 			push(goTo(16), list);
 		    }
 		    break;
-                    case 38: /* reduce ANumeroTermoPrimario */
+                    case 38: /* reduce ANumeroRealTermoPrimario */
 		    {
 			ArrayList list = new38();
 			push(goTo(17), list);
 		    }
 		    break;
-                    case 39: /* reduce ABooleanoTermoPrimario */
+                    case 39: /* reduce ANumeroInteiroTermoPrimario */
 		    {
 			ArrayList list = new39();
 			push(goTo(17), list);
 		    }
 		    break;
-                    case 40: /* reduce AIdTermoPrimario */
+                    case 40: /* reduce ABooleanoVTermoPrimario */
 		    {
 			ArrayList list = new40();
 			push(goTo(17), list);
 		    }
 		    break;
-                    case 41: /* reduce AIdConstTermoPrimario */
+                    case 41: /* reduce ABooleanoFTermoPrimario */
 		    {
 			ArrayList list = new41();
 			push(goTo(17), list);
 		    }
 		    break;
-                    case 42: /* reduce ABlocoExpTermoPrimario */
+                    case 42: /* reduce AIdTermoPrimario */
 		    {
 			ArrayList list = new42();
 			push(goTo(17), list);
 		    }
 		    break;
-                    case 43: /* reduce AChamadaTermoPrimario */
+                    case 43: /* reduce AIdConstTermoPrimario */
 		    {
 			ArrayList list = new43();
 			push(goTo(17), list);
 		    }
 		    break;
-                    case 44: /* reduce AGuardaTermoPrimario */
+                    case 44: /* reduce ABlocoExpTermoPrimario */
 		    {
 			ArrayList list = new44();
 			push(goTo(17), list);
 		    }
 		    break;
-                    case 45: /* reduce AAgrupamentoTermoPrimario */
+                    case 45: /* reduce AChamadaTermoPrimario */
 		    {
 			ArrayList list = new45();
 			push(goTo(17), list);
 		    }
 		    break;
-                    case 46: /* reduce AChamadaFuncao */
+                    case 46: /* reduce AGuardaTermoPrimario */
 		    {
 			ArrayList list = new46();
+			push(goTo(17), list);
+		    }
+		    break;
+                    case 47: /* reduce AAgrupamentoTermoPrimario */
+		    {
+			ArrayList list = new47();
+			push(goTo(17), list);
+		    }
+		    break;
+                    case 48: /* reduce AChamadaFuncao */
+		    {
+			ArrayList list = new48();
 			push(goTo(18), list);
 		    }
 		    break;
-                    case 47: /* reduce ASemArgsDefListaArgs */
-		    {
-			ArrayList list = new47();
-			push(goTo(19), list);
-		    }
-		    break;
-                    case 48: /* reduce AAcomargsdeflistaargs1DefListaArgs */
-		    {
-			ArrayList list = new48();
-			push(goTo(19), list);
-		    }
-		    break;
-                    case 49: /* reduce AAcomargsdeflistaargs2DefListaArgs */
+                    case 49: /* reduce ASemArgsDefListaArgs */
 		    {
 			ArrayList list = new49();
 			push(goTo(19), list);
 		    }
 		    break;
-                    case 50: /* reduce ARestoArgs */
+                    case 50: /* reduce AAcomargsdeflistaargs1DefListaArgs */
 		    {
 			ArrayList list = new50();
+			push(goTo(19), list);
+		    }
+		    break;
+                    case 51: /* reduce AAcomargsdeflistaargs2DefListaArgs */
+		    {
+			ArrayList list = new51();
+			push(goTo(19), list);
+		    }
+		    break;
+                    case 52: /* reduce ARestoArgs */
+		    {
+			ArrayList list = new52();
 			push(goTo(20), list);
 		    }
 		    break;
-                    case 51: /* reduce AExpArg */
-		    {
-			ArrayList list = new51();
-			push(goTo(21), list);
-		    }
-		    break;
-                    case 52: /* reduce AIdfuncaoArg */
-		    {
-			ArrayList list = new52();
-			push(goTo(21), list);
-		    }
-		    break;
-                    case 53: /* reduce ABlocoExp */
+                    case 53: /* reduce AExpArg */
 		    {
 			ArrayList list = new53();
+			push(goTo(21), list);
+		    }
+		    break;
+                    case 54: /* reduce AIdfuncaoArg */
+		    {
+			ArrayList list = new54();
+			push(goTo(21), list);
+		    }
+		    break;
+                    case 55: /* reduce ABlocoExp */
+		    {
+			ArrayList list = new55();
 			push(goTo(22), list);
 		    }
 		    break;
-                    case 54: /* reduce ADefGuarda */
+                    case 56: /* reduce ADefGuarda */
 		    {
-			ArrayList list = new54();
+			ArrayList list = new56();
 			push(goTo(23), list);
 		    }
 		    break;
-                    case 55: /* reduce AExpGuarda */
+                    case 57: /* reduce AExpGuarda */
 		    {
-			ArrayList list = new55();
+			ArrayList list = new57();
 			push(goTo(24), list);
 		    }
 		    break;
-                    case 56: /* reduce AGuardaCasoPadrao */
+                    case 58: /* reduce AGuardaCasoPadrao */
 		    {
-			ArrayList list = new56();
+			ArrayList list = new58();
 			push(goTo(25), list);
 		    }
 		    break;
-                    case 57: /* reduce ADefConst */
+                    case 59: /* reduce ADefConst */
 		    {
-			ArrayList list = new57();
+			ArrayList list = new59();
 			push(goTo(26), list);
 		    }
 		    break;
-                    case 58: /* reduce ATipoNumeroDefTipo */
-		    {
-			ArrayList list = new58();
-			push(goTo(27), list);
-		    }
-		    break;
-                    case 59: /* reduce ATipoBooleanoDefTipo */
-		    {
-			ArrayList list = new59();
-			push(goTo(27), list);
-		    }
-		    break;
-                    case 60: /* reduce ANumeroRealNumero */
+                    case 60: /* reduce ATipoNumeroDefTipo */
 		    {
 			ArrayList list = new60();
-			push(goTo(28), list);
+			push(goTo(27), list);
 		    }
 		    break;
-                    case 61: /* reduce ANumeroInteiroNumero */
+                    case 61: /* reduce ATipoBooleanoDefTipo */
 		    {
 			ArrayList list = new61();
+			push(goTo(27), list);
+		    }
+		    break;
+                    case 62: /* reduce ATerminal$DecFuncao */
+		    {
+			ArrayList list = new62();
 			push(goTo(28), list);
 		    }
 		    break;
-                    case 62: /* reduce ABooleanoVBooleano */
-		    {
-			ArrayList list = new62();
-			push(goTo(29), list);
-		    }
-		    break;
-                    case 63: /* reduce ABooleanoFBooleano */
+                    case 63: /* reduce ANonTerminal$DecFuncao */
 		    {
 			ArrayList list = new63();
+			push(goTo(28), list);
+		    }
+		    break;
+                    case 64: /* reduce ATerminal$RestoParametros */
+		    {
+			ArrayList list = new64();
 			push(goTo(29), list);
 		    }
 		    break;
-                    case 64: /* reduce ATerminal$DecFuncao */
-		    {
-			ArrayList list = new64();
-			push(goTo(30), list);
-		    }
-		    break;
-                    case 65: /* reduce ANonTerminal$DecFuncao */
+                    case 65: /* reduce ANonTerminal$RestoParametros */
 		    {
 			ArrayList list = new65();
+			push(goTo(29), list);
+		    }
+		    break;
+                    case 66: /* reduce ATerminal$RestoParametrosAssinatura */
+		    {
+			ArrayList list = new66();
 			push(goTo(30), list);
 		    }
 		    break;
-                    case 66: /* reduce ATerminal$RestoParametros */
-		    {
-			ArrayList list = new66();
-			push(goTo(31), list);
-		    }
-		    break;
-                    case 67: /* reduce ANonTerminal$RestoParametros */
+                    case 67: /* reduce ANonTerminal$RestoParametrosAssinatura */
 		    {
 			ArrayList list = new67();
+			push(goTo(30), list);
+		    }
+		    break;
+                    case 68: /* reduce ATerminal$RestoArgs */
+		    {
+			ArrayList list = new68();
 			push(goTo(31), list);
 		    }
 		    break;
-                    case 68: /* reduce ATerminal$RestoParametrosAssinatura */
-		    {
-			ArrayList list = new68();
-			push(goTo(32), list);
-		    }
-		    break;
-                    case 69: /* reduce ANonTerminal$RestoParametrosAssinatura */
+                    case 69: /* reduce ANonTerminal$RestoArgs */
 		    {
 			ArrayList list = new69();
+			push(goTo(31), list);
+		    }
+		    break;
+                    case 70: /* reduce ATerminal$DefConst */
+		    {
+			ArrayList list = new70();
 			push(goTo(32), list);
 		    }
 		    break;
-                    case 70: /* reduce ATerminal$RestoArgs */
-		    {
-			ArrayList list = new70();
-			push(goTo(33), list);
-		    }
-		    break;
-                    case 71: /* reduce ANonTerminal$RestoArgs */
+                    case 71: /* reduce ANonTerminal$DefConst */
 		    {
 			ArrayList list = new71();
+			push(goTo(32), list);
+		    }
+		    break;
+                    case 72: /* reduce ATerminal$ExpGuarda */
+		    {
+			ArrayList list = new72();
 			push(goTo(33), list);
 		    }
 		    break;
-                    case 72: /* reduce ATerminal$DefConst */
-		    {
-			ArrayList list = new72();
-			push(goTo(34), list);
-		    }
-		    break;
-                    case 73: /* reduce ANonTerminal$DefConst */
+                    case 73: /* reduce ANonTerminal$ExpGuarda */
 		    {
 			ArrayList list = new73();
-			push(goTo(34), list);
-		    }
-		    break;
-                    case 74: /* reduce ATerminal$ExpGuarda */
-		    {
-			ArrayList list = new74();
-			push(goTo(35), list);
-		    }
-		    break;
-                    case 75: /* reduce ANonTerminal$ExpGuarda */
-		    {
-			ArrayList list = new75();
-			push(goTo(35), list);
+			push(goTo(33), list);
 		    }
 		    break;
                     }
@@ -683,11 +671,11 @@ public class Parser
         PDecFuncao pdecfuncaoNode1;
         {
         Object nullNode2 = null;
-        PDefTipo pdeftipoNode3;
+        PTipo ptipoNode3;
         TIdfuncao tidfuncaoNode4;
         TypedLinkedList listNode6 = new TypedLinkedList();
         PExp pexpNode7;
-        pdeftipoNode3 = (PDefTipo)nodeArrayList2.get(0);
+        ptipoNode3 = (PTipo)nodeArrayList2.get(0);
         tidfuncaoNode4 = (TIdfuncao)nodeArrayList3.get(0);
         {
         TypedLinkedList listNode5 = new TypedLinkedList();
@@ -699,7 +687,7 @@ public class Parser
         }
         pexpNode7 = (PExp)nodeArrayList9.get(0);
 
-        pdecfuncaoNode1 = new ADecFuncao(null, pdeftipoNode3, tidfuncaoNode4, listNode6, pexpNode7);
+        pdecfuncaoNode1 = new ADecFuncao(null, ptipoNode3, tidfuncaoNode4, listNode6, pexpNode7);
         }
 	nodeList.add(pdecfuncaoNode1);
         return nodeList;
@@ -726,12 +714,12 @@ public class Parser
         PDecFuncao pdecfuncaoNode1;
         {
         TInicio tinicioNode2;
-        PDefTipo pdeftipoNode3;
+        PTipo ptipoNode3;
         TIdfuncao tidfuncaoNode4;
         TypedLinkedList listNode6 = new TypedLinkedList();
         PExp pexpNode7;
         tinicioNode2 = (TInicio)nodeArrayList1.get(0);
-        pdeftipoNode3 = (PDefTipo)nodeArrayList3.get(0);
+        ptipoNode3 = (PTipo)nodeArrayList3.get(0);
         tidfuncaoNode4 = (TIdfuncao)nodeArrayList4.get(0);
         {
         TypedLinkedList listNode5 = new TypedLinkedList();
@@ -743,7 +731,7 @@ public class Parser
         }
         pexpNode7 = (PExp)nodeArrayList10.get(0);
 
-        pdecfuncaoNode1 = new ADecFuncao(tinicioNode2, pdeftipoNode3, tidfuncaoNode4, listNode6, pexpNode7);
+        pdecfuncaoNode1 = new ADecFuncao(tinicioNode2, ptipoNode3, tidfuncaoNode4, listNode6, pexpNode7);
         }
 	nodeList.add(pdecfuncaoNode1);
         return nodeList;
@@ -771,11 +759,11 @@ public class Parser
         ArrayList nodeArrayList1 = (ArrayList) pop();
         TypedLinkedList listNode2 = new TypedLinkedList();
         {
-        PParametro pparametroNode1;
-        pparametroNode1 = (PParametro)nodeArrayList1.get(0);
-	if(pparametroNode1 != null)
+        PParam pparamNode1;
+        pparamNode1 = (PParam)nodeArrayList1.get(0);
+	if(pparamNode1 != null)
 	{
-	  listNode2.add(pparametroNode1);
+	  listNode2.add(pparamNode1);
 	}
         }
 	nodeList.add(listNode2);
@@ -792,13 +780,13 @@ public class Parser
         ArrayList nodeArrayList1 = (ArrayList) pop();
         TypedLinkedList listNode3 = new TypedLinkedList();
         {
-        PParametro pparametroNode1;
+        PParam pparamNode1;
         TypedLinkedList listNode2 = new TypedLinkedList();
-        pparametroNode1 = (PParametro)nodeArrayList1.get(0);
+        pparamNode1 = (PParam)nodeArrayList1.get(0);
         listNode2 = (TypedLinkedList)nodeArrayList2.get(0);
-	if(pparametroNode1 != null)
+	if(pparamNode1 != null)
 	{
-	  listNode3.add(pparametroNode1);
+	  listNode3.add(pparamNode1);
 	}
 	if(listNode2 != null)
 	{
@@ -817,9 +805,9 @@ public class Parser
 
         ArrayList nodeArrayList2 = (ArrayList) pop();
         ArrayList nodeArrayList1 = (ArrayList) pop();
-        PParametro pparametroNode1;
-        pparametroNode1 = (PParametro)nodeArrayList2.get(0);
-	nodeList.add(pparametroNode1);
+        PParam pparamNode1;
+        pparamNode1 = (PParam)nodeArrayList2.get(0);
+	nodeList.add(pparamNode1);
         return nodeList;
     }
 
@@ -831,16 +819,16 @@ public class Parser
 
         ArrayList nodeArrayList2 = (ArrayList) pop();
         ArrayList nodeArrayList1 = (ArrayList) pop();
-        PParametro pparametroNode1;
+        PParam pparamNode1;
         {
-        PDefTipo pdeftipoNode2;
+        PTipo ptipoNode2;
         TId tidNode3;
-        pdeftipoNode2 = (PDefTipo)nodeArrayList1.get(0);
+        ptipoNode2 = (PTipo)nodeArrayList1.get(0);
         tidNode3 = (TId)nodeArrayList2.get(0);
 
-        pparametroNode1 = new ADefParamIdParametro(pdeftipoNode2, tidNode3);
+        pparamNode1 = new ADefParamIdParam(ptipoNode2, tidNode3);
         }
-	nodeList.add(pparametroNode1);
+	nodeList.add(pparamNode1);
         return nodeList;
     }
 
@@ -851,14 +839,9 @@ public class Parser
         ArrayList nodeList = new ArrayList();
 
         ArrayList nodeArrayList1 = (ArrayList) pop();
-        PParametro pparametroNode1;
-        {
-        PAssinatura passinaturaNode2;
-        passinaturaNode2 = (PAssinatura)nodeArrayList1.get(0);
-
-        pparametroNode1 = new ADefParamFuncaoParametro(passinaturaNode2);
-        }
-	nodeList.add(pparametroNode1);
+        PParam pparamNode1;
+        pparamNode1 = (PParam)nodeArrayList1.get(0);
+	nodeList.add(pparamNode1);
         return nodeList;
     }
 
@@ -873,12 +856,12 @@ public class Parser
         ArrayList nodeArrayList3 = (ArrayList) pop();
         ArrayList nodeArrayList2 = (ArrayList) pop();
         ArrayList nodeArrayList1 = (ArrayList) pop();
-        PAssinatura passinaturaNode1;
+        PParam pparamNode1;
         {
-        PDefTipo pdeftipoNode2;
+        PTipo ptipoNode2;
         TIdfuncao tidfuncaoNode3;
         TypedLinkedList listNode5 = new TypedLinkedList();
-        pdeftipoNode2 = (PDefTipo)nodeArrayList1.get(0);
+        ptipoNode2 = (PTipo)nodeArrayList1.get(0);
         tidfuncaoNode3 = (TIdfuncao)nodeArrayList2.get(0);
         {
         TypedLinkedList listNode4 = new TypedLinkedList();
@@ -889,9 +872,9 @@ public class Parser
 	}
         }
 
-        passinaturaNode1 = new AAssinatura(pdeftipoNode2, tidfuncaoNode3, listNode5);
+        pparamNode1 = new ADefParamFuncaoParam(ptipoNode2, tidfuncaoNode3, listNode5);
         }
-	nodeList.add(passinaturaNode1);
+	nodeList.add(pparamNode1);
         return nodeList;
     }
 
@@ -917,11 +900,11 @@ public class Parser
         ArrayList nodeArrayList1 = (ArrayList) pop();
         TypedLinkedList listNode2 = new TypedLinkedList();
         {
-        PParametroAssinatura pparametroassinaturaNode1;
-        pparametroassinaturaNode1 = (PParametroAssinatura)nodeArrayList1.get(0);
-	if(pparametroassinaturaNode1 != null)
+        PParam pparamNode1;
+        pparamNode1 = (PParam)nodeArrayList1.get(0);
+	if(pparamNode1 != null)
 	{
-	  listNode2.add(pparametroassinaturaNode1);
+	  listNode2.add(pparamNode1);
 	}
         }
 	nodeList.add(listNode2);
@@ -938,13 +921,13 @@ public class Parser
         ArrayList nodeArrayList1 = (ArrayList) pop();
         TypedLinkedList listNode3 = new TypedLinkedList();
         {
-        PParametroAssinatura pparametroassinaturaNode1;
+        PParam pparamNode1;
         TypedLinkedList listNode2 = new TypedLinkedList();
-        pparametroassinaturaNode1 = (PParametroAssinatura)nodeArrayList1.get(0);
+        pparamNode1 = (PParam)nodeArrayList1.get(0);
         listNode2 = (TypedLinkedList)nodeArrayList2.get(0);
-	if(pparametroassinaturaNode1 != null)
+	if(pparamNode1 != null)
 	{
-	  listNode3.add(pparametroassinaturaNode1);
+	  listNode3.add(pparamNode1);
 	}
 	if(listNode2 != null)
 	{
@@ -963,9 +946,9 @@ public class Parser
 
         ArrayList nodeArrayList2 = (ArrayList) pop();
         ArrayList nodeArrayList1 = (ArrayList) pop();
-        PParametroAssinatura pparametroassinaturaNode1;
-        pparametroassinaturaNode1 = (PParametroAssinatura)nodeArrayList2.get(0);
-	nodeList.add(pparametroassinaturaNode1);
+        PParam pparamNode1;
+        pparamNode1 = (PParam)nodeArrayList2.get(0);
+	nodeList.add(pparamNode1);
         return nodeList;
     }
 
@@ -976,14 +959,15 @@ public class Parser
         ArrayList nodeList = new ArrayList();
 
         ArrayList nodeArrayList1 = (ArrayList) pop();
-        PParametroAssinatura pparametroassinaturaNode1;
+        PParam pparamNode1;
         {
-        PDefTipo pdeftipoNode2;
-        pdeftipoNode2 = (PDefTipo)nodeArrayList1.get(0);
+        PTipo ptipoNode2;
+        Object nullNode3 = null;
+        ptipoNode2 = (PTipo)nodeArrayList1.get(0);
 
-        pparametroassinaturaNode1 = new ATipoParametroAssinatura(pdeftipoNode2);
+        pparamNode1 = new ADefParamIdParam(ptipoNode2, null);
         }
-	nodeList.add(pparametroassinaturaNode1);
+	nodeList.add(pparamNode1);
         return nodeList;
     }
 
@@ -994,14 +978,9 @@ public class Parser
         ArrayList nodeList = new ArrayList();
 
         ArrayList nodeArrayList1 = (ArrayList) pop();
-        PParametroAssinatura pparametroassinaturaNode1;
-        {
-        PAssinatura passinaturaNode2;
-        passinaturaNode2 = (PAssinatura)nodeArrayList1.get(0);
-
-        pparametroassinaturaNode1 = new AAssinaturaParametroAssinatura(passinaturaNode2);
-        }
-	nodeList.add(pparametroassinaturaNode1);
+        PParam pparamNode1;
+        pparamNode1 = (PParam)nodeArrayList1.get(0);
+	nodeList.add(pparamNode1);
         return nodeList;
     }
 
@@ -1413,17 +1392,17 @@ public class Parser
 
 
 
-    ArrayList new38() /* reduce ANumeroTermoPrimario */
+    ArrayList new38() /* reduce ANumeroRealTermoPrimario */
     {
         ArrayList nodeList = new ArrayList();
 
         ArrayList nodeArrayList1 = (ArrayList) pop();
         PExp pexpNode1;
         {
-        PNumero pnumeroNode2;
-        pnumeroNode2 = (PNumero)nodeArrayList1.get(0);
+        TNumeralReal tnumeralrealNode2;
+        tnumeralrealNode2 = (TNumeralReal)nodeArrayList1.get(0);
 
-        pexpNode1 = new ANumeroExp(pnumeroNode2);
+        pexpNode1 = new ARealExp(tnumeralrealNode2);
         }
 	nodeList.add(pexpNode1);
         return nodeList;
@@ -1431,17 +1410,17 @@ public class Parser
 
 
 
-    ArrayList new39() /* reduce ABooleanoTermoPrimario */
+    ArrayList new39() /* reduce ANumeroInteiroTermoPrimario */
     {
         ArrayList nodeList = new ArrayList();
 
         ArrayList nodeArrayList1 = (ArrayList) pop();
         PExp pexpNode1;
         {
-        PBooleano pbooleanoNode2;
-        pbooleanoNode2 = (PBooleano)nodeArrayList1.get(0);
+        TNumeralInt tnumeralintNode2;
+        tnumeralintNode2 = (TNumeralInt)nodeArrayList1.get(0);
 
-        pexpNode1 = new ABooleanoExp(pbooleanoNode2);
+        pexpNode1 = new AInteiroExp(tnumeralintNode2);
         }
 	nodeList.add(pexpNode1);
         return nodeList;
@@ -1449,7 +1428,43 @@ public class Parser
 
 
 
-    ArrayList new40() /* reduce AIdTermoPrimario */
+    ArrayList new40() /* reduce ABooleanoVTermoPrimario */
+    {
+        ArrayList nodeList = new ArrayList();
+
+        ArrayList nodeArrayList1 = (ArrayList) pop();
+        PExp pexpNode1;
+        {
+        TLitV tlitvNode2;
+        tlitvNode2 = (TLitV)nodeArrayList1.get(0);
+
+        pexpNode1 = new AVerdadeiroExp(tlitvNode2);
+        }
+	nodeList.add(pexpNode1);
+        return nodeList;
+    }
+
+
+
+    ArrayList new41() /* reduce ABooleanoFTermoPrimario */
+    {
+        ArrayList nodeList = new ArrayList();
+
+        ArrayList nodeArrayList1 = (ArrayList) pop();
+        PExp pexpNode1;
+        {
+        TLitF tlitfNode2;
+        tlitfNode2 = (TLitF)nodeArrayList1.get(0);
+
+        pexpNode1 = new AFalsoExp(tlitfNode2);
+        }
+	nodeList.add(pexpNode1);
+        return nodeList;
+    }
+
+
+
+    ArrayList new42() /* reduce AIdTermoPrimario */
     {
         ArrayList nodeList = new ArrayList();
 
@@ -1467,7 +1482,7 @@ public class Parser
 
 
 
-    ArrayList new41() /* reduce AIdConstTermoPrimario */
+    ArrayList new43() /* reduce AIdConstTermoPrimario */
     {
         ArrayList nodeList = new ArrayList();
 
@@ -1485,7 +1500,7 @@ public class Parser
 
 
 
-    ArrayList new42() /* reduce ABlocoExpTermoPrimario */
+    ArrayList new44() /* reduce ABlocoExpTermoPrimario */
     {
         ArrayList nodeList = new ArrayList();
 
@@ -1498,7 +1513,7 @@ public class Parser
 
 
 
-    ArrayList new43() /* reduce AChamadaTermoPrimario */
+    ArrayList new45() /* reduce AChamadaTermoPrimario */
     {
         ArrayList nodeList = new ArrayList();
 
@@ -1511,7 +1526,7 @@ public class Parser
 
 
 
-    ArrayList new44() /* reduce AGuardaTermoPrimario */
+    ArrayList new46() /* reduce AGuardaTermoPrimario */
     {
         ArrayList nodeList = new ArrayList();
 
@@ -1524,7 +1539,7 @@ public class Parser
 
 
 
-    ArrayList new45() /* reduce AAgrupamentoTermoPrimario */
+    ArrayList new47() /* reduce AAgrupamentoTermoPrimario */
     {
         ArrayList nodeList = new ArrayList();
 
@@ -1539,7 +1554,7 @@ public class Parser
 
 
 
-    ArrayList new46() /* reduce AChamadaFuncao */
+    ArrayList new48() /* reduce AChamadaFuncao */
     {
         ArrayList nodeList = new ArrayList();
 
@@ -1569,7 +1584,7 @@ public class Parser
 
 
 
-    ArrayList new47() /* reduce ASemArgsDefListaArgs */
+    ArrayList new49() /* reduce ASemArgsDefListaArgs */
     {
         ArrayList nodeList = new ArrayList();
 
@@ -1582,18 +1597,18 @@ public class Parser
 
 
 
-    ArrayList new48() /* reduce AAcomargsdeflistaargs1DefListaArgs */
+    ArrayList new50() /* reduce AAcomargsdeflistaargs1DefListaArgs */
     {
         ArrayList nodeList = new ArrayList();
 
         ArrayList nodeArrayList1 = (ArrayList) pop();
         TypedLinkedList listNode2 = new TypedLinkedList();
         {
-        PArg pargNode1;
-        pargNode1 = (PArg)nodeArrayList1.get(0);
-	if(pargNode1 != null)
+        PExp pexpNode1;
+        pexpNode1 = (PExp)nodeArrayList1.get(0);
+	if(pexpNode1 != null)
 	{
-	  listNode2.add(pargNode1);
+	  listNode2.add(pexpNode1);
 	}
         }
 	nodeList.add(listNode2);
@@ -1602,7 +1617,7 @@ public class Parser
 
 
 
-    ArrayList new49() /* reduce AAcomargsdeflistaargs2DefListaArgs */
+    ArrayList new51() /* reduce AAcomargsdeflistaargs2DefListaArgs */
     {
         ArrayList nodeList = new ArrayList();
 
@@ -1610,13 +1625,13 @@ public class Parser
         ArrayList nodeArrayList1 = (ArrayList) pop();
         TypedLinkedList listNode3 = new TypedLinkedList();
         {
-        PArg pargNode1;
+        PExp pexpNode1;
         TypedLinkedList listNode2 = new TypedLinkedList();
-        pargNode1 = (PArg)nodeArrayList1.get(0);
+        pexpNode1 = (PExp)nodeArrayList1.get(0);
         listNode2 = (TypedLinkedList)nodeArrayList2.get(0);
-	if(pargNode1 != null)
+	if(pexpNode1 != null)
 	{
-	  listNode3.add(pargNode1);
+	  listNode3.add(pexpNode1);
 	}
 	if(listNode2 != null)
 	{
@@ -1629,57 +1644,52 @@ public class Parser
 
 
 
-    ArrayList new50() /* reduce ARestoArgs */
+    ArrayList new52() /* reduce ARestoArgs */
     {
         ArrayList nodeList = new ArrayList();
 
         ArrayList nodeArrayList2 = (ArrayList) pop();
         ArrayList nodeArrayList1 = (ArrayList) pop();
-        PArg pargNode1;
-        pargNode1 = (PArg)nodeArrayList2.get(0);
-	nodeList.add(pargNode1);
+        PExp pexpNode1;
+        pexpNode1 = (PExp)nodeArrayList2.get(0);
+	nodeList.add(pexpNode1);
         return nodeList;
     }
 
 
 
-    ArrayList new51() /* reduce AExpArg */
+    ArrayList new53() /* reduce AExpArg */
     {
         ArrayList nodeList = new ArrayList();
 
         ArrayList nodeArrayList1 = (ArrayList) pop();
-        PArg pargNode1;
-        {
-        PExp pexpNode2;
-        pexpNode2 = (PExp)nodeArrayList1.get(0);
-
-        pargNode1 = new AExpArg(pexpNode2);
-        }
-	nodeList.add(pargNode1);
+        PExp pexpNode1;
+        pexpNode1 = (PExp)nodeArrayList1.get(0);
+	nodeList.add(pexpNode1);
         return nodeList;
     }
 
 
 
-    ArrayList new52() /* reduce AIdfuncaoArg */
+    ArrayList new54() /* reduce AIdfuncaoArg */
     {
         ArrayList nodeList = new ArrayList();
 
         ArrayList nodeArrayList1 = (ArrayList) pop();
-        PArg pargNode1;
+        PExp pexpNode1;
         {
         TIdfuncao tidfuncaoNode2;
         tidfuncaoNode2 = (TIdfuncao)nodeArrayList1.get(0);
 
-        pargNode1 = new AIdfuncaoArg(tidfuncaoNode2);
+        pexpNode1 = new AFuncaoRefExp(tidfuncaoNode2);
         }
-	nodeList.add(pargNode1);
+	nodeList.add(pexpNode1);
         return nodeList;
     }
 
 
 
-    ArrayList new53() /* reduce ABlocoExp */
+    ArrayList new55() /* reduce ABlocoExp */
     {
         ArrayList nodeList = new ArrayList();
 
@@ -1709,7 +1719,7 @@ public class Parser
 
 
 
-    ArrayList new54() /* reduce ADefGuarda */
+    ArrayList new56() /* reduce ADefGuarda */
     {
         ArrayList nodeList = new ArrayList();
 
@@ -1739,7 +1749,7 @@ public class Parser
 
 
 
-    ArrayList new55() /* reduce AExpGuarda */
+    ArrayList new57() /* reduce AExpGuarda */
     {
         ArrayList nodeList = new ArrayList();
 
@@ -1762,7 +1772,7 @@ public class Parser
 
 
 
-    ArrayList new56() /* reduce AGuardaCasoPadrao */
+    ArrayList new58() /* reduce AGuardaCasoPadrao */
     {
         ArrayList nodeList = new ArrayList();
 
@@ -1778,7 +1788,7 @@ public class Parser
 
 
 
-    ArrayList new57() /* reduce ADefConst */
+    ArrayList new59() /* reduce ADefConst */
     {
         ArrayList nodeList = new ArrayList();
 
@@ -1791,14 +1801,14 @@ public class Parser
         ArrayList nodeArrayList1 = (ArrayList) pop();
         PDefConst pdefconstNode1;
         {
-        PDefTipo pdeftipoNode2;
+        PTipo ptipoNode2;
         TIdconst tidconstNode3;
         PExp pexpNode4;
-        pdeftipoNode2 = (PDefTipo)nodeArrayList2.get(0);
+        ptipoNode2 = (PTipo)nodeArrayList2.get(0);
         tidconstNode3 = (TIdconst)nodeArrayList3.get(0);
         pexpNode4 = (PExp)nodeArrayList5.get(0);
 
-        pdefconstNode1 = new ADefConst(pdeftipoNode2, tidconstNode3, pexpNode4);
+        pdefconstNode1 = new ADefConst(ptipoNode2, tidconstNode3, pexpNode4);
         }
 	nodeList.add(pdefconstNode1);
         return nodeList;
@@ -1806,115 +1816,39 @@ public class Parser
 
 
 
-    ArrayList new58() /* reduce ATipoNumeroDefTipo */
+    ArrayList new60() /* reduce ATipoNumeroDefTipo */
     {
         ArrayList nodeList = new ArrayList();
 
         ArrayList nodeArrayList1 = (ArrayList) pop();
-        PDefTipo pdeftipoNode1;
+        PTipo ptipoNode1;
         {
-        TKwNumero tkwnumeroNode2;
-        tkwnumeroNode2 = (TKwNumero)nodeArrayList1.get(0);
 
-        pdeftipoNode1 = new ATipoNumeroDefTipo(tkwnumeroNode2);
+        ptipoNode1 = new ANumeroTipo();
         }
-	nodeList.add(pdeftipoNode1);
+	nodeList.add(ptipoNode1);
         return nodeList;
     }
 
 
 
-    ArrayList new59() /* reduce ATipoBooleanoDefTipo */
+    ArrayList new61() /* reduce ATipoBooleanoDefTipo */
     {
         ArrayList nodeList = new ArrayList();
 
         ArrayList nodeArrayList1 = (ArrayList) pop();
-        PDefTipo pdeftipoNode1;
+        PTipo ptipoNode1;
         {
-        TKwBooleano tkwbooleanoNode2;
-        tkwbooleanoNode2 = (TKwBooleano)nodeArrayList1.get(0);
 
-        pdeftipoNode1 = new ATipoBooleanoDefTipo(tkwbooleanoNode2);
+        ptipoNode1 = new ABooleanoTipo();
         }
-	nodeList.add(pdeftipoNode1);
+	nodeList.add(ptipoNode1);
         return nodeList;
     }
 
 
 
-    ArrayList new60() /* reduce ANumeroRealNumero */
-    {
-        ArrayList nodeList = new ArrayList();
-
-        ArrayList nodeArrayList1 = (ArrayList) pop();
-        PNumero pnumeroNode1;
-        {
-        TNumeralReal tnumeralrealNode2;
-        tnumeralrealNode2 = (TNumeralReal)nodeArrayList1.get(0);
-
-        pnumeroNode1 = new ANumeroRealNumero(tnumeralrealNode2);
-        }
-	nodeList.add(pnumeroNode1);
-        return nodeList;
-    }
-
-
-
-    ArrayList new61() /* reduce ANumeroInteiroNumero */
-    {
-        ArrayList nodeList = new ArrayList();
-
-        ArrayList nodeArrayList1 = (ArrayList) pop();
-        PNumero pnumeroNode1;
-        {
-        TNumeralInt tnumeralintNode2;
-        tnumeralintNode2 = (TNumeralInt)nodeArrayList1.get(0);
-
-        pnumeroNode1 = new ANumeroInteiroNumero(tnumeralintNode2);
-        }
-	nodeList.add(pnumeroNode1);
-        return nodeList;
-    }
-
-
-
-    ArrayList new62() /* reduce ABooleanoVBooleano */
-    {
-        ArrayList nodeList = new ArrayList();
-
-        ArrayList nodeArrayList1 = (ArrayList) pop();
-        PBooleano pbooleanoNode1;
-        {
-        TLitV tlitvNode2;
-        tlitvNode2 = (TLitV)nodeArrayList1.get(0);
-
-        pbooleanoNode1 = new ABooleanoVBooleano(tlitvNode2);
-        }
-	nodeList.add(pbooleanoNode1);
-        return nodeList;
-    }
-
-
-
-    ArrayList new63() /* reduce ABooleanoFBooleano */
-    {
-        ArrayList nodeList = new ArrayList();
-
-        ArrayList nodeArrayList1 = (ArrayList) pop();
-        PBooleano pbooleanoNode1;
-        {
-        TLitF tlitfNode2;
-        tlitfNode2 = (TLitF)nodeArrayList1.get(0);
-
-        pbooleanoNode1 = new ABooleanoFBooleano(tlitfNode2);
-        }
-	nodeList.add(pbooleanoNode1);
-        return nodeList;
-    }
-
-
-
-    ArrayList new64() /* reduce ATerminal$DecFuncao */
+    ArrayList new62() /* reduce ATerminal$DecFuncao */
     {
         ArrayList nodeList = new ArrayList();
 
@@ -1934,7 +1868,7 @@ public class Parser
 
 
 
-    ArrayList new65() /* reduce ANonTerminal$DecFuncao */
+    ArrayList new63() /* reduce ANonTerminal$DecFuncao */
     {
         ArrayList nodeList = new ArrayList();
 
@@ -1961,18 +1895,18 @@ public class Parser
 
 
 
-    ArrayList new66() /* reduce ATerminal$RestoParametros */
+    ArrayList new64() /* reduce ATerminal$RestoParametros */
     {
         ArrayList nodeList = new ArrayList();
 
         ArrayList nodeArrayList1 = (ArrayList) pop();
         TypedLinkedList listNode2 = new TypedLinkedList();
         {
-        PParametro pparametroNode1;
-        pparametroNode1 = (PParametro)nodeArrayList1.get(0);
-	if(pparametroNode1 != null)
+        PParam pparamNode1;
+        pparamNode1 = (PParam)nodeArrayList1.get(0);
+	if(pparamNode1 != null)
 	{
-	  listNode2.add(pparametroNode1);
+	  listNode2.add(pparamNode1);
 	}
         }
 	nodeList.add(listNode2);
@@ -1981,7 +1915,7 @@ public class Parser
 
 
 
-    ArrayList new67() /* reduce ANonTerminal$RestoParametros */
+    ArrayList new65() /* reduce ANonTerminal$RestoParametros */
     {
         ArrayList nodeList = new ArrayList();
 
@@ -1990,16 +1924,16 @@ public class Parser
         TypedLinkedList listNode3 = new TypedLinkedList();
         {
         TypedLinkedList listNode1 = new TypedLinkedList();
-        PParametro pparametroNode2;
+        PParam pparamNode2;
         listNode1 = (TypedLinkedList)nodeArrayList1.get(0);
-        pparametroNode2 = (PParametro)nodeArrayList2.get(0);
+        pparamNode2 = (PParam)nodeArrayList2.get(0);
 	if(listNode1 != null)
 	{
 	  listNode3.addAll(listNode1);
 	}
-	if(pparametroNode2 != null)
+	if(pparamNode2 != null)
 	{
-	  listNode3.add(pparametroNode2);
+	  listNode3.add(pparamNode2);
 	}
         }
 	nodeList.add(listNode3);
@@ -2008,18 +1942,18 @@ public class Parser
 
 
 
-    ArrayList new68() /* reduce ATerminal$RestoParametrosAssinatura */
+    ArrayList new66() /* reduce ATerminal$RestoParametrosAssinatura */
     {
         ArrayList nodeList = new ArrayList();
 
         ArrayList nodeArrayList1 = (ArrayList) pop();
         TypedLinkedList listNode2 = new TypedLinkedList();
         {
-        PParametroAssinatura pparametroassinaturaNode1;
-        pparametroassinaturaNode1 = (PParametroAssinatura)nodeArrayList1.get(0);
-	if(pparametroassinaturaNode1 != null)
+        PParam pparamNode1;
+        pparamNode1 = (PParam)nodeArrayList1.get(0);
+	if(pparamNode1 != null)
 	{
-	  listNode2.add(pparametroassinaturaNode1);
+	  listNode2.add(pparamNode1);
 	}
         }
 	nodeList.add(listNode2);
@@ -2028,7 +1962,7 @@ public class Parser
 
 
 
-    ArrayList new69() /* reduce ANonTerminal$RestoParametrosAssinatura */
+    ArrayList new67() /* reduce ANonTerminal$RestoParametrosAssinatura */
     {
         ArrayList nodeList = new ArrayList();
 
@@ -2037,16 +1971,16 @@ public class Parser
         TypedLinkedList listNode3 = new TypedLinkedList();
         {
         TypedLinkedList listNode1 = new TypedLinkedList();
-        PParametroAssinatura pparametroassinaturaNode2;
+        PParam pparamNode2;
         listNode1 = (TypedLinkedList)nodeArrayList1.get(0);
-        pparametroassinaturaNode2 = (PParametroAssinatura)nodeArrayList2.get(0);
+        pparamNode2 = (PParam)nodeArrayList2.get(0);
 	if(listNode1 != null)
 	{
 	  listNode3.addAll(listNode1);
 	}
-	if(pparametroassinaturaNode2 != null)
+	if(pparamNode2 != null)
 	{
-	  listNode3.add(pparametroassinaturaNode2);
+	  listNode3.add(pparamNode2);
 	}
         }
 	nodeList.add(listNode3);
@@ -2055,18 +1989,18 @@ public class Parser
 
 
 
-    ArrayList new70() /* reduce ATerminal$RestoArgs */
+    ArrayList new68() /* reduce ATerminal$RestoArgs */
     {
         ArrayList nodeList = new ArrayList();
 
         ArrayList nodeArrayList1 = (ArrayList) pop();
         TypedLinkedList listNode2 = new TypedLinkedList();
         {
-        PArg pargNode1;
-        pargNode1 = (PArg)nodeArrayList1.get(0);
-	if(pargNode1 != null)
+        PExp pexpNode1;
+        pexpNode1 = (PExp)nodeArrayList1.get(0);
+	if(pexpNode1 != null)
 	{
-	  listNode2.add(pargNode1);
+	  listNode2.add(pexpNode1);
 	}
         }
 	nodeList.add(listNode2);
@@ -2075,7 +2009,7 @@ public class Parser
 
 
 
-    ArrayList new71() /* reduce ANonTerminal$RestoArgs */
+    ArrayList new69() /* reduce ANonTerminal$RestoArgs */
     {
         ArrayList nodeList = new ArrayList();
 
@@ -2084,16 +2018,16 @@ public class Parser
         TypedLinkedList listNode3 = new TypedLinkedList();
         {
         TypedLinkedList listNode1 = new TypedLinkedList();
-        PArg pargNode2;
+        PExp pexpNode2;
         listNode1 = (TypedLinkedList)nodeArrayList1.get(0);
-        pargNode2 = (PArg)nodeArrayList2.get(0);
+        pexpNode2 = (PExp)nodeArrayList2.get(0);
 	if(listNode1 != null)
 	{
 	  listNode3.addAll(listNode1);
 	}
-	if(pargNode2 != null)
+	if(pexpNode2 != null)
 	{
-	  listNode3.add(pargNode2);
+	  listNode3.add(pexpNode2);
 	}
         }
 	nodeList.add(listNode3);
@@ -2102,7 +2036,7 @@ public class Parser
 
 
 
-    ArrayList new72() /* reduce ATerminal$DefConst */
+    ArrayList new70() /* reduce ATerminal$DefConst */
     {
         ArrayList nodeList = new ArrayList();
 
@@ -2122,7 +2056,7 @@ public class Parser
 
 
 
-    ArrayList new73() /* reduce ANonTerminal$DefConst */
+    ArrayList new71() /* reduce ANonTerminal$DefConst */
     {
         ArrayList nodeList = new ArrayList();
 
@@ -2149,7 +2083,7 @@ public class Parser
 
 
 
-    ArrayList new74() /* reduce ATerminal$ExpGuarda */
+    ArrayList new72() /* reduce ATerminal$ExpGuarda */
     {
         ArrayList nodeList = new ArrayList();
 
@@ -2169,7 +2103,7 @@ public class Parser
 
 
 
-    ArrayList new75() /* reduce ANonTerminal$ExpGuarda */
+    ArrayList new73() /* reduce ANonTerminal$ExpGuarda */
     {
         ArrayList nodeList = new ArrayList();
 
@@ -2202,13 +2136,13 @@ public class Parser
 			{{-1, ERROR, 1}, {20, SHIFT, 6}, },
 			{{-1, ERROR, 2}, {0, SHIFT, 7}, {1, SHIFT, 8}, },
 			{{-1, ERROR, 3}, {32, ACCEPT, -1}, },
-			{{-1, REDUCE, 64}, },
+			{{-1, REDUCE, 62}, },
 			{{-1, REDUCE, 0}, {6, SHIFT, 1}, {20, SHIFT, 2}, },
 			{{-1, ERROR, 6}, {0, SHIFT, 7}, {1, SHIFT, 8}, },
-			{{-1, REDUCE, 58}, },
-			{{-1, REDUCE, 59}, },
+			{{-1, REDUCE, 60}, },
+			{{-1, REDUCE, 61}, },
 			{{-1, ERROR, 9}, {30, SHIFT, 12}, },
-			{{-1, REDUCE, 65}, },
+			{{-1, REDUCE, 63}, },
 			{{-1, ERROR, 11}, {30, SHIFT, 13}, },
 			{{-1, ERROR, 12}, {20, SHIFT, 14}, },
 			{{-1, ERROR, 13}, {20, SHIFT, 15}, },
@@ -2221,63 +2155,63 @@ public class Parser
 			{{-1, ERROR, 20}, {21, SHIFT, 27}, },
 			{{-1, ERROR, 21}, {24, SHIFT, 28}, },
 			{{-1, ERROR, 22}, {0, SHIFT, 7}, {1, SHIFT, 8}, },
-			{{-1, REDUCE, 66}, },
+			{{-1, REDUCE, 64}, },
 			{{-1, REDUCE, 5}, {25, SHIFT, 22}, },
 			{{-1, ERROR, 25}, {20, SHIFT, 31}, },
 			{{-1, REDUCE, 7}, },
 			{{-1, ERROR, 27}, {24, SHIFT, 32}, },
 			{{-1, ERROR, 28}, {20, SHIFT, 33}, },
 			{{-1, REDUCE, 6}, },
-			{{-1, REDUCE, 67}, },
+			{{-1, REDUCE, 65}, },
 			{{-1, REDUCE, 10}, {0, SHIFT, 7}, {1, SHIFT, 8}, },
 			{{-1, ERROR, 32}, {20, SHIFT, 38}, },
 			{{-1, ERROR, 33}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
 			{{-1, REDUCE, 15}, },
-			{{-1, ERROR, 35}, {21, SHIFT, 64}, },
-			{{-1, REDUCE, 11}, {25, SHIFT, 65}, },
+			{{-1, ERROR, 35}, {21, SHIFT, 62}, },
+			{{-1, REDUCE, 11}, {25, SHIFT, 63}, },
 			{{-1, REDUCE, 14}, {30, SHIFT, 25}, },
 			{{-1, ERROR, 38}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
-			{{-1, REDUCE, 62}, },
-			{{-1, REDUCE, 63}, },
-			{{-1, REDUCE, 60}, },
-			{{-1, REDUCE, 61}, },
-			{{-1, ERROR, 43}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
-			{{-1, ERROR, 44}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
-			{{-1, ERROR, 45}, {20, SHIFT, 71}, {26, SHIFT, 72}, },
-			{{-1, ERROR, 46}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
-			{{-1, REDUCE, 41}, },
-			{{-1, ERROR, 48}, {20, SHIFT, 78}, },
 			{{-1, REDUCE, 40}, },
-			{{-1, ERROR, 50}, {21, SHIFT, 79}, },
-			{{-1, REDUCE, 16}, {19, SHIFT, 80}, },
-			{{-1, REDUCE, 18}, {17, SHIFT, 81}, },
-			{{-1, REDUCE, 20}, {14, SHIFT, 82}, {15, SHIFT, 83}, {16, SHIFT, 84}, },
-			{{-1, REDUCE, 24}, {7, SHIFT, 85}, {8, SHIFT, 86}, },
-			{{-1, REDUCE, 27}, {9, SHIFT, 87}, {10, SHIFT, 88}, {11, SHIFT, 89}, {12, SHIFT, 90}, },
-			{{-1, REDUCE, 32}, },
-			{{-1, REDUCE, 34}, {13, SHIFT, 91}, },
-			{{-1, REDUCE, 37}, },
-			{{-1, REDUCE, 43}, },
-			{{-1, REDUCE, 42}, },
-			{{-1, REDUCE, 44}, },
+			{{-1, REDUCE, 41}, },
 			{{-1, REDUCE, 38}, },
 			{{-1, REDUCE, 39}, },
+			{{-1, ERROR, 43}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
+			{{-1, ERROR, 44}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
+			{{-1, ERROR, 45}, {20, SHIFT, 69}, {26, SHIFT, 70}, },
+			{{-1, ERROR, 46}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
+			{{-1, REDUCE, 43}, },
+			{{-1, ERROR, 48}, {20, SHIFT, 76}, },
+			{{-1, REDUCE, 42}, },
+			{{-1, ERROR, 50}, {21, SHIFT, 77}, },
+			{{-1, REDUCE, 16}, {19, SHIFT, 78}, },
+			{{-1, REDUCE, 18}, {17, SHIFT, 79}, },
+			{{-1, REDUCE, 20}, {14, SHIFT, 80}, {15, SHIFT, 81}, {16, SHIFT, 82}, },
+			{{-1, REDUCE, 24}, {7, SHIFT, 83}, {8, SHIFT, 84}, },
+			{{-1, REDUCE, 27}, {9, SHIFT, 85}, {10, SHIFT, 86}, {11, SHIFT, 87}, {12, SHIFT, 88}, },
+			{{-1, REDUCE, 32}, },
+			{{-1, REDUCE, 34}, {13, SHIFT, 89}, },
+			{{-1, REDUCE, 37}, },
+			{{-1, REDUCE, 45}, },
+			{{-1, REDUCE, 44}, },
+			{{-1, REDUCE, 46}, },
 			{{-1, REDUCE, 9}, },
-			{{-1, ERROR, 65}, {0, SHIFT, 7}, {1, SHIFT, 8}, },
-			{{-1, REDUCE, 68}, },
-			{{-1, REDUCE, 12}, {25, SHIFT, 65}, },
-			{{-1, ERROR, 68}, {21, SHIFT, 94}, },
+			{{-1, ERROR, 63}, {0, SHIFT, 7}, {1, SHIFT, 8}, },
+			{{-1, REDUCE, 66}, },
+			{{-1, REDUCE, 12}, {25, SHIFT, 63}, },
+			{{-1, ERROR, 66}, {21, SHIFT, 92}, },
 			{{-1, REDUCE, 35}, },
 			{{-1, REDUCE, 36}, },
-			{{-1, ERROR, 71}, {0, SHIFT, 7}, {1, SHIFT, 8}, },
-			{{-1, ERROR, 72}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
-			{{-1, REDUCE, 74}, },
+			{{-1, ERROR, 69}, {0, SHIFT, 7}, {1, SHIFT, 8}, },
+			{{-1, ERROR, 70}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
 			{{-1, REDUCE, 72}, },
-			{{-1, ERROR, 75}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 97}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
-			{{-1, ERROR, 76}, {26, SHIFT, 100}, },
-			{{-1, ERROR, 77}, {23, SHIFT, 103}, },
-			{{-1, REDUCE, 47}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 104}, {31, SHIFT, 49}, },
-			{{-1, ERROR, 79}, {21, SHIFT, 108}, },
+			{{-1, REDUCE, 70}, },
+			{{-1, ERROR, 73}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 95}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
+			{{-1, ERROR, 74}, {26, SHIFT, 98}, },
+			{{-1, ERROR, 75}, {23, SHIFT, 101}, },
+			{{-1, REDUCE, 49}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 102}, {31, SHIFT, 49}, },
+			{{-1, ERROR, 77}, {21, SHIFT, 106}, },
+			{{-1, ERROR, 78}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
+			{{-1, ERROR, 79}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
 			{{-1, ERROR, 80}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
 			{{-1, ERROR, 81}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
 			{{-1, ERROR, 82}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
@@ -2288,56 +2222,54 @@ public class Parser
 			{{-1, ERROR, 87}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
 			{{-1, ERROR, 88}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
 			{{-1, ERROR, 89}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
-			{{-1, ERROR, 90}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
-			{{-1, ERROR, 91}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
 			{{-1, REDUCE, 13}, },
-			{{-1, REDUCE, 69}, },
-			{{-1, ERROR, 94}, {21, SHIFT, 121}, },
-			{{-1, ERROR, 95}, {29, SHIFT, 122}, },
-			{{-1, ERROR, 96}, {27, SHIFT, 123}, },
-			{{-1, ERROR, 97}, {0, SHIFT, 7}, {1, SHIFT, 8}, {20, SHIFT, 71}, {26, SHIFT, 72}, },
-			{{-1, ERROR, 98}, {21, SHIFT, 124}, },
+			{{-1, REDUCE, 67}, },
+			{{-1, ERROR, 92}, {21, SHIFT, 119}, },
+			{{-1, ERROR, 93}, {29, SHIFT, 120}, },
+			{{-1, ERROR, 94}, {27, SHIFT, 121}, },
+			{{-1, ERROR, 95}, {0, SHIFT, 7}, {1, SHIFT, 8}, {20, SHIFT, 69}, {26, SHIFT, 70}, },
+			{{-1, ERROR, 96}, {21, SHIFT, 122}, },
+			{{-1, REDUCE, 71}, },
+			{{-1, ERROR, 98}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {28, SHIFT, 123}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
 			{{-1, REDUCE, 73}, },
-			{{-1, ERROR, 100}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {28, SHIFT, 125}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
-			{{-1, REDUCE, 75}, },
-			{{-1, ERROR, 102}, {21, SHIFT, 126}, },
-			{{-1, REDUCE, 45}, },
-			{{-1, REDUCE, 52}, {20, SHIFT, 78}, },
-			{{-1, REDUCE, 51}, },
-			{{-1, ERROR, 106}, {21, SHIFT, 127}, },
-			{{-1, REDUCE, 48}, {25, SHIFT, 128}, },
+			{{-1, ERROR, 100}, {21, SHIFT, 124}, },
+			{{-1, REDUCE, 47}, },
+			{{-1, REDUCE, 54}, {20, SHIFT, 76}, },
+			{{-1, REDUCE, 53}, },
+			{{-1, ERROR, 104}, {21, SHIFT, 125}, },
+			{{-1, REDUCE, 50}, {25, SHIFT, 126}, },
 			{{-1, REDUCE, 1}, },
-			{{-1, REDUCE, 17}, {17, SHIFT, 81}, },
-			{{-1, REDUCE, 19}, {14, SHIFT, 82}, {15, SHIFT, 83}, {16, SHIFT, 84}, },
-			{{-1, REDUCE, 21}, {7, SHIFT, 85}, {8, SHIFT, 86}, },
-			{{-1, REDUCE, 22}, {7, SHIFT, 85}, {8, SHIFT, 86}, },
-			{{-1, REDUCE, 23}, {7, SHIFT, 85}, {8, SHIFT, 86}, },
-			{{-1, REDUCE, 25}, {9, SHIFT, 87}, {10, SHIFT, 88}, {11, SHIFT, 89}, {12, SHIFT, 90}, },
-			{{-1, REDUCE, 26}, {9, SHIFT, 87}, {10, SHIFT, 88}, {11, SHIFT, 89}, {12, SHIFT, 90}, },
+			{{-1, REDUCE, 17}, {17, SHIFT, 79}, },
+			{{-1, REDUCE, 19}, {14, SHIFT, 80}, {15, SHIFT, 81}, {16, SHIFT, 82}, },
+			{{-1, REDUCE, 21}, {7, SHIFT, 83}, {8, SHIFT, 84}, },
+			{{-1, REDUCE, 22}, {7, SHIFT, 83}, {8, SHIFT, 84}, },
+			{{-1, REDUCE, 23}, {7, SHIFT, 83}, {8, SHIFT, 84}, },
+			{{-1, REDUCE, 25}, {9, SHIFT, 85}, {10, SHIFT, 86}, {11, SHIFT, 87}, {12, SHIFT, 88}, },
+			{{-1, REDUCE, 26}, {9, SHIFT, 85}, {10, SHIFT, 86}, {11, SHIFT, 87}, {12, SHIFT, 88}, },
 			{{-1, REDUCE, 28}, },
 			{{-1, REDUCE, 30}, },
 			{{-1, REDUCE, 29}, },
 			{{-1, REDUCE, 31}, },
 			{{-1, REDUCE, 33}, },
 			{{-1, REDUCE, 2}, },
-			{{-1, ERROR, 122}, {20, SHIFT, 131}, },
-			{{-1, ERROR, 123}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
-			{{-1, REDUCE, 53}, },
-			{{-1, ERROR, 125}, {27, SHIFT, 133}, },
-			{{-1, REDUCE, 54}, },
-			{{-1, REDUCE, 46}, },
-			{{-1, ERROR, 128}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 104}, {31, SHIFT, 49}, },
-			{{-1, REDUCE, 70}, },
-			{{-1, REDUCE, 49}, {25, SHIFT, 128}, },
-			{{-1, ERROR, 131}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
+			{{-1, ERROR, 120}, {20, SHIFT, 129}, },
+			{{-1, ERROR, 121}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
 			{{-1, REDUCE, 55}, },
-			{{-1, ERROR, 133}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
-			{{-1, REDUCE, 50}, },
-			{{-1, REDUCE, 71}, },
-			{{-1, ERROR, 136}, {21, SHIFT, 138}, },
+			{{-1, ERROR, 123}, {27, SHIFT, 131}, },
 			{{-1, REDUCE, 56}, },
-			{{-1, ERROR, 138}, {21, SHIFT, 139}, },
+			{{-1, REDUCE, 48}, },
+			{{-1, ERROR, 126}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 102}, {31, SHIFT, 49}, },
+			{{-1, REDUCE, 68}, },
+			{{-1, REDUCE, 51}, {25, SHIFT, 126}, },
+			{{-1, ERROR, 129}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
 			{{-1, REDUCE, 57}, },
+			{{-1, ERROR, 131}, {2, SHIFT, 39}, {3, SHIFT, 40}, {4, SHIFT, 41}, {5, SHIFT, 42}, {8, SHIFT, 43}, {18, SHIFT, 44}, {20, SHIFT, 45}, {22, SHIFT, 46}, {29, SHIFT, 47}, {30, SHIFT, 48}, {31, SHIFT, 49}, },
+			{{-1, REDUCE, 52}, },
+			{{-1, REDUCE, 69}, },
+			{{-1, ERROR, 134}, {21, SHIFT, 136}, },
+			{{-1, REDUCE, 58}, },
+			{{-1, ERROR, 136}, {21, SHIFT, 137}, },
+			{{-1, REDUCE, 59}, },
         };*/
     private static int[][][] gotoTable;
 /*      {
@@ -2346,37 +2278,35 @@ public class Parser
 			{{-1, 16}, {15, 20}, },
 			{{-1, 23}, {24, 30}, },
 			{{-1, 17}, {22, 29}, },
-			{{-1, 18}, {31, 34}, {65, 34}, },
+			{{-1, 18}, {31, 34}, {63, 34}, },
 			{{-1, 35}, },
-			{{-1, 66}, {67, 93}, },
-			{{-1, 36}, {65, 92}, },
-			{{-1, 96}, {33, 50}, {38, 68}, {46, 77}, {75, 98}, {78, 105}, {123, 132}, {128, 105}, {131, 136}, {133, 137}, },
+			{{-1, 64}, {65, 91}, },
+			{{-1, 36}, {63, 90}, },
+			{{-1, 94}, {33, 50}, {38, 66}, {46, 75}, {73, 96}, {76, 103}, {121, 130}, {126, 103}, {129, 134}, {131, 135}, },
 			{{-1, 51}, },
-			{{-1, 52}, {80, 109}, },
-			{{-1, 53}, {81, 110}, },
-			{{-1, 54}, {82, 111}, {83, 112}, {84, 113}, },
-			{{-1, 55}, {85, 114}, {86, 115}, },
-			{{-1, 56}, {87, 116}, {88, 117}, {89, 118}, {90, 119}, {91, 120}, },
-			{{-1, 57}, {43, 69}, {44, 70}, },
+			{{-1, 52}, {78, 107}, },
+			{{-1, 53}, {79, 108}, },
+			{{-1, 54}, {80, 109}, {81, 110}, {82, 111}, },
+			{{-1, 55}, {83, 112}, {84, 113}, },
+			{{-1, 56}, {85, 114}, {86, 115}, {87, 116}, {88, 117}, {89, 118}, },
+			{{-1, 57}, {43, 67}, {44, 68}, },
 			{{-1, 58}, },
 			{{-1, 59}, },
-			{{-1, 106}, },
-			{{-1, 129}, {130, 135}, },
-			{{-1, 107}, {128, 134}, },
+			{{-1, 104}, },
+			{{-1, 127}, {128, 133}, },
+			{{-1, 105}, {126, 132}, },
 			{{-1, 60}, },
 			{{-1, 61}, },
-			{{-1, 73}, {76, 101}, },
-			{{-1, 102}, },
-			{{-1, 74}, {75, 99}, },
-			{{-1, 19}, {2, 9}, {6, 11}, {31, 37}, {65, 37}, {71, 95}, {97, 95}, },
-			{{-1, 62}, },
-			{{-1, 63}, },
+			{{-1, 71}, {74, 99}, },
+			{{-1, 100}, },
+			{{-1, 72}, {73, 97}, },
+			{{-1, 19}, {2, 9}, {6, 11}, {31, 37}, {63, 37}, {69, 93}, {95, 93}, },
 			{{-1, 5}, },
 			{{-1, 24}, },
-			{{-1, 67}, },
-			{{-1, 130}, },
-			{{-1, 75}, },
-			{{-1, 76}, },
+			{{-1, 65}, },
+			{{-1, 128}, },
+			{{-1, 73}, },
+			{{-1, 74}, },
         };*/
     private static String[] errorMessages;
 /*      {
@@ -2412,7 +2342,7 @@ public class Parser
         };*/
     private static int[] errors;
 /*      {
-			0, 1, 2, 3, 4, 4, 2, 5, 5, 6, 4, 6, 1, 1, 7, 7, 8, 9, 9, 10, 8, 11, 2, 9, 9, 1, 9, 11, 1, 9, 9, 7, 1, 12, 9, 8, 9, 13, 12, 14, 14, 14, 14, 12, 12, 15, 12, 14, 1, 14, 8, 16, 17, 18, 19, 20, 20, 14, 14, 14, 14, 14, 14, 14, 9, 2, 9, 9, 8, 14, 14, 2, 12, 21, 12, 12, 21, 22, 23, 8, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 9, 9, 8, 24, 25, 26, 8, 12, 27, 21, 8, 14, 28, 9, 8, 9, 4, 17, 18, 19, 19, 19, 20, 20, 20, 20, 20, 20, 20, 4, 1, 12, 14, 25, 14, 14, 12, 9, 9, 12, 21, 12, 9, 9, 8, 8, 8, 12, 
+			0, 1, 2, 3, 4, 4, 2, 5, 5, 6, 4, 6, 1, 1, 7, 7, 8, 9, 9, 10, 8, 11, 2, 9, 9, 1, 9, 11, 1, 9, 9, 7, 1, 12, 9, 8, 9, 13, 12, 14, 14, 14, 14, 12, 12, 15, 12, 14, 1, 14, 8, 16, 17, 18, 19, 20, 20, 14, 14, 14, 14, 14, 9, 2, 9, 9, 8, 14, 14, 2, 12, 21, 12, 12, 21, 22, 23, 8, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 9, 9, 8, 24, 25, 26, 8, 12, 27, 21, 8, 14, 28, 9, 8, 9, 4, 17, 18, 19, 19, 19, 20, 20, 20, 20, 20, 20, 20, 4, 1, 12, 14, 25, 14, 14, 12, 9, 9, 12, 21, 12, 9, 9, 8, 8, 8, 12, 
         };*/
 
     static 

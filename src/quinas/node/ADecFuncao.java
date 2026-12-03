@@ -8,7 +8,7 @@ import quinas.analysis.*;
 public final class ADecFuncao extends PDecFuncao
 {
     private TInicio _inicio_;
-    private PDefTipo _defTipo_;
+    private PTipo _tipo_;
     private TIdfuncao _idfuncao_;
     private final LinkedList _parametros_ = new TypedLinkedList(new Parametros_Cast());
     private PExp _corpo_;
@@ -19,14 +19,14 @@ public final class ADecFuncao extends PDecFuncao
 
     public ADecFuncao(
         TInicio _inicio_,
-        PDefTipo _defTipo_,
+        PTipo _tipo_,
         TIdfuncao _idfuncao_,
         List _parametros_,
         PExp _corpo_)
     {
         setInicio(_inicio_);
 
-        setDefTipo(_defTipo_);
+        setTipo(_tipo_);
 
         setIdfuncao(_idfuncao_);
 
@@ -42,7 +42,7 @@ public final class ADecFuncao extends PDecFuncao
     {
         return new ADecFuncao(
             (TInicio) cloneNode(_inicio_),
-            (PDefTipo) cloneNode(_defTipo_),
+            (PTipo) cloneNode(_tipo_),
             (TIdfuncao) cloneNode(_idfuncao_),
             cloneList(_parametros_),
             (PExp) cloneNode(_corpo_));
@@ -78,16 +78,16 @@ public final class ADecFuncao extends PDecFuncao
         _inicio_ = node;
     }
 
-    public PDefTipo getDefTipo()
+    public PTipo getTipo()
     {
-        return _defTipo_;
+        return _tipo_;
     }
 
-    public void setDefTipo(PDefTipo node)
+    public void setTipo(PTipo node)
     {
-        if(_defTipo_ != null)
+        if(_tipo_ != null)
         {
-            _defTipo_.parent(null);
+            _tipo_.parent(null);
         }
 
         if(node != null)
@@ -100,7 +100,7 @@ public final class ADecFuncao extends PDecFuncao
             node.parent(this);
         }
 
-        _defTipo_ = node;
+        _tipo_ = node;
     }
 
     public TIdfuncao getIdfuncao()
@@ -168,7 +168,7 @@ public final class ADecFuncao extends PDecFuncao
     {
         return ""
             + toString(_inicio_)
-            + toString(_defTipo_)
+            + toString(_tipo_)
             + toString(_idfuncao_)
             + toString(_parametros_)
             + toString(_corpo_);
@@ -182,9 +182,9 @@ public final class ADecFuncao extends PDecFuncao
             return;
         }
 
-        if(_defTipo_ == child)
+        if(_tipo_ == child)
         {
-            _defTipo_ = null;
+            _tipo_ = null;
             return;
         }
 
@@ -215,9 +215,9 @@ public final class ADecFuncao extends PDecFuncao
             return;
         }
 
-        if(_defTipo_ == oldChild)
+        if(_tipo_ == oldChild)
         {
-            setDefTipo((PDefTipo) newChild);
+            setTipo((PTipo) newChild);
             return;
         }
 
@@ -256,7 +256,7 @@ public final class ADecFuncao extends PDecFuncao
     {
         public Object cast(Object o)
         {
-            PParametro node = (PParametro) o;
+            PParam node = (PParam) o;
 
             if((node.parent() != null) &&
                 (node.parent() != ADecFuncao.this))

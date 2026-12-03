@@ -127,7 +127,7 @@ public final class AChamadaExp extends PExp
     {
         public Object cast(Object o)
         {
-            PArg node = (PArg) o;
+            PExp node = (PExp) o;
 
             if((node.parent() != null) &&
                 (node.parent() != AChamadaExp.this))

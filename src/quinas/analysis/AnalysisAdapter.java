@@ -78,27 +78,12 @@ public class AnalysisAdapter implements Analysis
         defaultCase(node);
     }
 
-    public void caseADefParamIdParametro(ADefParamIdParametro node)
+    public void caseADefParamIdParam(ADefParamIdParam node)
     {
         defaultCase(node);
     }
 
-    public void caseADefParamFuncaoParametro(ADefParamFuncaoParametro node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseAAssinatura(AAssinatura node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseATipoParametroAssinatura(ATipoParametroAssinatura node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseAAssinaturaParametroAssinatura(AAssinaturaParametroAssinatura node)
+    public void caseADefParamFuncaoParam(ADefParamFuncaoParam node)
     {
         defaultCase(node);
     }
@@ -173,12 +158,22 @@ public class AnalysisAdapter implements Analysis
         defaultCase(node);
     }
 
-    public void caseANumeroExp(ANumeroExp node)
+    public void caseARealExp(ARealExp node)
     {
         defaultCase(node);
     }
 
-    public void caseABooleanoExp(ABooleanoExp node)
+    public void caseAInteiroExp(AInteiroExp node)
+    {
+        defaultCase(node);
+    }
+
+    public void caseAVerdadeiroExp(AVerdadeiroExp node)
+    {
+        defaultCase(node);
+    }
+
+    public void caseAFalsoExp(AFalsoExp node)
     {
         defaultCase(node);
     }
@@ -189,6 +184,11 @@ public class AnalysisAdapter implements Analysis
     }
 
     public void caseAIdconstExp(AIdconstExp node)
+    {
+        defaultCase(node);
+    }
+
+    public void caseAFuncaoRefExp(AFuncaoRefExp node)
     {
         defaultCase(node);
     }
@@ -218,42 +218,12 @@ public class AnalysisAdapter implements Analysis
         defaultCase(node);
     }
 
-    public void caseAExpArg(AExpArg node)
+    public void caseANumeroTipo(ANumeroTipo node)
     {
         defaultCase(node);
     }
 
-    public void caseAIdfuncaoArg(AIdfuncaoArg node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseATipoNumeroDefTipo(ATipoNumeroDefTipo node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseATipoBooleanoDefTipo(ATipoBooleanoDefTipo node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseANumeroRealNumero(ANumeroRealNumero node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseANumeroInteiroNumero(ANumeroInteiroNumero node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseABooleanoVBooleano(ABooleanoVBooleano node)
-    {
-        defaultCase(node);
-    }
-
-    public void caseABooleanoFBooleano(ABooleanoFBooleano node)
+    public void caseABooleanoTipo(ABooleanoTipo node)
     {
         defaultCase(node);
     }

@@ -78,34 +78,34 @@ Productions
 
     dec_funcao {-> dec_funcao} = 
         inicio? [ac1]:abre_colchete def_tipo idfuncao [ac2]:abre_colchete lista_parametros [fc2]:fecha_colchete dois_pontos [ac3]:abre_colchete def_corpo_expressao [fc3]:fecha_colchete [fc1]:fecha_colchete
-        {-> New dec_funcao(inicio, def_tipo.def_tipo, idfuncao, [lista_parametros.parametro], def_corpo_expressao.exp)};
+        {-> New dec_funcao(inicio, def_tipo.tipo, idfuncao, [lista_parametros.param], def_corpo_expressao.exp)};
 
-    lista_parametros {-> parametro*} = 
+    lista_parametros {-> param*} = 
         {vazio} {-> []} |
-        {com_param} parametro resto_parametros* {-> [parametro.parametro, resto_parametros.parametro]};
+        {com_param} parametro resto_parametros* {-> [parametro.param, resto_parametros.param]};
 
-    resto_parametros {-> parametro} = 
-        separador parametro {-> parametro.parametro};
+    resto_parametros {-> param} = 
+        separador parametro {-> parametro.param};
 
-    parametro {-> parametro} = 
-        {def_param_id} def_tipo id {-> New parametro.def_param_id(def_tipo.def_tipo, id)} |
-        {def_param_funcao} assinatura {-> New parametro.def_param_funcao(assinatura.assinatura)};
+    parametro {-> param} = 
+        {def_param_id} def_tipo id {-> New param.def_param_id(def_tipo.tipo, id)} |
+        {def_param_funcao} assinatura {-> assinatura.param};
 
-    assinatura {-> assinatura} = 
+    assinatura {-> param} = 
         def_tipo idfuncao abre_colchete parametros_assinatura fecha_colchete
-        {-> New assinatura(def_tipo.def_tipo, idfuncao, [parametros_assinatura.parametro_assinatura])};
+        {-> New param.def_param_funcao(def_tipo.tipo, idfuncao, [parametros_assinatura.param])};
 
-    parametros_assinatura {-> parametro_assinatura*} = 
+    parametros_assinatura {-> param*} = 
         {vazio} {-> []} |
         {com_param} parametro_assinatura resto_parametros_assinatura* 
-        {-> [parametro_assinatura.parametro_assinatura, resto_parametros_assinatura.parametro_assinatura]};
+        {-> [parametro_assinatura.param, resto_parametros_assinatura.param]};
 
-    resto_parametros_assinatura {-> parametro_assinatura} = 
-        separador parametro_assinatura {-> parametro_assinatura.parametro_assinatura};
+    resto_parametros_assinatura {-> param} = 
+        separador parametro_assinatura {-> parametro_assinatura.param};
 
-    parametro_assinatura {-> parametro_assinatura} = 
-        {tipo} def_tipo {-> New parametro_assinatura.tipo(def_tipo.def_tipo)} |
-        {assinatura} assinatura {-> New parametro_assinatura.assinatura(assinatura.assinatura)};
+    parametro_assinatura {-> param} = 
+        {tipo} def_tipo {-> New param.def_param_id(def_tipo.tipo, Null)} |
+        {assinatura} assinatura {-> assinatura.param};
 
     def_corpo_expressao {-> exp} = 
         operador_ou {-> operador_ou.exp};
@@ -146,8 +146,10 @@ Productions
         {base} termo_primario {-> termo_primario.exp};
 
     termo_primario {-> exp} = 
-        {numero} numero {-> New exp.numero(numero.numero)} |
-        {booleano} booleano {-> New exp.booleano(booleano.booleano)} |
+		{numero_real} numeral_real {-> New exp.real(numeral_real)} |
+        {numero_inteiro} numeral_int {-> New exp.inteiro(numeral_int)} |
+        {booleano_v} lit_v {-> New exp.verdadeiro(lit_v)} |
+        {booleano_f} lit_f {-> New exp.falso(lit_f)} |
         {id} id {-> New exp.id(id)} |
         {id_const} idconst {-> New exp.idconst(idconst)} |
         {bloco_exp} bloco_exp {-> bloco_exp.exp} |
@@ -157,18 +159,18 @@ Productions
 
     chamada_funcao {-> exp} = 
         idfuncao abre_colchete def_lista_args fecha_colchete
-        {-> New exp.chamada(idfuncao, [def_lista_args.arg])};
+        {-> New exp.chamada(idfuncao, [def_lista_args.exp])};
 
-    def_lista_args {-> arg*} = 
+    def_lista_args {-> exp*} = 
         {sem_args} {-> []} |
-        {com_args} arg resto_args* {-> [arg.arg, resto_args.arg]};
+        {com_args} arg resto_args* {-> [arg.exp, resto_args.exp]};
 
-    resto_args {-> arg} = 
-        separador arg {-> arg.arg};
+    resto_args {-> exp} = 
+        separador arg {-> arg.exp};
 
-    arg {-> arg} = 
-        {exp} def_corpo_expressao {-> New arg.exp(def_corpo_expressao.exp)} |
-        {idfuncao} idfuncao {-> New arg.idfuncao(idfuncao)};
+    arg {-> exp} = 
+        {exp} def_corpo_expressao {-> def_corpo_expressao.exp} |
+        {idfuncao} idfuncao {-> New exp.funcao_ref(idfuncao)};
 
     bloco_exp {-> exp} = 
         abre_colchete def_const+ def_corpo_expressao fecha_colchete
@@ -188,19 +190,11 @@ Productions
 
     def_const {-> def_const} = 
         [ac_externo]:abre_colchete def_tipo idconst [ac_interno]:abre_colchete def_corpo_expressao [fc_interno]:fecha_colchete [fc_externo]:fecha_colchete
-        {-> New def_const(def_tipo.def_tipo, idconst, def_corpo_expressao.exp)};
+        {-> New def_const(def_tipo.tipo, idconst, def_corpo_expressao.exp)};
 
-    def_tipo {-> def_tipo} = 
-        {tipo_numero} kw_numero {-> New def_tipo.tipo_numero(kw_numero)} |
-        {tipo_booleano} kw_booleano {-> New def_tipo.tipo_booleano(kw_booleano)};
-
-    numero {-> numero} = 
-        {numero_real} numeral_real {-> New numero.numero_real(numeral_real)} |
-        {numero_inteiro} numeral_int {-> New numero.numero_inteiro(numeral_int)};
-        
-    booleano {-> booleano} = 
-        {booleano_v} lit_v {-> New booleano.booleano_v(lit_v)} |
-        {booleano_f} lit_f {-> New booleano.booleano_f(lit_f)};
+    def_tipo {-> tipo} = 
+        {tipo_numero} kw_numero {-> New tipo.numero()} |
+        {tipo_booleano} kw_booleano {-> New tipo.booleano()};
 
 Abstract Syntax Tree
 
@@ -209,19 +203,12 @@ Abstract Syntax Tree
         dec_funcao+;
 
     dec_funcao = 
-        inicio? def_tipo idfuncao [parametros]:parametro* [corpo]:exp;
+        inicio? tipo idfuncao [parametros]:param* [corpo]:exp;
 
     /* Parâmetros e assinaturas */
-    parametro = 
-        {def_param_id} def_tipo id |
-        {def_param_funcao} assinatura;
-
-    assinatura = 
-        def_tipo idfuncao [parametros]:parametro_assinatura*;
-
-    parametro_assinatura = 
-        {tipo} def_tipo |
-        {assinatura} assinatura;
+    param = 
+        {def_param_id} tipo id? |
+        {def_param_funcao} tipo idfuncao [parametros]:param*;
 
     /* Expressões */
     exp = 
@@ -239,11 +226,14 @@ Abstract Syntax Tree
         {potencia} [esq]:exp [dir]:exp |
         {negativo} exp |
         {negacao} exp |
-        {numero} numero |
-        {booleano} booleano |
+        {real} numeral_real |
+        {inteiro} numeral_int |
+        {verdadeiro} lit_v |
+        {falso} lit_f |
         {id} id |
         {idconst} idconst |
-        {chamada} idfuncao [args]:arg* |
+        {funcao_ref} idfuncao  |
+        {chamada} idfuncao [args]:exp* |
         {bloco} [constantes]:def_const+ [corpo]:exp |
         {guarda} [casos]:exp_guarda+ [padrao]:exp;
 
@@ -253,22 +243,8 @@ Abstract Syntax Tree
 
     /* Constantes locais */
     def_const = 
-        def_tipo idconst [valor]:exp;
+        tipo idconst [valor]:exp;
 
-    /* Argumentos de chamada */
-    arg = 
-        {exp} exp |
-        {idfuncao} idfuncao;
-
-    /* Tipos e literais */
-    def_tipo = 
-        {tipo_numero} kw_numero |
-        {tipo_booleano} kw_booleano;
-
-    numero = 
-        {numero_real} numeral_real |
-        {numero_inteiro} numeral_int;
-
-    booleano = 
-        {booleano_v} lit_v |
-        {booleano_f} lit_f;
+	tipo = 
+		{numero} |
+		{booleano};

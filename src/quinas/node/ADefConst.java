@@ -7,7 +7,7 @@ import quinas.analysis.*;
 
 public final class ADefConst extends PDefConst
 {
-    private PDefTipo _defTipo_;
+    private PTipo _tipo_;
     private TIdconst _idconst_;
     private PExp _valor_;
 
@@ -16,11 +16,11 @@ public final class ADefConst extends PDefConst
     }
 
     public ADefConst(
-        PDefTipo _defTipo_,
+        PTipo _tipo_,
         TIdconst _idconst_,
         PExp _valor_)
     {
-        setDefTipo(_defTipo_);
+        setTipo(_tipo_);
 
         setIdconst(_idconst_);
 
@@ -30,7 +30,7 @@ public final class ADefConst extends PDefConst
     public Object clone()
     {
         return new ADefConst(
-            (PDefTipo) cloneNode(_defTipo_),
+            (PTipo) cloneNode(_tipo_),
             (TIdconst) cloneNode(_idconst_),
             (PExp) cloneNode(_valor_));
     }
@@ -40,16 +40,16 @@ public final class ADefConst extends PDefConst
         ((Analysis) sw).caseADefConst(this);
     }
 
-    public PDefTipo getDefTipo()
+    public PTipo getTipo()
     {
-        return _defTipo_;
+        return _tipo_;
     }
 
-    public void setDefTipo(PDefTipo node)
+    public void setTipo(PTipo node)
     {
-        if(_defTipo_ != null)
+        if(_tipo_ != null)
         {
-            _defTipo_.parent(null);
+            _tipo_.parent(null);
         }
 
         if(node != null)
@@ -62,7 +62,7 @@ public final class ADefConst extends PDefConst
             node.parent(this);
         }
 
-        _defTipo_ = node;
+        _tipo_ = node;
     }
 
     public TIdconst getIdconst()
@@ -118,16 +118,16 @@ public final class ADefConst extends PDefConst
     public String toString()
     {
         return ""
-            + toString(_defTipo_)
+            + toString(_tipo_)
             + toString(_idconst_)
             + toString(_valor_);
     }
 
     void removeChild(Node child)
     {
-        if(_defTipo_ == child)
+        if(_tipo_ == child)
         {
-            _defTipo_ = null;
+            _tipo_ = null;
             return;
         }
 
@@ -147,9 +147,9 @@ public final class ADefConst extends PDefConst
 
     void replaceChild(Node oldChild, Node newChild)
     {
-        if(_defTipo_ == oldChild)
+        if(_tipo_ == oldChild)
         {
-            setDefTipo((PDefTipo) newChild);
+            setTipo((PTipo) newChild);
             return;
         }
 
