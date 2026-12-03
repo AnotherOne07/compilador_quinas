@@ -2,16 +2,13 @@ Start
   | APrograma
   |   | ADecFuncao
   |   |   | ++  (TInicio)
-  |   |   | ATipoNumeroDefTipo
-  |   |   |   | numero  (TKwNumero)
+  |   |   | ANumeroTipo
   |   |   | Pi  (TIdfuncao)
   |   |   | ABlocoExp
   |   |   |   | ADefConst
-  |   |   |   |   | ATipoNumeroDefTipo
-  |   |   |   |   |   | numero  (TKwNumero)
+  |   |   |   |   | ANumeroTipo
   |   |   |   |   | PI  (TIdconst)
-  |   |   |   |   | ANumeroExp
-  |   |   |   |   |   | ANumeroRealNumero
-  |   |   |   |   |   |   | 3,14  (TNumeralReal)
+  |   |   |   |   | ARealExp
+  |   |   |   |   |   | 3,14  (TNumeralReal)
   |   |   |   | AIdconstExp
   |   |   |   |   | PI  (TIdconst)

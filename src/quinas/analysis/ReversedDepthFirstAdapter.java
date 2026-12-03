@@ -2,6 +2,7 @@
 
 package quinas.analysis;
 
+import java.util.*;
 import quinas.node.*;
 
 public class ReversedDepthFirstAdapter extends AnalysisAdapter
@@ -16,14 +17,17 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
-    public void defaultIn(Node node)
+    public void defaultIn(@SuppressWarnings("unused") Node node)
     {
+        // Do nothing
     }
 
-    public void defaultOut(Node node)
+    public void defaultOut(@SuppressWarnings("unused") Node node)
     {
+        // Do nothing
     }
 
+    @Override
     public void caseStart(Start node)
     {
         inStart(node);
@@ -42,14 +46,16 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseAPrograma(APrograma node)
     {
         inAPrograma(node);
         {
-            Object temp[] = node.getDecFuncao().toArray();
-            for(int i = temp.length - 1; i >= 0; i--)
+            List<PDecFuncao> copy = new ArrayList<PDecFuncao>(node.getDecFuncao());
+            Collections.reverse(copy);
+            for(PDecFuncao e : copy)
             {
-                ((PDecFuncao) temp[i]).apply(this);
+                e.apply(this);
             }
         }
         outAPrograma(node);
@@ -65,6 +71,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseADecFuncao(ADecFuncao node)
     {
         inADecFuncao(node);
@@ -73,10 +80,11 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
             node.getCorpo().apply(this);
         }
         {
-            Object temp[] = node.getParametros().toArray();
-            for(int i = temp.length - 1; i >= 0; i--)
+            List<PParam> copy = new ArrayList<PParam>(node.getParametros());
+            Collections.reverse(copy);
+            for(PParam e : copy)
             {
-                ((PParam) temp[i]).apply(this);
+                e.apply(this);
             }
         }
         if(node.getIdfuncao() != null)
@@ -104,6 +112,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseADefParamIdParam(ADefParamIdParam node)
     {
         inADefParamIdParam(node);
@@ -128,14 +137,16 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseADefParamFuncaoParam(ADefParamFuncaoParam node)
     {
         inADefParamFuncaoParam(node);
         {
-            Object temp[] = node.getParametros().toArray();
-            for(int i = temp.length - 1; i >= 0; i--)
+            List<PParam> copy = new ArrayList<PParam>(node.getParametros());
+            Collections.reverse(copy);
+            for(PParam e : copy)
             {
-                ((PParam) temp[i]).apply(this);
+                e.apply(this);
             }
         }
         if(node.getIdfuncao() != null)
@@ -159,6 +170,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseAOuExp(AOuExp node)
     {
         inAOuExp(node);
@@ -183,6 +195,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseAEExp(AEExp node)
     {
         inAEExp(node);
@@ -207,6 +220,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseAMaiorQueExp(AMaiorQueExp node)
     {
         inAMaiorQueExp(node);
@@ -231,6 +245,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseAMenorQueExp(AMenorQueExp node)
     {
         inAMenorQueExp(node);
@@ -255,6 +270,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseAIgualExp(AIgualExp node)
     {
         inAIgualExp(node);
@@ -279,6 +295,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseASomaExp(ASomaExp node)
     {
         inASomaExp(node);
@@ -303,6 +320,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseASubtracaoExp(ASubtracaoExp node)
     {
         inASubtracaoExp(node);
@@ -327,6 +345,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseAMultiplicacaoExp(AMultiplicacaoExp node)
     {
         inAMultiplicacaoExp(node);
@@ -351,6 +370,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseADivisaoRealExp(ADivisaoRealExp node)
     {
         inADivisaoRealExp(node);
@@ -375,6 +395,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseADivisaoInteiraExp(ADivisaoInteiraExp node)
     {
         inADivisaoInteiraExp(node);
@@ -399,6 +420,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseARestoExp(ARestoExp node)
     {
         inARestoExp(node);
@@ -423,6 +445,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseAPotenciaExp(APotenciaExp node)
     {
         inAPotenciaExp(node);
@@ -447,6 +470,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseANegativoExp(ANegativoExp node)
     {
         inANegativoExp(node);
@@ -467,6 +491,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseANegacaoExp(ANegacaoExp node)
     {
         inANegacaoExp(node);
@@ -487,6 +512,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseARealExp(ARealExp node)
     {
         inARealExp(node);
@@ -507,6 +533,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseAInteiroExp(AInteiroExp node)
     {
         inAInteiroExp(node);
@@ -527,6 +554,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseAVerdadeiroExp(AVerdadeiroExp node)
     {
         inAVerdadeiroExp(node);
@@ -547,6 +575,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseAFalsoExp(AFalsoExp node)
     {
         inAFalsoExp(node);
@@ -567,6 +596,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseAIdExp(AIdExp node)
     {
         inAIdExp(node);
@@ -587,6 +617,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseAIdconstExp(AIdconstExp node)
     {
         inAIdconstExp(node);
@@ -607,6 +638,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseAFuncaoRefExp(AFuncaoRefExp node)
     {
         inAFuncaoRefExp(node);
@@ -627,14 +659,16 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseAChamadaExp(AChamadaExp node)
     {
         inAChamadaExp(node);
         {
-            Object temp[] = node.getArgs().toArray();
-            for(int i = temp.length - 1; i >= 0; i--)
+            List<PExp> copy = new ArrayList<PExp>(node.getArgs());
+            Collections.reverse(copy);
+            for(PExp e : copy)
             {
-                ((PExp) temp[i]).apply(this);
+                e.apply(this);
             }
         }
         if(node.getIdfuncao() != null)
@@ -654,6 +688,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseABlocoExp(ABlocoExp node)
     {
         inABlocoExp(node);
@@ -662,10 +697,11 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
             node.getCorpo().apply(this);
         }
         {
-            Object temp[] = node.getConstantes().toArray();
-            for(int i = temp.length - 1; i >= 0; i--)
+            List<PDefConst> copy = new ArrayList<PDefConst>(node.getConstantes());
+            Collections.reverse(copy);
+            for(PDefConst e : copy)
             {
-                ((PDefConst) temp[i]).apply(this);
+                e.apply(this);
             }
         }
         outABlocoExp(node);
@@ -681,6 +717,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseAGuardaExp(AGuardaExp node)
     {
         inAGuardaExp(node);
@@ -689,10 +726,11 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
             node.getPadrao().apply(this);
         }
         {
-            Object temp[] = node.getCasos().toArray();
-            for(int i = temp.length - 1; i >= 0; i--)
+            List<PExpGuarda> copy = new ArrayList<PExpGuarda>(node.getCasos());
+            Collections.reverse(copy);
+            for(PExpGuarda e : copy)
             {
-                ((PExpGuarda) temp[i]).apply(this);
+                e.apply(this);
             }
         }
         outAGuardaExp(node);
@@ -708,6 +746,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseAExpGuarda(AExpGuarda node)
     {
         inAExpGuarda(node);
@@ -732,6 +771,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseADefConst(ADefConst node)
     {
         inADefConst(node);
@@ -760,6 +800,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseANumeroTipo(ANumeroTipo node)
     {
         inANumeroTipo(node);
@@ -776,6 +817,7 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         defaultOut(node);
     }
 
+    @Override
     public void caseABooleanoTipo(ABooleanoTipo node)
     {
         inABooleanoTipo(node);

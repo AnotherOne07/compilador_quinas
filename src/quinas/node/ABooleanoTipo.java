@@ -2,35 +2,46 @@
 
 package quinas.node;
 
-import java.util.*;
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class ABooleanoTipo extends PTipo
 {
 
     public ABooleanoTipo()
     {
+        // Constructor
     }
+
+    @Override
     public Object clone()
     {
         return new ABooleanoTipo();
     }
 
+    @Override
     public void apply(Switch sw)
     {
         ((Analysis) sw).caseABooleanoTipo(this);
     }
 
+    @Override
     public String toString()
     {
         return "";
     }
 
-    void removeChild(Node child)
+    @Override
+    void removeChild(@SuppressWarnings("unused") Node child)
     {
+        // Remove child
+        throw new RuntimeException("Not a child.");
     }
 
-    void replaceChild(Node oldChild, Node newChild)
+    @Override
+    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
+        // Replace child
+        throw new RuntimeException("Not a child.");
     }
 }

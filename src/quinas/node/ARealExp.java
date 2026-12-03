@@ -2,29 +2,34 @@
 
 package quinas.node;
 
-import java.util.*;
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class ARealExp extends PExp
 {
     private TNumeralReal _numeralReal_;
 
     public ARealExp()
     {
+        // Constructor
     }
 
     public ARealExp(
-        TNumeralReal _numeralReal_)
+        @SuppressWarnings("hiding") TNumeralReal _numeralReal_)
     {
+        // Constructor
         setNumeralReal(_numeralReal_);
 
     }
+
+    @Override
     public Object clone()
     {
         return new ARealExp(
-            (TNumeralReal) cloneNode(_numeralReal_));
+            cloneNode(this._numeralReal_));
     }
 
+    @Override
     public void apply(Switch sw)
     {
         ((Analysis) sw).caseARealExp(this);
@@ -32,14 +37,14 @@ public final class ARealExp extends PExp
 
     public TNumeralReal getNumeralReal()
     {
-        return _numeralReal_;
+        return this._numeralReal_;
     }
 
     public void setNumeralReal(TNumeralReal node)
     {
-        if(_numeralReal_ != null)
+        if(this._numeralReal_ != null)
         {
-            _numeralReal_.parent(null);
+            this._numeralReal_.parent(null);
         }
 
         if(node != null)
@@ -52,32 +57,39 @@ public final class ARealExp extends PExp
             node.parent(this);
         }
 
-        _numeralReal_ = node;
+        this._numeralReal_ = node;
     }
 
+    @Override
     public String toString()
     {
         return ""
-            + toString(_numeralReal_);
+            + toString(this._numeralReal_);
     }
 
-    void removeChild(Node child)
+    @Override
+    void removeChild(@SuppressWarnings("unused") Node child)
     {
-        if(_numeralReal_ == child)
+        // Remove child
+        if(this._numeralReal_ == child)
         {
-            _numeralReal_ = null;
+            this._numeralReal_ = null;
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 
-    void replaceChild(Node oldChild, Node newChild)
+    @Override
+    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
-        if(_numeralReal_ == oldChild)
+        // Replace child
+        if(this._numeralReal_ == oldChild)
         {
             setNumeralReal((TNumeralReal) newChild);
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 }

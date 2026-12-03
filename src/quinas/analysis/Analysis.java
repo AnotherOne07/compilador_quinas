@@ -7,9 +7,9 @@ import quinas.node.*;
 public interface Analysis extends Switch
 {
     Object getIn(Node node);
-    void setIn(Node node, Object in);
+    void setIn(Node node, Object o);
     Object getOut(Node node);
-    void setOut(Node node, Object out);
+    void setOut(Node node, Object o);
 
     void caseStart(Start node);
     void caseAPrograma(APrograma node);
@@ -82,4 +82,5 @@ public interface Analysis extends Switch
     void caseTEspacos(TEspacos node);
     void caseTQuebra(TQuebra node);
     void caseEOF(EOF node);
+    void caseInvalidToken(InvalidToken node);
 }

@@ -2,29 +2,34 @@
 
 package quinas.node;
 
-import java.util.*;
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class ANegacaoExp extends PExp
 {
     private PExp _exp_;
 
     public ANegacaoExp()
     {
+        // Constructor
     }
 
     public ANegacaoExp(
-        PExp _exp_)
+        @SuppressWarnings("hiding") PExp _exp_)
     {
+        // Constructor
         setExp(_exp_);
 
     }
+
+    @Override
     public Object clone()
     {
         return new ANegacaoExp(
-            (PExp) cloneNode(_exp_));
+            cloneNode(this._exp_));
     }
 
+    @Override
     public void apply(Switch sw)
     {
         ((Analysis) sw).caseANegacaoExp(this);
@@ -32,14 +37,14 @@ public final class ANegacaoExp extends PExp
 
     public PExp getExp()
     {
-        return _exp_;
+        return this._exp_;
     }
 
     public void setExp(PExp node)
     {
-        if(_exp_ != null)
+        if(this._exp_ != null)
         {
-            _exp_.parent(null);
+            this._exp_.parent(null);
         }
 
         if(node != null)
@@ -52,32 +57,39 @@ public final class ANegacaoExp extends PExp
             node.parent(this);
         }
 
-        _exp_ = node;
+        this._exp_ = node;
     }
 
+    @Override
     public String toString()
     {
         return ""
-            + toString(_exp_);
+            + toString(this._exp_);
     }
 
-    void removeChild(Node child)
+    @Override
+    void removeChild(@SuppressWarnings("unused") Node child)
     {
-        if(_exp_ == child)
+        // Remove child
+        if(this._exp_ == child)
         {
-            _exp_ = null;
+            this._exp_ = null;
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 
-    void replaceChild(Node oldChild, Node newChild)
+    @Override
+    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
-        if(_exp_ == oldChild)
+        // Replace child
+        if(this._exp_ == oldChild)
         {
             setExp((PExp) newChild);
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 }

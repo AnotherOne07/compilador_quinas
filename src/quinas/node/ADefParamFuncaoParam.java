@@ -5,39 +5,42 @@ package quinas.node;
 import java.util.*;
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class ADefParamFuncaoParam extends PParam
 {
     private PTipo _tipo_;
     private TIdfuncao _idfuncao_;
-    private final LinkedList _parametros_ = new TypedLinkedList(new Parametros_Cast());
+    private final LinkedList<PParam> _parametros_ = new LinkedList<PParam>();
 
     public ADefParamFuncaoParam()
     {
+        // Constructor
     }
 
     public ADefParamFuncaoParam(
-        PTipo _tipo_,
-        TIdfuncao _idfuncao_,
-        List _parametros_)
+        @SuppressWarnings("hiding") PTipo _tipo_,
+        @SuppressWarnings("hiding") TIdfuncao _idfuncao_,
+        @SuppressWarnings("hiding") List<?> _parametros_)
     {
+        // Constructor
         setTipo(_tipo_);
 
         setIdfuncao(_idfuncao_);
 
-        {
-            this._parametros_.clear();
-            this._parametros_.addAll(_parametros_);
-        }
+        setParametros(_parametros_);
 
     }
+
+    @Override
     public Object clone()
     {
         return new ADefParamFuncaoParam(
-            (PTipo) cloneNode(_tipo_),
-            (TIdfuncao) cloneNode(_idfuncao_),
-            cloneList(_parametros_));
+            cloneNode(this._tipo_),
+            cloneNode(this._idfuncao_),
+            cloneList(this._parametros_));
     }
 
+    @Override
     public void apply(Switch sw)
     {
         ((Analysis) sw).caseADefParamFuncaoParam(this);
@@ -45,14 +48,14 @@ public final class ADefParamFuncaoParam extends PParam
 
     public PTipo getTipo()
     {
-        return _tipo_;
+        return this._tipo_;
     }
 
     public void setTipo(PTipo node)
     {
-        if(_tipo_ != null)
+        if(this._tipo_ != null)
         {
-            _tipo_.parent(null);
+            this._tipo_.parent(null);
         }
 
         if(node != null)
@@ -65,19 +68,19 @@ public final class ADefParamFuncaoParam extends PParam
             node.parent(this);
         }
 
-        _tipo_ = node;
+        this._tipo_ = node;
     }
 
     public TIdfuncao getIdfuncao()
     {
-        return _idfuncao_;
+        return this._idfuncao_;
     }
 
     public void setIdfuncao(TIdfuncao node)
     {
-        if(_idfuncao_ != null)
+        if(this._idfuncao_ != null)
         {
-            _idfuncao_.parent(null);
+            this._idfuncao_.parent(null);
         }
 
         if(node != null)
@@ -90,70 +93,92 @@ public final class ADefParamFuncaoParam extends PParam
             node.parent(this);
         }
 
-        _idfuncao_ = node;
+        this._idfuncao_ = node;
     }
 
-    public LinkedList getParametros()
+    public LinkedList<PParam> getParametros()
     {
-        return _parametros_;
+        return this._parametros_;
     }
 
-    public void setParametros(List list)
+    public void setParametros(List<?> list)
     {
-        _parametros_.clear();
-        _parametros_.addAll(list);
+        for(PParam e : this._parametros_)
+        {
+            e.parent(null);
+        }
+        this._parametros_.clear();
+
+        for(Object obj_e : list)
+        {
+            PParam e = (PParam) obj_e;
+            if(e.parent() != null)
+            {
+                e.parent().removeChild(e);
+            }
+
+            e.parent(this);
+            this._parametros_.add(e);
+        }
     }
 
+    @Override
     public String toString()
     {
         return ""
-            + toString(_tipo_)
-            + toString(_idfuncao_)
-            + toString(_parametros_);
+            + toString(this._tipo_)
+            + toString(this._idfuncao_)
+            + toString(this._parametros_);
     }
 
-    void removeChild(Node child)
+    @Override
+    void removeChild(@SuppressWarnings("unused") Node child)
     {
-        if(_tipo_ == child)
+        // Remove child
+        if(this._tipo_ == child)
         {
-            _tipo_ = null;
+            this._tipo_ = null;
             return;
         }
 
-        if(_idfuncao_ == child)
+        if(this._idfuncao_ == child)
         {
-            _idfuncao_ = null;
+            this._idfuncao_ = null;
             return;
         }
 
-        if(_parametros_.remove(child))
+        if(this._parametros_.remove(child))
         {
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 
-    void replaceChild(Node oldChild, Node newChild)
+    @Override
+    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
-        if(_tipo_ == oldChild)
+        // Replace child
+        if(this._tipo_ == oldChild)
         {
             setTipo((PTipo) newChild);
             return;
         }
 
-        if(_idfuncao_ == oldChild)
+        if(this._idfuncao_ == oldChild)
         {
             setIdfuncao((TIdfuncao) newChild);
             return;
         }
 
-        for(ListIterator i = _parametros_.listIterator(); i.hasNext();)
+        for(ListIterator<PParam> i = this._parametros_.listIterator(); i.hasNext();)
         {
             if(i.next() == oldChild)
             {
                 if(newChild != null)
                 {
-                    i.set(newChild);
+                    i.set((PParam) newChild);
+                    newChild.parent(this);
                     oldChild.parent(null);
                     return;
                 }
@@ -164,27 +189,6 @@ public final class ADefParamFuncaoParam extends PParam
             }
         }
 
-    }
-
-    private class Parametros_Cast implements Cast
-    {
-        public Object cast(Object o)
-        {
-            PParam node = (PParam) o;
-
-            if((node.parent() != null) &&
-                (node.parent() != ADefParamFuncaoParam.this))
-            {
-                node.parent().removeChild(node);
-            }
-
-            if((node.parent() == null) ||
-                (node.parent() != ADefParamFuncaoParam.this))
-            {
-                node.parent(ADefParamFuncaoParam.this);
-            }
-
-            return node;
-        }
+        throw new RuntimeException("Not a child.");
     }
 }

@@ -4,4 +4,5 @@ package quinas.node;
 
 public abstract class PExp extends Node
 {
+    // Empty body
 }

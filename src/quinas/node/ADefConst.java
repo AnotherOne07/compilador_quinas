@@ -2,9 +2,9 @@
 
 package quinas.node;
 
-import java.util.*;
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class ADefConst extends PDefConst
 {
     private PTipo _tipo_;
@@ -13,13 +13,15 @@ public final class ADefConst extends PDefConst
 
     public ADefConst()
     {
+        // Constructor
     }
 
     public ADefConst(
-        PTipo _tipo_,
-        TIdconst _idconst_,
-        PExp _valor_)
+        @SuppressWarnings("hiding") PTipo _tipo_,
+        @SuppressWarnings("hiding") TIdconst _idconst_,
+        @SuppressWarnings("hiding") PExp _valor_)
     {
+        // Constructor
         setTipo(_tipo_);
 
         setIdconst(_idconst_);
@@ -27,14 +29,17 @@ public final class ADefConst extends PDefConst
         setValor(_valor_);
 
     }
+
+    @Override
     public Object clone()
     {
         return new ADefConst(
-            (PTipo) cloneNode(_tipo_),
-            (TIdconst) cloneNode(_idconst_),
-            (PExp) cloneNode(_valor_));
+            cloneNode(this._tipo_),
+            cloneNode(this._idconst_),
+            cloneNode(this._valor_));
     }
 
+    @Override
     public void apply(Switch sw)
     {
         ((Analysis) sw).caseADefConst(this);
@@ -42,14 +47,14 @@ public final class ADefConst extends PDefConst
 
     public PTipo getTipo()
     {
-        return _tipo_;
+        return this._tipo_;
     }
 
     public void setTipo(PTipo node)
     {
-        if(_tipo_ != null)
+        if(this._tipo_ != null)
         {
-            _tipo_.parent(null);
+            this._tipo_.parent(null);
         }
 
         if(node != null)
@@ -62,19 +67,19 @@ public final class ADefConst extends PDefConst
             node.parent(this);
         }
 
-        _tipo_ = node;
+        this._tipo_ = node;
     }
 
     public TIdconst getIdconst()
     {
-        return _idconst_;
+        return this._idconst_;
     }
 
     public void setIdconst(TIdconst node)
     {
-        if(_idconst_ != null)
+        if(this._idconst_ != null)
         {
-            _idconst_.parent(null);
+            this._idconst_.parent(null);
         }
 
         if(node != null)
@@ -87,19 +92,19 @@ public final class ADefConst extends PDefConst
             node.parent(this);
         }
 
-        _idconst_ = node;
+        this._idconst_ = node;
     }
 
     public PExp getValor()
     {
-        return _valor_;
+        return this._valor_;
     }
 
     public void setValor(PExp node)
     {
-        if(_valor_ != null)
+        if(this._valor_ != null)
         {
-            _valor_.parent(null);
+            this._valor_.parent(null);
         }
 
         if(node != null)
@@ -112,58 +117,65 @@ public final class ADefConst extends PDefConst
             node.parent(this);
         }
 
-        _valor_ = node;
+        this._valor_ = node;
     }
 
+    @Override
     public String toString()
     {
         return ""
-            + toString(_tipo_)
-            + toString(_idconst_)
-            + toString(_valor_);
+            + toString(this._tipo_)
+            + toString(this._idconst_)
+            + toString(this._valor_);
     }
 
-    void removeChild(Node child)
+    @Override
+    void removeChild(@SuppressWarnings("unused") Node child)
     {
-        if(_tipo_ == child)
+        // Remove child
+        if(this._tipo_ == child)
         {
-            _tipo_ = null;
+            this._tipo_ = null;
             return;
         }
 
-        if(_idconst_ == child)
+        if(this._idconst_ == child)
         {
-            _idconst_ = null;
+            this._idconst_ = null;
             return;
         }
 
-        if(_valor_ == child)
+        if(this._valor_ == child)
         {
-            _valor_ = null;
+            this._valor_ = null;
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 
-    void replaceChild(Node oldChild, Node newChild)
+    @Override
+    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
-        if(_tipo_ == oldChild)
+        // Replace child
+        if(this._tipo_ == oldChild)
         {
             setTipo((PTipo) newChild);
             return;
         }
 
-        if(_idconst_ == oldChild)
+        if(this._idconst_ == oldChild)
         {
             setIdconst((TIdconst) newChild);
             return;
         }
 
-        if(_valor_ == oldChild)
+        if(this._valor_ == oldChild)
         {
             setValor((PExp) newChild);
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 }

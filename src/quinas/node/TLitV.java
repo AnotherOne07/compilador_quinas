@@ -4,6 +4,7 @@ package quinas.node;
 
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class TLitV extends Token
 {
     public TLitV()
@@ -18,17 +19,20 @@ public final class TLitV extends Token
         setPos(pos);
     }
 
+    @Override
     public Object clone()
     {
       return new TLitV(getLine(), getPos());
     }
 
+    @Override
     public void apply(Switch sw)
     {
         ((Analysis) sw).caseTLitV(this);
     }
 
-    public void setText(String text)
+    @Override
+    public void setText(@SuppressWarnings("unused") String text)
     {
         throw new RuntimeException("Cannot change TLitV text.");
     }

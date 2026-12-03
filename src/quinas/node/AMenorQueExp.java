@@ -2,9 +2,9 @@
 
 package quinas.node;
 
-import java.util.*;
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class AMenorQueExp extends PExp
 {
     private PExp _esq_;
@@ -12,24 +12,29 @@ public final class AMenorQueExp extends PExp
 
     public AMenorQueExp()
     {
+        // Constructor
     }
 
     public AMenorQueExp(
-        PExp _esq_,
-        PExp _dir_)
+        @SuppressWarnings("hiding") PExp _esq_,
+        @SuppressWarnings("hiding") PExp _dir_)
     {
+        // Constructor
         setEsq(_esq_);
 
         setDir(_dir_);
 
     }
+
+    @Override
     public Object clone()
     {
         return new AMenorQueExp(
-            (PExp) cloneNode(_esq_),
-            (PExp) cloneNode(_dir_));
+            cloneNode(this._esq_),
+            cloneNode(this._dir_));
     }
 
+    @Override
     public void apply(Switch sw)
     {
         ((Analysis) sw).caseAMenorQueExp(this);
@@ -37,14 +42,14 @@ public final class AMenorQueExp extends PExp
 
     public PExp getEsq()
     {
-        return _esq_;
+        return this._esq_;
     }
 
     public void setEsq(PExp node)
     {
-        if(_esq_ != null)
+        if(this._esq_ != null)
         {
-            _esq_.parent(null);
+            this._esq_.parent(null);
         }
 
         if(node != null)
@@ -57,19 +62,19 @@ public final class AMenorQueExp extends PExp
             node.parent(this);
         }
 
-        _esq_ = node;
+        this._esq_ = node;
     }
 
     public PExp getDir()
     {
-        return _dir_;
+        return this._dir_;
     }
 
     public void setDir(PExp node)
     {
-        if(_dir_ != null)
+        if(this._dir_ != null)
         {
-            _dir_.parent(null);
+            this._dir_.parent(null);
         }
 
         if(node != null)
@@ -82,45 +87,52 @@ public final class AMenorQueExp extends PExp
             node.parent(this);
         }
 
-        _dir_ = node;
+        this._dir_ = node;
     }
 
+    @Override
     public String toString()
     {
         return ""
-            + toString(_esq_)
-            + toString(_dir_);
+            + toString(this._esq_)
+            + toString(this._dir_);
     }
 
-    void removeChild(Node child)
+    @Override
+    void removeChild(@SuppressWarnings("unused") Node child)
     {
-        if(_esq_ == child)
+        // Remove child
+        if(this._esq_ == child)
         {
-            _esq_ = null;
+            this._esq_ = null;
             return;
         }
 
-        if(_dir_ == child)
+        if(this._dir_ == child)
         {
-            _dir_ = null;
+            this._dir_ = null;
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 
-    void replaceChild(Node oldChild, Node newChild)
+    @Override
+    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
-        if(_esq_ == oldChild)
+        // Replace child
+        if(this._esq_ == oldChild)
         {
             setEsq((PExp) newChild);
             return;
         }
 
-        if(_dir_ == oldChild)
+        if(this._dir_ == oldChild)
         {
             setDir((PExp) newChild);
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 }

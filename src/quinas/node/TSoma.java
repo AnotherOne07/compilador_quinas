@@ -4,6 +4,7 @@ package quinas.node;
 
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class TSoma extends Token
 {
     public TSoma()
@@ -18,17 +19,20 @@ public final class TSoma extends Token
         setPos(pos);
     }
 
+    @Override
     public Object clone()
     {
       return new TSoma(getLine(), getPos());
     }
 
+    @Override
     public void apply(Switch sw)
     {
         ((Analysis) sw).caseTSoma(this);
     }
 
-    public void setText(String text)
+    @Override
+    public void setText(@SuppressWarnings("unused") String text)
     {
         throw new RuntimeException("Cannot change TSoma text.");
     }

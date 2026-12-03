@@ -5,49 +5,52 @@ package quinas.node;
 import java.util.*;
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class ADecFuncao extends PDecFuncao
 {
     private TInicio _inicio_;
     private PTipo _tipo_;
     private TIdfuncao _idfuncao_;
-    private final LinkedList _parametros_ = new TypedLinkedList(new Parametros_Cast());
+    private final LinkedList<PParam> _parametros_ = new LinkedList<PParam>();
     private PExp _corpo_;
 
     public ADecFuncao()
     {
+        // Constructor
     }
 
     public ADecFuncao(
-        TInicio _inicio_,
-        PTipo _tipo_,
-        TIdfuncao _idfuncao_,
-        List _parametros_,
-        PExp _corpo_)
+        @SuppressWarnings("hiding") TInicio _inicio_,
+        @SuppressWarnings("hiding") PTipo _tipo_,
+        @SuppressWarnings("hiding") TIdfuncao _idfuncao_,
+        @SuppressWarnings("hiding") List<?> _parametros_,
+        @SuppressWarnings("hiding") PExp _corpo_)
     {
+        // Constructor
         setInicio(_inicio_);
 
         setTipo(_tipo_);
 
         setIdfuncao(_idfuncao_);
 
-        {
-            this._parametros_.clear();
-            this._parametros_.addAll(_parametros_);
-        }
+        setParametros(_parametros_);
 
         setCorpo(_corpo_);
 
     }
+
+    @Override
     public Object clone()
     {
         return new ADecFuncao(
-            (TInicio) cloneNode(_inicio_),
-            (PTipo) cloneNode(_tipo_),
-            (TIdfuncao) cloneNode(_idfuncao_),
-            cloneList(_parametros_),
-            (PExp) cloneNode(_corpo_));
+            cloneNode(this._inicio_),
+            cloneNode(this._tipo_),
+            cloneNode(this._idfuncao_),
+            cloneList(this._parametros_),
+            cloneNode(this._corpo_));
     }
 
+    @Override
     public void apply(Switch sw)
     {
         ((Analysis) sw).caseADecFuncao(this);
@@ -55,14 +58,14 @@ public final class ADecFuncao extends PDecFuncao
 
     public TInicio getInicio()
     {
-        return _inicio_;
+        return this._inicio_;
     }
 
     public void setInicio(TInicio node)
     {
-        if(_inicio_ != null)
+        if(this._inicio_ != null)
         {
-            _inicio_.parent(null);
+            this._inicio_.parent(null);
         }
 
         if(node != null)
@@ -75,19 +78,19 @@ public final class ADecFuncao extends PDecFuncao
             node.parent(this);
         }
 
-        _inicio_ = node;
+        this._inicio_ = node;
     }
 
     public PTipo getTipo()
     {
-        return _tipo_;
+        return this._tipo_;
     }
 
     public void setTipo(PTipo node)
     {
-        if(_tipo_ != null)
+        if(this._tipo_ != null)
         {
-            _tipo_.parent(null);
+            this._tipo_.parent(null);
         }
 
         if(node != null)
@@ -100,19 +103,19 @@ public final class ADecFuncao extends PDecFuncao
             node.parent(this);
         }
 
-        _tipo_ = node;
+        this._tipo_ = node;
     }
 
     public TIdfuncao getIdfuncao()
     {
-        return _idfuncao_;
+        return this._idfuncao_;
     }
 
     public void setIdfuncao(TIdfuncao node)
     {
-        if(_idfuncao_ != null)
+        if(this._idfuncao_ != null)
         {
-            _idfuncao_.parent(null);
+            this._idfuncao_.parent(null);
         }
 
         if(node != null)
@@ -125,30 +128,45 @@ public final class ADecFuncao extends PDecFuncao
             node.parent(this);
         }
 
-        _idfuncao_ = node;
+        this._idfuncao_ = node;
     }
 
-    public LinkedList getParametros()
+    public LinkedList<PParam> getParametros()
     {
-        return _parametros_;
+        return this._parametros_;
     }
 
-    public void setParametros(List list)
+    public void setParametros(List<?> list)
     {
-        _parametros_.clear();
-        _parametros_.addAll(list);
+        for(PParam e : this._parametros_)
+        {
+            e.parent(null);
+        }
+        this._parametros_.clear();
+
+        for(Object obj_e : list)
+        {
+            PParam e = (PParam) obj_e;
+            if(e.parent() != null)
+            {
+                e.parent().removeChild(e);
+            }
+
+            e.parent(this);
+            this._parametros_.add(e);
+        }
     }
 
     public PExp getCorpo()
     {
-        return _corpo_;
+        return this._corpo_;
     }
 
     public void setCorpo(PExp node)
     {
-        if(_corpo_ != null)
+        if(this._corpo_ != null)
         {
-            _corpo_.parent(null);
+            this._corpo_.parent(null);
         }
 
         if(node != null)
@@ -161,79 +179,86 @@ public final class ADecFuncao extends PDecFuncao
             node.parent(this);
         }
 
-        _corpo_ = node;
+        this._corpo_ = node;
     }
 
+    @Override
     public String toString()
     {
         return ""
-            + toString(_inicio_)
-            + toString(_tipo_)
-            + toString(_idfuncao_)
-            + toString(_parametros_)
-            + toString(_corpo_);
+            + toString(this._inicio_)
+            + toString(this._tipo_)
+            + toString(this._idfuncao_)
+            + toString(this._parametros_)
+            + toString(this._corpo_);
     }
 
-    void removeChild(Node child)
+    @Override
+    void removeChild(@SuppressWarnings("unused") Node child)
     {
-        if(_inicio_ == child)
+        // Remove child
+        if(this._inicio_ == child)
         {
-            _inicio_ = null;
+            this._inicio_ = null;
             return;
         }
 
-        if(_tipo_ == child)
+        if(this._tipo_ == child)
         {
-            _tipo_ = null;
+            this._tipo_ = null;
             return;
         }
 
-        if(_idfuncao_ == child)
+        if(this._idfuncao_ == child)
         {
-            _idfuncao_ = null;
+            this._idfuncao_ = null;
             return;
         }
 
-        if(_parametros_.remove(child))
+        if(this._parametros_.remove(child))
         {
             return;
         }
 
-        if(_corpo_ == child)
+        if(this._corpo_ == child)
         {
-            _corpo_ = null;
+            this._corpo_ = null;
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 
-    void replaceChild(Node oldChild, Node newChild)
+    @Override
+    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
-        if(_inicio_ == oldChild)
+        // Replace child
+        if(this._inicio_ == oldChild)
         {
             setInicio((TInicio) newChild);
             return;
         }
 
-        if(_tipo_ == oldChild)
+        if(this._tipo_ == oldChild)
         {
             setTipo((PTipo) newChild);
             return;
         }
 
-        if(_idfuncao_ == oldChild)
+        if(this._idfuncao_ == oldChild)
         {
             setIdfuncao((TIdfuncao) newChild);
             return;
         }
 
-        for(ListIterator i = _parametros_.listIterator(); i.hasNext();)
+        for(ListIterator<PParam> i = this._parametros_.listIterator(); i.hasNext();)
         {
             if(i.next() == oldChild)
             {
                 if(newChild != null)
                 {
-                    i.set(newChild);
+                    i.set((PParam) newChild);
+                    newChild.parent(this);
                     oldChild.parent(null);
                     return;
                 }
@@ -244,33 +269,12 @@ public final class ADecFuncao extends PDecFuncao
             }
         }
 
-        if(_corpo_ == oldChild)
+        if(this._corpo_ == oldChild)
         {
             setCorpo((PExp) newChild);
             return;
         }
 
-    }
-
-    private class Parametros_Cast implements Cast
-    {
-        public Object cast(Object o)
-        {
-            PParam node = (PParam) o;
-
-            if((node.parent() != null) &&
-                (node.parent() != ADecFuncao.this))
-            {
-                node.parent().removeChild(node);
-            }
-
-            if((node.parent() == null) ||
-                (node.parent() != ADecFuncao.this))
-            {
-                node.parent(ADecFuncao.this);
-            }
-
-            return node;
-        }
+        throw new RuntimeException("Not a child.");
     }
 }

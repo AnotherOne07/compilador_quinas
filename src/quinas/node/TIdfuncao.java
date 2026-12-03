@@ -4,6 +4,7 @@ package quinas.node;
 
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class TIdfuncao extends Token
 {
     public TIdfuncao(String text)
@@ -18,11 +19,13 @@ public final class TIdfuncao extends Token
         setPos(pos);
     }
 
+    @Override
     public Object clone()
     {
       return new TIdfuncao(getText(), getLine(), getPos());
     }
 
+    @Override
     public void apply(Switch sw)
     {
         ((Analysis) sw).caseTIdfuncao(this);

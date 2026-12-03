@@ -11,15 +11,15 @@ import java.io.DataInputStream;
 import java.io.BufferedInputStream;
 import java.io.IOException;
 
+@SuppressWarnings("nls")
 public class Parser
 {
     public final Analysis ignoredTokens = new AnalysisAdapter();
 
-    protected ArrayList nodeList;
+    protected ArrayList<Object> nodeList;
 
     private final Lexer lexer;
-    private final ListIterator stack = new LinkedList().listIterator();
-    private int last_shift;
+    private final ListIterator<Object> stack = new LinkedList<Object>().listIterator();
     private int last_pos;
     private int last_line;
     private Token last_token;
@@ -31,22 +31,23 @@ public class Parser
     private final static int ACCEPT = 2;
     private final static int ERROR = 3;
 
-    public Parser(Lexer lexer)
+    public Parser(@SuppressWarnings("hiding") Lexer lexer)
     {
         this.lexer = lexer;
     }
 
-    private void push(int numstate, ArrayList listNode) throws ParserException, LexerException, IOException
+    @SuppressWarnings({"unchecked","unused"})
+    private void push(int numstate, ArrayList<Object> listNode) throws ParserException, LexerException, IOException
     {
-	this.nodeList = listNode;
+        this.nodeList = listNode;
 
-        if(!stack.hasNext())
+        if(!this.stack.hasNext())
         {
-            stack.add(new State(numstate, this.nodeList));
+            this.stack.add(new State(numstate, this.nodeList));
             return;
         }
 
-        State s = (State) stack.next();
+        State s = (State) this.stack.next();
         s.state = numstate;
         s.nodes = this.nodeList;
     }
@@ -60,7 +61,8 @@ public class Parser
 
         while(low <= high)
         {
-            int middle = (low + high) / 2;
+            // int middle = (low + high) / 2;
+            int middle = (low + high) >>> 1;
 
             if(state < gotoTable[index][middle][0])
             {
@@ -82,563 +84,574 @@ public class Parser
 
     private int state()
     {
-        State s = (State) stack.previous();
-        stack.next();
+        State s = (State) this.stack.previous();
+        this.stack.next();
         return s.state;
     }
 
-    private ArrayList pop()
+    private ArrayList<Object> pop()
     {
-        return (ArrayList) ((State) stack.previous()).nodes;
+        return ((State) this.stack.previous()).nodes;
     }
 
     private int index(Switchable token)
     {
-        converter.index = -1;
-        token.apply(converter);
-        return converter.index;
+        this.converter.index = -1;
+        token.apply(this.converter);
+        return this.converter.index;
     }
 
+    @SuppressWarnings("unchecked")
     public Start parse() throws ParserException, LexerException, IOException
     {
         push(0, null);
-        List ign = null;
+        List<Node> ign = null;
         while(true)
         {
-            while(index(lexer.peek()) == -1)
+            while(index(this.lexer.peek()) == -1)
             {
                 if(ign == null)
                 {
-                    ign = new TypedLinkedList(NodeCast.instance);
+                    ign = new LinkedList<Node>();
                 }
 
-                ign.add(lexer.next());
+                ign.add(this.lexer.next());
             }
 
             if(ign != null)
             {
-                ignoredTokens.setIn(lexer.peek(), ign);
+                this.ignoredTokens.setIn(this.lexer.peek(), ign);
                 ign = null;
             }
 
-            last_pos = lexer.peek().getPos();
-            last_line = lexer.peek().getLine();
-            last_token = lexer.peek();
+            this.last_pos = this.lexer.peek().getPos();
+            this.last_line = this.lexer.peek().getLine();
+            this.last_token = this.lexer.peek();
 
-            int index = index(lexer.peek());
-            action[0] = actionTable[state()][0][1];
-            action[1] = actionTable[state()][0][2];
+            int index = index(this.lexer.peek());
+            this.action[0] = Parser.actionTable[state()][0][1];
+            this.action[1] = Parser.actionTable[state()][0][2];
 
             int low = 1;
-            int high = actionTable[state()].length - 1;
+            int high = Parser.actionTable[state()].length - 1;
 
             while(low <= high)
             {
                 int middle = (low + high) / 2;
 
-                if(index < actionTable[state()][middle][0])
+                if(index < Parser.actionTable[state()][middle][0])
                 {
                     high = middle - 1;
                 }
-                else if(index > actionTable[state()][middle][0])
+                else if(index > Parser.actionTable[state()][middle][0])
                 {
                     low = middle + 1;
                 }
                 else
                 {
-                    action[0] = actionTable[state()][middle][1];
-                    action[1] = actionTable[state()][middle][2];
+                    this.action[0] = Parser.actionTable[state()][middle][1];
+                    this.action[1] = Parser.actionTable[state()][middle][2];
                     break;
                 }
             }
 
-            switch(action[0])
+            switch(this.action[0])
             {
                 case SHIFT:
 		    {
-		        ArrayList list = new ArrayList();
-		        list.add(lexer.next());
-                        push(action[1], list);
-                        last_shift = action[1];
+		        ArrayList<Object> list = new ArrayList<Object>();
+		        list.add(this.lexer.next());
+                        push(this.action[1], list);
                     }
 		    break;
                 case REDUCE:
-                    switch(action[1])
                     {
-                    case 0: /* reduce APrograma */
-		    {
-			ArrayList list = new0();
-			push(goTo(0), list);
-		    }
-		    break;
-                    case 1: /* reduce AAdecfuncao1DecFuncao */
-		    {
-			ArrayList list = new1();
-			push(goTo(1), list);
-		    }
-		    break;
-                    case 2: /* reduce AAdecfuncao2DecFuncao */
-		    {
-			ArrayList list = new2();
-			push(goTo(1), list);
-		    }
-		    break;
-                    case 3: /* reduce AVazioListaParametros */
-		    {
-			ArrayList list = new3();
-			push(goTo(2), list);
-		    }
-		    break;
-                    case 4: /* reduce AAcomparamlistaparametros1ListaParametros */
-		    {
-			ArrayList list = new4();
-			push(goTo(2), list);
-		    }
-		    break;
-                    case 5: /* reduce AAcomparamlistaparametros2ListaParametros */
-		    {
-			ArrayList list = new5();
-			push(goTo(2), list);
-		    }
-		    break;
-                    case 6: /* reduce ARestoParametros */
-		    {
-			ArrayList list = new6();
-			push(goTo(3), list);
-		    }
-		    break;
-                    case 7: /* reduce ADefParamIdParametro */
-		    {
-			ArrayList list = new7();
-			push(goTo(4), list);
-		    }
-		    break;
-                    case 8: /* reduce ADefParamFuncaoParametro */
-		    {
-			ArrayList list = new8();
-			push(goTo(4), list);
-		    }
-		    break;
-                    case 9: /* reduce AAssinatura */
-		    {
-			ArrayList list = new9();
-			push(goTo(5), list);
-		    }
-		    break;
-                    case 10: /* reduce AVazioParametrosAssinatura */
-		    {
-			ArrayList list = new10();
-			push(goTo(6), list);
-		    }
-		    break;
-                    case 11: /* reduce AAcomparamparametrosassinatura1ParametrosAssinatura */
-		    {
-			ArrayList list = new11();
-			push(goTo(6), list);
-		    }
-		    break;
-                    case 12: /* reduce AAcomparamparametrosassinatura2ParametrosAssinatura */
-		    {
-			ArrayList list = new12();
-			push(goTo(6), list);
-		    }
-		    break;
-                    case 13: /* reduce ARestoParametrosAssinatura */
-		    {
-			ArrayList list = new13();
-			push(goTo(7), list);
-		    }
-		    break;
-                    case 14: /* reduce ATipoParametroAssinatura */
-		    {
-			ArrayList list = new14();
-			push(goTo(8), list);
-		    }
-		    break;
-                    case 15: /* reduce AAssinaturaParametroAssinatura */
-		    {
-			ArrayList list = new15();
-			push(goTo(8), list);
-		    }
-		    break;
-                    case 16: /* reduce ADefCorpoExpressao */
-		    {
-			ArrayList list = new16();
-			push(goTo(9), list);
-		    }
-		    break;
-                    case 17: /* reduce AOuOperadorOu */
-		    {
-			ArrayList list = new17();
-			push(goTo(10), list);
-		    }
-		    break;
-                    case 18: /* reduce ABaseOperadorOu */
-		    {
-			ArrayList list = new18();
-			push(goTo(10), list);
-		    }
-		    break;
-                    case 19: /* reduce AEOperadorE */
-		    {
-			ArrayList list = new19();
-			push(goTo(11), list);
-		    }
-		    break;
-                    case 20: /* reduce ABaseOperadorE */
-		    {
-			ArrayList list = new20();
-			push(goTo(11), list);
-		    }
-		    break;
-                    case 21: /* reduce AMaiorQueOperadorRelacional */
-		    {
-			ArrayList list = new21();
-			push(goTo(12), list);
-		    }
-		    break;
-                    case 22: /* reduce AMenorQueOperadorRelacional */
-		    {
-			ArrayList list = new22();
-			push(goTo(12), list);
-		    }
-		    break;
-                    case 23: /* reduce AIgualOperadorRelacional */
-		    {
-			ArrayList list = new23();
-			push(goTo(12), list);
-		    }
-		    break;
-                    case 24: /* reduce ABaseOperadorRelacional */
-		    {
-			ArrayList list = new24();
-			push(goTo(12), list);
-		    }
-		    break;
-                    case 25: /* reduce ASomaOperadorAditivo */
-		    {
-			ArrayList list = new25();
-			push(goTo(13), list);
-		    }
-		    break;
-                    case 26: /* reduce ASubtracaoOperadorAditivo */
-		    {
-			ArrayList list = new26();
-			push(goTo(13), list);
-		    }
-		    break;
-                    case 27: /* reduce ABaseOperadorAditivo */
-		    {
-			ArrayList list = new27();
-			push(goTo(13), list);
-		    }
-		    break;
-                    case 28: /* reduce AMultiplicacaoOperadorMultiplicativo */
-		    {
-			ArrayList list = new28();
-			push(goTo(14), list);
-		    }
-		    break;
-                    case 29: /* reduce ADivisaoRealOperadorMultiplicativo */
-		    {
-			ArrayList list = new29();
-			push(goTo(14), list);
-		    }
-		    break;
-                    case 30: /* reduce ADivisaoInteiraOperadorMultiplicativo */
-		    {
-			ArrayList list = new30();
-			push(goTo(14), list);
-		    }
-		    break;
-                    case 31: /* reduce ARestoOperadorMultiplicativo */
-		    {
-			ArrayList list = new31();
-			push(goTo(14), list);
-		    }
-		    break;
-                    case 32: /* reduce ABaseOperadorMultiplicativo */
-		    {
-			ArrayList list = new32();
-			push(goTo(14), list);
-		    }
-		    break;
-                    case 33: /* reduce APotenciaExpPotencia */
-		    {
-			ArrayList list = new33();
-			push(goTo(15), list);
-		    }
-		    break;
-                    case 34: /* reduce ABaseExpPotencia */
-		    {
-			ArrayList list = new34();
-			push(goTo(15), list);
-		    }
-		    break;
-                    case 35: /* reduce AOperadorNegativoOperadorUnario */
-		    {
-			ArrayList list = new35();
-			push(goTo(16), list);
-		    }
-		    break;
-                    case 36: /* reduce AOperadorNegacaoOperadorUnario */
-		    {
-			ArrayList list = new36();
-			push(goTo(16), list);
-		    }
-		    break;
-                    case 37: /* reduce ABaseOperadorUnario */
-		    {
-			ArrayList list = new37();
-			push(goTo(16), list);
-		    }
-		    break;
-                    case 38: /* reduce ANumeroRealTermoPrimario */
-		    {
-			ArrayList list = new38();
-			push(goTo(17), list);
-		    }
-		    break;
-                    case 39: /* reduce ANumeroInteiroTermoPrimario */
-		    {
-			ArrayList list = new39();
-			push(goTo(17), list);
-		    }
-		    break;
-                    case 40: /* reduce ABooleanoVTermoPrimario */
-		    {
-			ArrayList list = new40();
-			push(goTo(17), list);
-		    }
-		    break;
-                    case 41: /* reduce ABooleanoFTermoPrimario */
-		    {
-			ArrayList list = new41();
-			push(goTo(17), list);
-		    }
-		    break;
-                    case 42: /* reduce AIdTermoPrimario */
-		    {
-			ArrayList list = new42();
-			push(goTo(17), list);
-		    }
-		    break;
-                    case 43: /* reduce AIdConstTermoPrimario */
-		    {
-			ArrayList list = new43();
-			push(goTo(17), list);
-		    }
-		    break;
-                    case 44: /* reduce ABlocoExpTermoPrimario */
-		    {
-			ArrayList list = new44();
-			push(goTo(17), list);
-		    }
-		    break;
-                    case 45: /* reduce AChamadaTermoPrimario */
-		    {
-			ArrayList list = new45();
-			push(goTo(17), list);
-		    }
-		    break;
-                    case 46: /* reduce AGuardaTermoPrimario */
-		    {
-			ArrayList list = new46();
-			push(goTo(17), list);
-		    }
-		    break;
-                    case 47: /* reduce AAgrupamentoTermoPrimario */
-		    {
-			ArrayList list = new47();
-			push(goTo(17), list);
-		    }
-		    break;
-                    case 48: /* reduce AChamadaFuncao */
-		    {
-			ArrayList list = new48();
-			push(goTo(18), list);
-		    }
-		    break;
-                    case 49: /* reduce ASemArgsDefListaArgs */
-		    {
-			ArrayList list = new49();
-			push(goTo(19), list);
-		    }
-		    break;
-                    case 50: /* reduce AAcomargsdeflistaargs1DefListaArgs */
-		    {
-			ArrayList list = new50();
-			push(goTo(19), list);
-		    }
-		    break;
-                    case 51: /* reduce AAcomargsdeflistaargs2DefListaArgs */
-		    {
-			ArrayList list = new51();
-			push(goTo(19), list);
-		    }
-		    break;
-                    case 52: /* reduce ARestoArgs */
-		    {
-			ArrayList list = new52();
-			push(goTo(20), list);
-		    }
-		    break;
-                    case 53: /* reduce AExpArg */
-		    {
-			ArrayList list = new53();
-			push(goTo(21), list);
-		    }
-		    break;
-                    case 54: /* reduce AIdfuncaoArg */
-		    {
-			ArrayList list = new54();
-			push(goTo(21), list);
-		    }
-		    break;
-                    case 55: /* reduce ABlocoExp */
-		    {
-			ArrayList list = new55();
-			push(goTo(22), list);
-		    }
-		    break;
-                    case 56: /* reduce ADefGuarda */
-		    {
-			ArrayList list = new56();
-			push(goTo(23), list);
-		    }
-		    break;
-                    case 57: /* reduce AExpGuarda */
-		    {
-			ArrayList list = new57();
-			push(goTo(24), list);
-		    }
-		    break;
-                    case 58: /* reduce AGuardaCasoPadrao */
-		    {
-			ArrayList list = new58();
-			push(goTo(25), list);
-		    }
-		    break;
-                    case 59: /* reduce ADefConst */
-		    {
-			ArrayList list = new59();
-			push(goTo(26), list);
-		    }
-		    break;
-                    case 60: /* reduce ATipoNumeroDefTipo */
-		    {
-			ArrayList list = new60();
-			push(goTo(27), list);
-		    }
-		    break;
-                    case 61: /* reduce ATipoBooleanoDefTipo */
-		    {
-			ArrayList list = new61();
-			push(goTo(27), list);
-		    }
-		    break;
-                    case 62: /* reduce ATerminal$DecFuncao */
-		    {
-			ArrayList list = new62();
-			push(goTo(28), list);
-		    }
-		    break;
-                    case 63: /* reduce ANonTerminal$DecFuncao */
-		    {
-			ArrayList list = new63();
-			push(goTo(28), list);
-		    }
-		    break;
-                    case 64: /* reduce ATerminal$RestoParametros */
-		    {
-			ArrayList list = new64();
-			push(goTo(29), list);
-		    }
-		    break;
-                    case 65: /* reduce ANonTerminal$RestoParametros */
-		    {
-			ArrayList list = new65();
-			push(goTo(29), list);
-		    }
-		    break;
-                    case 66: /* reduce ATerminal$RestoParametrosAssinatura */
-		    {
-			ArrayList list = new66();
-			push(goTo(30), list);
-		    }
-		    break;
-                    case 67: /* reduce ANonTerminal$RestoParametrosAssinatura */
-		    {
-			ArrayList list = new67();
-			push(goTo(30), list);
-		    }
-		    break;
-                    case 68: /* reduce ATerminal$RestoArgs */
-		    {
-			ArrayList list = new68();
-			push(goTo(31), list);
-		    }
-		    break;
-                    case 69: /* reduce ANonTerminal$RestoArgs */
-		    {
-			ArrayList list = new69();
-			push(goTo(31), list);
-		    }
-		    break;
-                    case 70: /* reduce ATerminal$DefConst */
-		    {
-			ArrayList list = new70();
-			push(goTo(32), list);
-		    }
-		    break;
-                    case 71: /* reduce ANonTerminal$DefConst */
-		    {
-			ArrayList list = new71();
-			push(goTo(32), list);
-		    }
-		    break;
-                    case 72: /* reduce ATerminal$ExpGuarda */
-		    {
-			ArrayList list = new72();
-			push(goTo(33), list);
-		    }
-		    break;
-                    case 73: /* reduce ANonTerminal$ExpGuarda */
-		    {
-			ArrayList list = new73();
-			push(goTo(33), list);
-		    }
-		    break;
+                        int reduction = this.action[1];
+                        if(reduction < 500) reduce_0(reduction);
                     }
                     break;
                 case ACCEPT:
                     {
-                        EOF node2 = (EOF) lexer.next();
-                        PPrograma node1 = (PPrograma) ((ArrayList)pop()).get(0);
+                        EOF node2 = (EOF) this.lexer.next();
+                        PPrograma node1 = (PPrograma) pop().get(0);
                         Start node = new Start(node1, node2);
                         return node;
                     }
                 case ERROR:
-                    throw new ParserException(last_token,
-                        "[" + last_line + "," + last_pos + "] " +
-                        errorMessages[errors[action[1]]]);
+                    throw new ParserException(this.last_token,
+                        "[" + this.last_line + "," + this.last_pos + "] " +
+                        Parser.errorMessages[Parser.errors[this.action[1]]]);
             }
+        }
+    }
+
+    private void reduce_0(int reduction) throws IOException, LexerException, ParserException
+    {
+        switch(reduction)
+        {
+            case 0: /* reduce APrograma */
+            {
+                ArrayList<Object> list = new0();
+                push(goTo(0), list);
+            }
+            break;
+            case 1: /* reduce AAdecfuncao1DecFuncao */
+            {
+                ArrayList<Object> list = new1();
+                push(goTo(1), list);
+            }
+            break;
+            case 2: /* reduce AAdecfuncao2DecFuncao */
+            {
+                ArrayList<Object> list = new2();
+                push(goTo(1), list);
+            }
+            break;
+            case 3: /* reduce AVazioListaParametros */
+            {
+                ArrayList<Object> list = new3();
+                push(goTo(2), list);
+            }
+            break;
+            case 4: /* reduce AAcomparamlistaparametros1ListaParametros */
+            {
+                ArrayList<Object> list = new4();
+                push(goTo(2), list);
+            }
+            break;
+            case 5: /* reduce AAcomparamlistaparametros2ListaParametros */
+            {
+                ArrayList<Object> list = new5();
+                push(goTo(2), list);
+            }
+            break;
+            case 6: /* reduce ARestoParametros */
+            {
+                ArrayList<Object> list = new6();
+                push(goTo(3), list);
+            }
+            break;
+            case 7: /* reduce ADefParamIdParametro */
+            {
+                ArrayList<Object> list = new7();
+                push(goTo(4), list);
+            }
+            break;
+            case 8: /* reduce ADefParamFuncaoParametro */
+            {
+                ArrayList<Object> list = new8();
+                push(goTo(4), list);
+            }
+            break;
+            case 9: /* reduce AAssinatura */
+            {
+                ArrayList<Object> list = new9();
+                push(goTo(5), list);
+            }
+            break;
+            case 10: /* reduce AVazioParametrosAssinatura */
+            {
+                ArrayList<Object> list = new10();
+                push(goTo(6), list);
+            }
+            break;
+            case 11: /* reduce AAcomparamparametrosassinatura1ParametrosAssinatura */
+            {
+                ArrayList<Object> list = new11();
+                push(goTo(6), list);
+            }
+            break;
+            case 12: /* reduce AAcomparamparametrosassinatura2ParametrosAssinatura */
+            {
+                ArrayList<Object> list = new12();
+                push(goTo(6), list);
+            }
+            break;
+            case 13: /* reduce ARestoParametrosAssinatura */
+            {
+                ArrayList<Object> list = new13();
+                push(goTo(7), list);
+            }
+            break;
+            case 14: /* reduce ATipoParametroAssinatura */
+            {
+                ArrayList<Object> list = new14();
+                push(goTo(8), list);
+            }
+            break;
+            case 15: /* reduce AAssinaturaParametroAssinatura */
+            {
+                ArrayList<Object> list = new15();
+                push(goTo(8), list);
+            }
+            break;
+            case 16: /* reduce ADefCorpoExpressao */
+            {
+                ArrayList<Object> list = new16();
+                push(goTo(9), list);
+            }
+            break;
+            case 17: /* reduce AOuOperadorOu */
+            {
+                ArrayList<Object> list = new17();
+                push(goTo(10), list);
+            }
+            break;
+            case 18: /* reduce ABaseOperadorOu */
+            {
+                ArrayList<Object> list = new18();
+                push(goTo(10), list);
+            }
+            break;
+            case 19: /* reduce AEOperadorE */
+            {
+                ArrayList<Object> list = new19();
+                push(goTo(11), list);
+            }
+            break;
+            case 20: /* reduce ABaseOperadorE */
+            {
+                ArrayList<Object> list = new20();
+                push(goTo(11), list);
+            }
+            break;
+            case 21: /* reduce AMaiorQueOperadorRelacional */
+            {
+                ArrayList<Object> list = new21();
+                push(goTo(12), list);
+            }
+            break;
+            case 22: /* reduce AMenorQueOperadorRelacional */
+            {
+                ArrayList<Object> list = new22();
+                push(goTo(12), list);
+            }
+            break;
+            case 23: /* reduce AIgualOperadorRelacional */
+            {
+                ArrayList<Object> list = new23();
+                push(goTo(12), list);
+            }
+            break;
+            case 24: /* reduce ABaseOperadorRelacional */
+            {
+                ArrayList<Object> list = new24();
+                push(goTo(12), list);
+            }
+            break;
+            case 25: /* reduce ASomaOperadorAditivo */
+            {
+                ArrayList<Object> list = new25();
+                push(goTo(13), list);
+            }
+            break;
+            case 26: /* reduce ASubtracaoOperadorAditivo */
+            {
+                ArrayList<Object> list = new26();
+                push(goTo(13), list);
+            }
+            break;
+            case 27: /* reduce ABaseOperadorAditivo */
+            {
+                ArrayList<Object> list = new27();
+                push(goTo(13), list);
+            }
+            break;
+            case 28: /* reduce AMultiplicacaoOperadorMultiplicativo */
+            {
+                ArrayList<Object> list = new28();
+                push(goTo(14), list);
+            }
+            break;
+            case 29: /* reduce ADivisaoRealOperadorMultiplicativo */
+            {
+                ArrayList<Object> list = new29();
+                push(goTo(14), list);
+            }
+            break;
+            case 30: /* reduce ADivisaoInteiraOperadorMultiplicativo */
+            {
+                ArrayList<Object> list = new30();
+                push(goTo(14), list);
+            }
+            break;
+            case 31: /* reduce ARestoOperadorMultiplicativo */
+            {
+                ArrayList<Object> list = new31();
+                push(goTo(14), list);
+            }
+            break;
+            case 32: /* reduce ABaseOperadorMultiplicativo */
+            {
+                ArrayList<Object> list = new32();
+                push(goTo(14), list);
+            }
+            break;
+            case 33: /* reduce APotenciaExpPotencia */
+            {
+                ArrayList<Object> list = new33();
+                push(goTo(15), list);
+            }
+            break;
+            case 34: /* reduce ABaseExpPotencia */
+            {
+                ArrayList<Object> list = new34();
+                push(goTo(15), list);
+            }
+            break;
+            case 35: /* reduce AOperadorNegativoOperadorUnario */
+            {
+                ArrayList<Object> list = new35();
+                push(goTo(16), list);
+            }
+            break;
+            case 36: /* reduce AOperadorNegacaoOperadorUnario */
+            {
+                ArrayList<Object> list = new36();
+                push(goTo(16), list);
+            }
+            break;
+            case 37: /* reduce ABaseOperadorUnario */
+            {
+                ArrayList<Object> list = new37();
+                push(goTo(16), list);
+            }
+            break;
+            case 38: /* reduce ANumeroRealTermoPrimario */
+            {
+                ArrayList<Object> list = new38();
+                push(goTo(17), list);
+            }
+            break;
+            case 39: /* reduce ANumeroInteiroTermoPrimario */
+            {
+                ArrayList<Object> list = new39();
+                push(goTo(17), list);
+            }
+            break;
+            case 40: /* reduce ABooleanoVTermoPrimario */
+            {
+                ArrayList<Object> list = new40();
+                push(goTo(17), list);
+            }
+            break;
+            case 41: /* reduce ABooleanoFTermoPrimario */
+            {
+                ArrayList<Object> list = new41();
+                push(goTo(17), list);
+            }
+            break;
+            case 42: /* reduce AIdTermoPrimario */
+            {
+                ArrayList<Object> list = new42();
+                push(goTo(17), list);
+            }
+            break;
+            case 43: /* reduce AIdConstTermoPrimario */
+            {
+                ArrayList<Object> list = new43();
+                push(goTo(17), list);
+            }
+            break;
+            case 44: /* reduce ABlocoExpTermoPrimario */
+            {
+                ArrayList<Object> list = new44();
+                push(goTo(17), list);
+            }
+            break;
+            case 45: /* reduce AChamadaTermoPrimario */
+            {
+                ArrayList<Object> list = new45();
+                push(goTo(17), list);
+            }
+            break;
+            case 46: /* reduce AGuardaTermoPrimario */
+            {
+                ArrayList<Object> list = new46();
+                push(goTo(17), list);
+            }
+            break;
+            case 47: /* reduce AAgrupamentoTermoPrimario */
+            {
+                ArrayList<Object> list = new47();
+                push(goTo(17), list);
+            }
+            break;
+            case 48: /* reduce AChamadaFuncao */
+            {
+                ArrayList<Object> list = new48();
+                push(goTo(18), list);
+            }
+            break;
+            case 49: /* reduce ASemArgsDefListaArgs */
+            {
+                ArrayList<Object> list = new49();
+                push(goTo(19), list);
+            }
+            break;
+            case 50: /* reduce AAcomargsdeflistaargs1DefListaArgs */
+            {
+                ArrayList<Object> list = new50();
+                push(goTo(19), list);
+            }
+            break;
+            case 51: /* reduce AAcomargsdeflistaargs2DefListaArgs */
+            {
+                ArrayList<Object> list = new51();
+                push(goTo(19), list);
+            }
+            break;
+            case 52: /* reduce ARestoArgs */
+            {
+                ArrayList<Object> list = new52();
+                push(goTo(20), list);
+            }
+            break;
+            case 53: /* reduce AExpArg */
+            {
+                ArrayList<Object> list = new53();
+                push(goTo(21), list);
+            }
+            break;
+            case 54: /* reduce AIdfuncaoArg */
+            {
+                ArrayList<Object> list = new54();
+                push(goTo(21), list);
+            }
+            break;
+            case 55: /* reduce ABlocoExp */
+            {
+                ArrayList<Object> list = new55();
+                push(goTo(22), list);
+            }
+            break;
+            case 56: /* reduce ADefGuarda */
+            {
+                ArrayList<Object> list = new56();
+                push(goTo(23), list);
+            }
+            break;
+            case 57: /* reduce AExpGuarda */
+            {
+                ArrayList<Object> list = new57();
+                push(goTo(24), list);
+            }
+            break;
+            case 58: /* reduce AGuardaCasoPadrao */
+            {
+                ArrayList<Object> list = new58();
+                push(goTo(25), list);
+            }
+            break;
+            case 59: /* reduce ADefConst */
+            {
+                ArrayList<Object> list = new59();
+                push(goTo(26), list);
+            }
+            break;
+            case 60: /* reduce ATipoNumeroDefTipo */
+            {
+                ArrayList<Object> list = new60();
+                push(goTo(27), list);
+            }
+            break;
+            case 61: /* reduce ATipoBooleanoDefTipo */
+            {
+                ArrayList<Object> list = new61();
+                push(goTo(27), list);
+            }
+            break;
+            case 62: /* reduce ATerminal$DecFuncao */
+            {
+                ArrayList<Object> list = new62();
+                push(goTo(28), list);
+            }
+            break;
+            case 63: /* reduce ANonTerminal$DecFuncao */
+            {
+                ArrayList<Object> list = new63();
+                push(goTo(28), list);
+            }
+            break;
+            case 64: /* reduce ATerminal$RestoParametros */
+            {
+                ArrayList<Object> list = new64();
+                push(goTo(29), list);
+            }
+            break;
+            case 65: /* reduce ANonTerminal$RestoParametros */
+            {
+                ArrayList<Object> list = new65();
+                push(goTo(29), list);
+            }
+            break;
+            case 66: /* reduce ATerminal$RestoParametrosAssinatura */
+            {
+                ArrayList<Object> list = new66();
+                push(goTo(30), list);
+            }
+            break;
+            case 67: /* reduce ANonTerminal$RestoParametrosAssinatura */
+            {
+                ArrayList<Object> list = new67();
+                push(goTo(30), list);
+            }
+            break;
+            case 68: /* reduce ATerminal$RestoArgs */
+            {
+                ArrayList<Object> list = new68();
+                push(goTo(31), list);
+            }
+            break;
+            case 69: /* reduce ANonTerminal$RestoArgs */
+            {
+                ArrayList<Object> list = new69();
+                push(goTo(31), list);
+            }
+            break;
+            case 70: /* reduce ATerminal$DefConst */
+            {
+                ArrayList<Object> list = new70();
+                push(goTo(32), list);
+            }
+            break;
+            case 71: /* reduce ANonTerminal$DefConst */
+            {
+                ArrayList<Object> list = new71();
+                push(goTo(32), list);
+            }
+            break;
+            case 72: /* reduce ATerminal$ExpGuarda */
+            {
+                ArrayList<Object> list = new72();
+                push(goTo(33), list);
+            }
+            break;
+            case 73: /* reduce ANonTerminal$ExpGuarda */
+            {
+                ArrayList<Object> list = new73();
+                push(goTo(33), list);
+            }
+            break;
         }
     }
 
 
 
-    ArrayList new0() /* reduce APrograma */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new0() /* reduce APrograma */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PPrograma pprogramaNode1;
         {
-        TypedLinkedList listNode3 = new TypedLinkedList();
+            // Block
+        LinkedList<Object> listNode3 = new LinkedList<Object>();
         {
-        TypedLinkedList listNode2 = new TypedLinkedList();
-        listNode2 = (TypedLinkedList)nodeArrayList1.get(0);
+            // Block
+        LinkedList<Object> listNode2 = new LinkedList<Object>();
+        listNode2 = (LinkedList)nodeArrayList1.get(0);
 	if(listNode2 != null)
 	{
 	  listNode3.addAll(listNode2);
@@ -653,33 +666,36 @@ public class Parser
 
 
 
-    ArrayList new1() /* reduce AAdecfuncao1DecFuncao */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new1() /* reduce AAdecfuncao1DecFuncao */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList11 = (ArrayList) pop();
-        ArrayList nodeArrayList10 = (ArrayList) pop();
-        ArrayList nodeArrayList9 = (ArrayList) pop();
-        ArrayList nodeArrayList8 = (ArrayList) pop();
-        ArrayList nodeArrayList7 = (ArrayList) pop();
-        ArrayList nodeArrayList6 = (ArrayList) pop();
-        ArrayList nodeArrayList5 = (ArrayList) pop();
-        ArrayList nodeArrayList4 = (ArrayList) pop();
-        ArrayList nodeArrayList3 = (ArrayList) pop();
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList11 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList10 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList9 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList8 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList7 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList6 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList5 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList4 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PDecFuncao pdecfuncaoNode1;
         {
-        Object nullNode2 = null;
+            // Block
+        @SuppressWarnings("unused") Object nullNode2 = null;
         PTipo ptipoNode3;
         TIdfuncao tidfuncaoNode4;
-        TypedLinkedList listNode6 = new TypedLinkedList();
+        LinkedList<Object> listNode6 = new LinkedList<Object>();
         PExp pexpNode7;
         ptipoNode3 = (PTipo)nodeArrayList2.get(0);
         tidfuncaoNode4 = (TIdfuncao)nodeArrayList3.get(0);
         {
-        TypedLinkedList listNode5 = new TypedLinkedList();
-        listNode5 = (TypedLinkedList)nodeArrayList5.get(0);
+            // Block
+        LinkedList<Object> listNode5 = new LinkedList<Object>();
+        listNode5 = (LinkedList)nodeArrayList5.get(0);
 	if(listNode5 != null)
 	{
 	  listNode6.addAll(listNode5);
@@ -695,35 +711,38 @@ public class Parser
 
 
 
-    ArrayList new2() /* reduce AAdecfuncao2DecFuncao */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new2() /* reduce AAdecfuncao2DecFuncao */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList12 = (ArrayList) pop();
-        ArrayList nodeArrayList11 = (ArrayList) pop();
-        ArrayList nodeArrayList10 = (ArrayList) pop();
-        ArrayList nodeArrayList9 = (ArrayList) pop();
-        ArrayList nodeArrayList8 = (ArrayList) pop();
-        ArrayList nodeArrayList7 = (ArrayList) pop();
-        ArrayList nodeArrayList6 = (ArrayList) pop();
-        ArrayList nodeArrayList5 = (ArrayList) pop();
-        ArrayList nodeArrayList4 = (ArrayList) pop();
-        ArrayList nodeArrayList3 = (ArrayList) pop();
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList12 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList11 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList10 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList9 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList8 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList7 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList6 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList5 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList4 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PDecFuncao pdecfuncaoNode1;
         {
+            // Block
         TInicio tinicioNode2;
         PTipo ptipoNode3;
         TIdfuncao tidfuncaoNode4;
-        TypedLinkedList listNode6 = new TypedLinkedList();
+        LinkedList<Object> listNode6 = new LinkedList<Object>();
         PExp pexpNode7;
         tinicioNode2 = (TInicio)nodeArrayList1.get(0);
         ptipoNode3 = (PTipo)nodeArrayList3.get(0);
         tidfuncaoNode4 = (TIdfuncao)nodeArrayList4.get(0);
         {
-        TypedLinkedList listNode5 = new TypedLinkedList();
-        listNode5 = (TypedLinkedList)nodeArrayList6.get(0);
+            // Block
+        LinkedList<Object> listNode5 = new LinkedList<Object>();
+        listNode5 = (LinkedList)nodeArrayList6.get(0);
 	if(listNode5 != null)
 	{
 	  listNode6.addAll(listNode5);
@@ -739,12 +758,14 @@ public class Parser
 
 
 
-    ArrayList new3() /* reduce AVazioListaParametros */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new3() /* reduce AVazioListaParametros */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        TypedLinkedList listNode1 = new TypedLinkedList();
+        LinkedList<Object> listNode1 = new LinkedList<Object>();
         {
+            // Block
         }
 	nodeList.add(listNode1);
         return nodeList;
@@ -752,13 +773,15 @@ public class Parser
 
 
 
-    ArrayList new4() /* reduce AAcomparamlistaparametros1ListaParametros */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new4() /* reduce AAcomparamlistaparametros1ListaParametros */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
-        TypedLinkedList listNode2 = new TypedLinkedList();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
+        LinkedList<Object> listNode2 = new LinkedList<Object>();
         {
+            // Block
         PParam pparamNode1;
         pparamNode1 = (PParam)nodeArrayList1.get(0);
 	if(pparamNode1 != null)
@@ -772,18 +795,20 @@ public class Parser
 
 
 
-    ArrayList new5() /* reduce AAcomparamlistaparametros2ListaParametros */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new5() /* reduce AAcomparamlistaparametros2ListaParametros */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
-        TypedLinkedList listNode3 = new TypedLinkedList();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
+        LinkedList<Object> listNode3 = new LinkedList<Object>();
         {
+            // Block
         PParam pparamNode1;
-        TypedLinkedList listNode2 = new TypedLinkedList();
+        LinkedList<Object> listNode2 = new LinkedList<Object>();
         pparamNode1 = (PParam)nodeArrayList1.get(0);
-        listNode2 = (TypedLinkedList)nodeArrayList2.get(0);
+        listNode2 = (LinkedList)nodeArrayList2.get(0);
 	if(pparamNode1 != null)
 	{
 	  listNode3.add(pparamNode1);
@@ -799,12 +824,13 @@ public class Parser
 
 
 
-    ArrayList new6() /* reduce ARestoParametros */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new6() /* reduce ARestoParametros */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PParam pparamNode1;
         pparamNode1 = (PParam)nodeArrayList2.get(0);
 	nodeList.add(pparamNode1);
@@ -813,14 +839,16 @@ public class Parser
 
 
 
-    ArrayList new7() /* reduce ADefParamIdParametro */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new7() /* reduce ADefParamIdParametro */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PParam pparamNode1;
         {
+            // Block
         PTipo ptipoNode2;
         TId tidNode3;
         ptipoNode2 = (PTipo)nodeArrayList1.get(0);
@@ -834,11 +862,12 @@ public class Parser
 
 
 
-    ArrayList new8() /* reduce ADefParamFuncaoParametro */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new8() /* reduce ADefParamFuncaoParametro */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PParam pparamNode1;
         pparamNode1 = (PParam)nodeArrayList1.get(0);
 	nodeList.add(pparamNode1);
@@ -847,25 +876,28 @@ public class Parser
 
 
 
-    ArrayList new9() /* reduce AAssinatura */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new9() /* reduce AAssinatura */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList5 = (ArrayList) pop();
-        ArrayList nodeArrayList4 = (ArrayList) pop();
-        ArrayList nodeArrayList3 = (ArrayList) pop();
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList5 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList4 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PParam pparamNode1;
         {
+            // Block
         PTipo ptipoNode2;
         TIdfuncao tidfuncaoNode3;
-        TypedLinkedList listNode5 = new TypedLinkedList();
+        LinkedList<Object> listNode5 = new LinkedList<Object>();
         ptipoNode2 = (PTipo)nodeArrayList1.get(0);
         tidfuncaoNode3 = (TIdfuncao)nodeArrayList2.get(0);
         {
-        TypedLinkedList listNode4 = new TypedLinkedList();
-        listNode4 = (TypedLinkedList)nodeArrayList4.get(0);
+            // Block
+        LinkedList<Object> listNode4 = new LinkedList<Object>();
+        listNode4 = (LinkedList)nodeArrayList4.get(0);
 	if(listNode4 != null)
 	{
 	  listNode5.addAll(listNode4);
@@ -880,12 +912,14 @@ public class Parser
 
 
 
-    ArrayList new10() /* reduce AVazioParametrosAssinatura */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new10() /* reduce AVazioParametrosAssinatura */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        TypedLinkedList listNode1 = new TypedLinkedList();
+        LinkedList<Object> listNode1 = new LinkedList<Object>();
         {
+            // Block
         }
 	nodeList.add(listNode1);
         return nodeList;
@@ -893,13 +927,15 @@ public class Parser
 
 
 
-    ArrayList new11() /* reduce AAcomparamparametrosassinatura1ParametrosAssinatura */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new11() /* reduce AAcomparamparametrosassinatura1ParametrosAssinatura */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
-        TypedLinkedList listNode2 = new TypedLinkedList();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
+        LinkedList<Object> listNode2 = new LinkedList<Object>();
         {
+            // Block
         PParam pparamNode1;
         pparamNode1 = (PParam)nodeArrayList1.get(0);
 	if(pparamNode1 != null)
@@ -913,18 +949,20 @@ public class Parser
 
 
 
-    ArrayList new12() /* reduce AAcomparamparametrosassinatura2ParametrosAssinatura */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new12() /* reduce AAcomparamparametrosassinatura2ParametrosAssinatura */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
-        TypedLinkedList listNode3 = new TypedLinkedList();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
+        LinkedList<Object> listNode3 = new LinkedList<Object>();
         {
+            // Block
         PParam pparamNode1;
-        TypedLinkedList listNode2 = new TypedLinkedList();
+        LinkedList<Object> listNode2 = new LinkedList<Object>();
         pparamNode1 = (PParam)nodeArrayList1.get(0);
-        listNode2 = (TypedLinkedList)nodeArrayList2.get(0);
+        listNode2 = (LinkedList)nodeArrayList2.get(0);
 	if(pparamNode1 != null)
 	{
 	  listNode3.add(pparamNode1);
@@ -940,12 +978,13 @@ public class Parser
 
 
 
-    ArrayList new13() /* reduce ARestoParametrosAssinatura */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new13() /* reduce ARestoParametrosAssinatura */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PParam pparamNode1;
         pparamNode1 = (PParam)nodeArrayList2.get(0);
 	nodeList.add(pparamNode1);
@@ -954,15 +993,17 @@ public class Parser
 
 
 
-    ArrayList new14() /* reduce ATipoParametroAssinatura */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new14() /* reduce ATipoParametroAssinatura */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PParam pparamNode1;
         {
+            // Block
         PTipo ptipoNode2;
-        Object nullNode3 = null;
+        @SuppressWarnings("unused") Object nullNode3 = null;
         ptipoNode2 = (PTipo)nodeArrayList1.get(0);
 
         pparamNode1 = new ADefParamIdParam(ptipoNode2, null);
@@ -973,11 +1014,12 @@ public class Parser
 
 
 
-    ArrayList new15() /* reduce AAssinaturaParametroAssinatura */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new15() /* reduce AAssinaturaParametroAssinatura */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PParam pparamNode1;
         pparamNode1 = (PParam)nodeArrayList1.get(0);
 	nodeList.add(pparamNode1);
@@ -986,11 +1028,12 @@ public class Parser
 
 
 
-    ArrayList new16() /* reduce ADefCorpoExpressao */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new16() /* reduce ADefCorpoExpressao */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         pexpNode1 = (PExp)nodeArrayList1.get(0);
 	nodeList.add(pexpNode1);
@@ -999,15 +1042,17 @@ public class Parser
 
 
 
-    ArrayList new17() /* reduce AOuOperadorOu */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new17() /* reduce AOuOperadorOu */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList3 = (ArrayList) pop();
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
+            // Block
         PExp pexpNode2;
         PExp pexpNode3;
         pexpNode2 = (PExp)nodeArrayList1.get(0);
@@ -1021,11 +1066,12 @@ public class Parser
 
 
 
-    ArrayList new18() /* reduce ABaseOperadorOu */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new18() /* reduce ABaseOperadorOu */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         pexpNode1 = (PExp)nodeArrayList1.get(0);
 	nodeList.add(pexpNode1);
@@ -1034,15 +1080,17 @@ public class Parser
 
 
 
-    ArrayList new19() /* reduce AEOperadorE */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new19() /* reduce AEOperadorE */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList3 = (ArrayList) pop();
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
+            // Block
         PExp pexpNode2;
         PExp pexpNode3;
         pexpNode2 = (PExp)nodeArrayList1.get(0);
@@ -1056,11 +1104,12 @@ public class Parser
 
 
 
-    ArrayList new20() /* reduce ABaseOperadorE */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new20() /* reduce ABaseOperadorE */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         pexpNode1 = (PExp)nodeArrayList1.get(0);
 	nodeList.add(pexpNode1);
@@ -1069,15 +1118,17 @@ public class Parser
 
 
 
-    ArrayList new21() /* reduce AMaiorQueOperadorRelacional */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new21() /* reduce AMaiorQueOperadorRelacional */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList3 = (ArrayList) pop();
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
+            // Block
         PExp pexpNode2;
         PExp pexpNode3;
         pexpNode2 = (PExp)nodeArrayList1.get(0);
@@ -1091,15 +1142,17 @@ public class Parser
 
 
 
-    ArrayList new22() /* reduce AMenorQueOperadorRelacional */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new22() /* reduce AMenorQueOperadorRelacional */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList3 = (ArrayList) pop();
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
+            // Block
         PExp pexpNode2;
         PExp pexpNode3;
         pexpNode2 = (PExp)nodeArrayList1.get(0);
@@ -1113,15 +1166,17 @@ public class Parser
 
 
 
-    ArrayList new23() /* reduce AIgualOperadorRelacional */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new23() /* reduce AIgualOperadorRelacional */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList3 = (ArrayList) pop();
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
+            // Block
         PExp pexpNode2;
         PExp pexpNode3;
         pexpNode2 = (PExp)nodeArrayList1.get(0);
@@ -1135,11 +1190,12 @@ public class Parser
 
 
 
-    ArrayList new24() /* reduce ABaseOperadorRelacional */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new24() /* reduce ABaseOperadorRelacional */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         pexpNode1 = (PExp)nodeArrayList1.get(0);
 	nodeList.add(pexpNode1);
@@ -1148,15 +1204,17 @@ public class Parser
 
 
 
-    ArrayList new25() /* reduce ASomaOperadorAditivo */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new25() /* reduce ASomaOperadorAditivo */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList3 = (ArrayList) pop();
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
+            // Block
         PExp pexpNode2;
         PExp pexpNode3;
         pexpNode2 = (PExp)nodeArrayList1.get(0);
@@ -1170,15 +1228,17 @@ public class Parser
 
 
 
-    ArrayList new26() /* reduce ASubtracaoOperadorAditivo */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new26() /* reduce ASubtracaoOperadorAditivo */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList3 = (ArrayList) pop();
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
+            // Block
         PExp pexpNode2;
         PExp pexpNode3;
         pexpNode2 = (PExp)nodeArrayList1.get(0);
@@ -1192,11 +1252,12 @@ public class Parser
 
 
 
-    ArrayList new27() /* reduce ABaseOperadorAditivo */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new27() /* reduce ABaseOperadorAditivo */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         pexpNode1 = (PExp)nodeArrayList1.get(0);
 	nodeList.add(pexpNode1);
@@ -1205,15 +1266,17 @@ public class Parser
 
 
 
-    ArrayList new28() /* reduce AMultiplicacaoOperadorMultiplicativo */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new28() /* reduce AMultiplicacaoOperadorMultiplicativo */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList3 = (ArrayList) pop();
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
+            // Block
         PExp pexpNode2;
         PExp pexpNode3;
         pexpNode2 = (PExp)nodeArrayList1.get(0);
@@ -1227,15 +1290,17 @@ public class Parser
 
 
 
-    ArrayList new29() /* reduce ADivisaoRealOperadorMultiplicativo */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new29() /* reduce ADivisaoRealOperadorMultiplicativo */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList3 = (ArrayList) pop();
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
+            // Block
         PExp pexpNode2;
         PExp pexpNode3;
         pexpNode2 = (PExp)nodeArrayList1.get(0);
@@ -1249,15 +1314,17 @@ public class Parser
 
 
 
-    ArrayList new30() /* reduce ADivisaoInteiraOperadorMultiplicativo */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new30() /* reduce ADivisaoInteiraOperadorMultiplicativo */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList3 = (ArrayList) pop();
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
+            // Block
         PExp pexpNode2;
         PExp pexpNode3;
         pexpNode2 = (PExp)nodeArrayList1.get(0);
@@ -1271,15 +1338,17 @@ public class Parser
 
 
 
-    ArrayList new31() /* reduce ARestoOperadorMultiplicativo */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new31() /* reduce ARestoOperadorMultiplicativo */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList3 = (ArrayList) pop();
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
+            // Block
         PExp pexpNode2;
         PExp pexpNode3;
         pexpNode2 = (PExp)nodeArrayList1.get(0);
@@ -1293,11 +1362,12 @@ public class Parser
 
 
 
-    ArrayList new32() /* reduce ABaseOperadorMultiplicativo */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new32() /* reduce ABaseOperadorMultiplicativo */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         pexpNode1 = (PExp)nodeArrayList1.get(0);
 	nodeList.add(pexpNode1);
@@ -1306,15 +1376,17 @@ public class Parser
 
 
 
-    ArrayList new33() /* reduce APotenciaExpPotencia */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new33() /* reduce APotenciaExpPotencia */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList3 = (ArrayList) pop();
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
+            // Block
         PExp pexpNode2;
         PExp pexpNode3;
         pexpNode2 = (PExp)nodeArrayList1.get(0);
@@ -1328,11 +1400,12 @@ public class Parser
 
 
 
-    ArrayList new34() /* reduce ABaseExpPotencia */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new34() /* reduce ABaseExpPotencia */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         pexpNode1 = (PExp)nodeArrayList1.get(0);
 	nodeList.add(pexpNode1);
@@ -1341,14 +1414,16 @@ public class Parser
 
 
 
-    ArrayList new35() /* reduce AOperadorNegativoOperadorUnario */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new35() /* reduce AOperadorNegativoOperadorUnario */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
+            // Block
         PExp pexpNode2;
         pexpNode2 = (PExp)nodeArrayList2.get(0);
 
@@ -1360,14 +1435,16 @@ public class Parser
 
 
 
-    ArrayList new36() /* reduce AOperadorNegacaoOperadorUnario */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new36() /* reduce AOperadorNegacaoOperadorUnario */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
+            // Block
         PExp pexpNode2;
         pexpNode2 = (PExp)nodeArrayList2.get(0);
 
@@ -1379,11 +1456,12 @@ public class Parser
 
 
 
-    ArrayList new37() /* reduce ABaseOperadorUnario */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new37() /* reduce ABaseOperadorUnario */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         pexpNode1 = (PExp)nodeArrayList1.get(0);
 	nodeList.add(pexpNode1);
@@ -1392,13 +1470,15 @@ public class Parser
 
 
 
-    ArrayList new38() /* reduce ANumeroRealTermoPrimario */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new38() /* reduce ANumeroRealTermoPrimario */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
+            // Block
         TNumeralReal tnumeralrealNode2;
         tnumeralrealNode2 = (TNumeralReal)nodeArrayList1.get(0);
 
@@ -1410,13 +1490,15 @@ public class Parser
 
 
 
-    ArrayList new39() /* reduce ANumeroInteiroTermoPrimario */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new39() /* reduce ANumeroInteiroTermoPrimario */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
+            // Block
         TNumeralInt tnumeralintNode2;
         tnumeralintNode2 = (TNumeralInt)nodeArrayList1.get(0);
 
@@ -1428,13 +1510,15 @@ public class Parser
 
 
 
-    ArrayList new40() /* reduce ABooleanoVTermoPrimario */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new40() /* reduce ABooleanoVTermoPrimario */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
+            // Block
         TLitV tlitvNode2;
         tlitvNode2 = (TLitV)nodeArrayList1.get(0);
 
@@ -1446,13 +1530,15 @@ public class Parser
 
 
 
-    ArrayList new41() /* reduce ABooleanoFTermoPrimario */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new41() /* reduce ABooleanoFTermoPrimario */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
+            // Block
         TLitF tlitfNode2;
         tlitfNode2 = (TLitF)nodeArrayList1.get(0);
 
@@ -1464,13 +1550,15 @@ public class Parser
 
 
 
-    ArrayList new42() /* reduce AIdTermoPrimario */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new42() /* reduce AIdTermoPrimario */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
+            // Block
         TId tidNode2;
         tidNode2 = (TId)nodeArrayList1.get(0);
 
@@ -1482,13 +1570,15 @@ public class Parser
 
 
 
-    ArrayList new43() /* reduce AIdConstTermoPrimario */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new43() /* reduce AIdConstTermoPrimario */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
+            // Block
         TIdconst tidconstNode2;
         tidconstNode2 = (TIdconst)nodeArrayList1.get(0);
 
@@ -1500,11 +1590,12 @@ public class Parser
 
 
 
-    ArrayList new44() /* reduce ABlocoExpTermoPrimario */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new44() /* reduce ABlocoExpTermoPrimario */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         pexpNode1 = (PExp)nodeArrayList1.get(0);
 	nodeList.add(pexpNode1);
@@ -1513,11 +1604,12 @@ public class Parser
 
 
 
-    ArrayList new45() /* reduce AChamadaTermoPrimario */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new45() /* reduce AChamadaTermoPrimario */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         pexpNode1 = (PExp)nodeArrayList1.get(0);
 	nodeList.add(pexpNode1);
@@ -1526,11 +1618,12 @@ public class Parser
 
 
 
-    ArrayList new46() /* reduce AGuardaTermoPrimario */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new46() /* reduce AGuardaTermoPrimario */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         pexpNode1 = (PExp)nodeArrayList1.get(0);
 	nodeList.add(pexpNode1);
@@ -1539,13 +1632,14 @@ public class Parser
 
 
 
-    ArrayList new47() /* reduce AAgrupamentoTermoPrimario */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new47() /* reduce AAgrupamentoTermoPrimario */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList3 = (ArrayList) pop();
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         pexpNode1 = (PExp)nodeArrayList2.get(0);
 	nodeList.add(pexpNode1);
@@ -1554,22 +1648,25 @@ public class Parser
 
 
 
-    ArrayList new48() /* reduce AChamadaFuncao */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new48() /* reduce AChamadaFuncao */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList4 = (ArrayList) pop();
-        ArrayList nodeArrayList3 = (ArrayList) pop();
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList4 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
+            // Block
         TIdfuncao tidfuncaoNode2;
-        TypedLinkedList listNode4 = new TypedLinkedList();
+        LinkedList<Object> listNode4 = new LinkedList<Object>();
         tidfuncaoNode2 = (TIdfuncao)nodeArrayList1.get(0);
         {
-        TypedLinkedList listNode3 = new TypedLinkedList();
-        listNode3 = (TypedLinkedList)nodeArrayList3.get(0);
+            // Block
+        LinkedList<Object> listNode3 = new LinkedList<Object>();
+        listNode3 = (LinkedList)nodeArrayList3.get(0);
 	if(listNode3 != null)
 	{
 	  listNode4.addAll(listNode3);
@@ -1584,12 +1681,14 @@ public class Parser
 
 
 
-    ArrayList new49() /* reduce ASemArgsDefListaArgs */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new49() /* reduce ASemArgsDefListaArgs */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        TypedLinkedList listNode1 = new TypedLinkedList();
+        LinkedList<Object> listNode1 = new LinkedList<Object>();
         {
+            // Block
         }
 	nodeList.add(listNode1);
         return nodeList;
@@ -1597,13 +1696,15 @@ public class Parser
 
 
 
-    ArrayList new50() /* reduce AAcomargsdeflistaargs1DefListaArgs */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new50() /* reduce AAcomargsdeflistaargs1DefListaArgs */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
-        TypedLinkedList listNode2 = new TypedLinkedList();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
+        LinkedList<Object> listNode2 = new LinkedList<Object>();
         {
+            // Block
         PExp pexpNode1;
         pexpNode1 = (PExp)nodeArrayList1.get(0);
 	if(pexpNode1 != null)
@@ -1617,18 +1718,20 @@ public class Parser
 
 
 
-    ArrayList new51() /* reduce AAcomargsdeflistaargs2DefListaArgs */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new51() /* reduce AAcomargsdeflistaargs2DefListaArgs */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
-        TypedLinkedList listNode3 = new TypedLinkedList();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
+        LinkedList<Object> listNode3 = new LinkedList<Object>();
         {
+            // Block
         PExp pexpNode1;
-        TypedLinkedList listNode2 = new TypedLinkedList();
+        LinkedList<Object> listNode2 = new LinkedList<Object>();
         pexpNode1 = (PExp)nodeArrayList1.get(0);
-        listNode2 = (TypedLinkedList)nodeArrayList2.get(0);
+        listNode2 = (LinkedList)nodeArrayList2.get(0);
 	if(pexpNode1 != null)
 	{
 	  listNode3.add(pexpNode1);
@@ -1644,12 +1747,13 @@ public class Parser
 
 
 
-    ArrayList new52() /* reduce ARestoArgs */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new52() /* reduce ARestoArgs */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         pexpNode1 = (PExp)nodeArrayList2.get(0);
 	nodeList.add(pexpNode1);
@@ -1658,11 +1762,12 @@ public class Parser
 
 
 
-    ArrayList new53() /* reduce AExpArg */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new53() /* reduce AExpArg */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         pexpNode1 = (PExp)nodeArrayList1.get(0);
 	nodeList.add(pexpNode1);
@@ -1671,13 +1776,15 @@ public class Parser
 
 
 
-    ArrayList new54() /* reduce AIdfuncaoArg */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new54() /* reduce AIdfuncaoArg */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
+            // Block
         TIdfuncao tidfuncaoNode2;
         tidfuncaoNode2 = (TIdfuncao)nodeArrayList1.get(0);
 
@@ -1689,21 +1796,24 @@ public class Parser
 
 
 
-    ArrayList new55() /* reduce ABlocoExp */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new55() /* reduce ABlocoExp */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList4 = (ArrayList) pop();
-        ArrayList nodeArrayList3 = (ArrayList) pop();
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList4 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
-        TypedLinkedList listNode3 = new TypedLinkedList();
+            // Block
+        LinkedList<Object> listNode3 = new LinkedList<Object>();
         PExp pexpNode4;
         {
-        TypedLinkedList listNode2 = new TypedLinkedList();
-        listNode2 = (TypedLinkedList)nodeArrayList2.get(0);
+            // Block
+        LinkedList<Object> listNode2 = new LinkedList<Object>();
+        listNode2 = (LinkedList)nodeArrayList2.get(0);
 	if(listNode2 != null)
 	{
 	  listNode3.addAll(listNode2);
@@ -1719,21 +1829,24 @@ public class Parser
 
 
 
-    ArrayList new56() /* reduce ADefGuarda */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new56() /* reduce ADefGuarda */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList4 = (ArrayList) pop();
-        ArrayList nodeArrayList3 = (ArrayList) pop();
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList4 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         {
-        TypedLinkedList listNode3 = new TypedLinkedList();
+            // Block
+        LinkedList<Object> listNode3 = new LinkedList<Object>();
         PExp pexpNode4;
         {
-        TypedLinkedList listNode2 = new TypedLinkedList();
-        listNode2 = (TypedLinkedList)nodeArrayList2.get(0);
+            // Block
+        LinkedList<Object> listNode2 = new LinkedList<Object>();
+        listNode2 = (LinkedList)nodeArrayList2.get(0);
 	if(listNode2 != null)
 	{
 	  listNode3.addAll(listNode2);
@@ -1749,16 +1862,18 @@ public class Parser
 
 
 
-    ArrayList new57() /* reduce AExpGuarda */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new57() /* reduce AExpGuarda */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList4 = (ArrayList) pop();
-        ArrayList nodeArrayList3 = (ArrayList) pop();
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList4 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExpGuarda pexpguardaNode1;
         {
+            // Block
         PExp pexpNode2;
         PExp pexpNode3;
         pexpNode2 = (PExp)nodeArrayList2.get(0);
@@ -1772,14 +1887,15 @@ public class Parser
 
 
 
-    ArrayList new58() /* reduce AGuardaCasoPadrao */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new58() /* reduce AGuardaCasoPadrao */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList4 = (ArrayList) pop();
-        ArrayList nodeArrayList3 = (ArrayList) pop();
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList4 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PExp pexpNode1;
         pexpNode1 = (PExp)nodeArrayList4.get(0);
 	nodeList.add(pexpNode1);
@@ -1788,19 +1904,21 @@ public class Parser
 
 
 
-    ArrayList new59() /* reduce ADefConst */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new59() /* reduce ADefConst */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList7 = (ArrayList) pop();
-        ArrayList nodeArrayList6 = (ArrayList) pop();
-        ArrayList nodeArrayList5 = (ArrayList) pop();
-        ArrayList nodeArrayList4 = (ArrayList) pop();
-        ArrayList nodeArrayList3 = (ArrayList) pop();
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList7 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList6 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList5 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList4 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PDefConst pdefconstNode1;
         {
+            // Block
         PTipo ptipoNode2;
         TIdconst tidconstNode3;
         PExp pexpNode4;
@@ -1816,13 +1934,15 @@ public class Parser
 
 
 
-    ArrayList new60() /* reduce ATipoNumeroDefTipo */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new60() /* reduce ATipoNumeroDefTipo */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PTipo ptipoNode1;
         {
+            // Block
 
         ptipoNode1 = new ANumeroTipo();
         }
@@ -1832,13 +1952,15 @@ public class Parser
 
 
 
-    ArrayList new61() /* reduce ATipoBooleanoDefTipo */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new61() /* reduce ATipoBooleanoDefTipo */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
         PTipo ptipoNode1;
         {
+            // Block
 
         ptipoNode1 = new ABooleanoTipo();
         }
@@ -1848,13 +1970,15 @@ public class Parser
 
 
 
-    ArrayList new62() /* reduce ATerminal$DecFuncao */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new62() /* reduce ATerminal$DecFuncao */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
-        TypedLinkedList listNode2 = new TypedLinkedList();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
+        LinkedList<Object> listNode2 = new LinkedList<Object>();
         {
+            // Block
         PDecFuncao pdecfuncaoNode1;
         pdecfuncaoNode1 = (PDecFuncao)nodeArrayList1.get(0);
 	if(pdecfuncaoNode1 != null)
@@ -1868,17 +1992,19 @@ public class Parser
 
 
 
-    ArrayList new63() /* reduce ANonTerminal$DecFuncao */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new63() /* reduce ANonTerminal$DecFuncao */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
-        TypedLinkedList listNode3 = new TypedLinkedList();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
+        LinkedList<Object> listNode3 = new LinkedList<Object>();
         {
-        TypedLinkedList listNode1 = new TypedLinkedList();
+            // Block
+        LinkedList<Object> listNode1 = new LinkedList<Object>();
         PDecFuncao pdecfuncaoNode2;
-        listNode1 = (TypedLinkedList)nodeArrayList1.get(0);
+        listNode1 = (LinkedList)nodeArrayList1.get(0);
         pdecfuncaoNode2 = (PDecFuncao)nodeArrayList2.get(0);
 	if(listNode1 != null)
 	{
@@ -1895,13 +2021,15 @@ public class Parser
 
 
 
-    ArrayList new64() /* reduce ATerminal$RestoParametros */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new64() /* reduce ATerminal$RestoParametros */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
-        TypedLinkedList listNode2 = new TypedLinkedList();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
+        LinkedList<Object> listNode2 = new LinkedList<Object>();
         {
+            // Block
         PParam pparamNode1;
         pparamNode1 = (PParam)nodeArrayList1.get(0);
 	if(pparamNode1 != null)
@@ -1915,17 +2043,19 @@ public class Parser
 
 
 
-    ArrayList new65() /* reduce ANonTerminal$RestoParametros */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new65() /* reduce ANonTerminal$RestoParametros */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
-        TypedLinkedList listNode3 = new TypedLinkedList();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
+        LinkedList<Object> listNode3 = new LinkedList<Object>();
         {
-        TypedLinkedList listNode1 = new TypedLinkedList();
+            // Block
+        LinkedList<Object> listNode1 = new LinkedList<Object>();
         PParam pparamNode2;
-        listNode1 = (TypedLinkedList)nodeArrayList1.get(0);
+        listNode1 = (LinkedList)nodeArrayList1.get(0);
         pparamNode2 = (PParam)nodeArrayList2.get(0);
 	if(listNode1 != null)
 	{
@@ -1942,13 +2072,15 @@ public class Parser
 
 
 
-    ArrayList new66() /* reduce ATerminal$RestoParametrosAssinatura */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new66() /* reduce ATerminal$RestoParametrosAssinatura */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
-        TypedLinkedList listNode2 = new TypedLinkedList();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
+        LinkedList<Object> listNode2 = new LinkedList<Object>();
         {
+            // Block
         PParam pparamNode1;
         pparamNode1 = (PParam)nodeArrayList1.get(0);
 	if(pparamNode1 != null)
@@ -1962,17 +2094,19 @@ public class Parser
 
 
 
-    ArrayList new67() /* reduce ANonTerminal$RestoParametrosAssinatura */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new67() /* reduce ANonTerminal$RestoParametrosAssinatura */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
-        TypedLinkedList listNode3 = new TypedLinkedList();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
+        LinkedList<Object> listNode3 = new LinkedList<Object>();
         {
-        TypedLinkedList listNode1 = new TypedLinkedList();
+            // Block
+        LinkedList<Object> listNode1 = new LinkedList<Object>();
         PParam pparamNode2;
-        listNode1 = (TypedLinkedList)nodeArrayList1.get(0);
+        listNode1 = (LinkedList)nodeArrayList1.get(0);
         pparamNode2 = (PParam)nodeArrayList2.get(0);
 	if(listNode1 != null)
 	{
@@ -1989,13 +2123,15 @@ public class Parser
 
 
 
-    ArrayList new68() /* reduce ATerminal$RestoArgs */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new68() /* reduce ATerminal$RestoArgs */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
-        TypedLinkedList listNode2 = new TypedLinkedList();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
+        LinkedList<Object> listNode2 = new LinkedList<Object>();
         {
+            // Block
         PExp pexpNode1;
         pexpNode1 = (PExp)nodeArrayList1.get(0);
 	if(pexpNode1 != null)
@@ -2009,17 +2145,19 @@ public class Parser
 
 
 
-    ArrayList new69() /* reduce ANonTerminal$RestoArgs */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new69() /* reduce ANonTerminal$RestoArgs */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
-        TypedLinkedList listNode3 = new TypedLinkedList();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
+        LinkedList<Object> listNode3 = new LinkedList<Object>();
         {
-        TypedLinkedList listNode1 = new TypedLinkedList();
+            // Block
+        LinkedList<Object> listNode1 = new LinkedList<Object>();
         PExp pexpNode2;
-        listNode1 = (TypedLinkedList)nodeArrayList1.get(0);
+        listNode1 = (LinkedList)nodeArrayList1.get(0);
         pexpNode2 = (PExp)nodeArrayList2.get(0);
 	if(listNode1 != null)
 	{
@@ -2036,13 +2174,15 @@ public class Parser
 
 
 
-    ArrayList new70() /* reduce ATerminal$DefConst */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new70() /* reduce ATerminal$DefConst */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
-        TypedLinkedList listNode2 = new TypedLinkedList();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
+        LinkedList<Object> listNode2 = new LinkedList<Object>();
         {
+            // Block
         PDefConst pdefconstNode1;
         pdefconstNode1 = (PDefConst)nodeArrayList1.get(0);
 	if(pdefconstNode1 != null)
@@ -2056,17 +2196,19 @@ public class Parser
 
 
 
-    ArrayList new71() /* reduce ANonTerminal$DefConst */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new71() /* reduce ANonTerminal$DefConst */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
-        TypedLinkedList listNode3 = new TypedLinkedList();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
+        LinkedList<Object> listNode3 = new LinkedList<Object>();
         {
-        TypedLinkedList listNode1 = new TypedLinkedList();
+            // Block
+        LinkedList<Object> listNode1 = new LinkedList<Object>();
         PDefConst pdefconstNode2;
-        listNode1 = (TypedLinkedList)nodeArrayList1.get(0);
+        listNode1 = (LinkedList)nodeArrayList1.get(0);
         pdefconstNode2 = (PDefConst)nodeArrayList2.get(0);
 	if(listNode1 != null)
 	{
@@ -2083,13 +2225,15 @@ public class Parser
 
 
 
-    ArrayList new72() /* reduce ATerminal$ExpGuarda */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new72() /* reduce ATerminal$ExpGuarda */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList1 = (ArrayList) pop();
-        TypedLinkedList listNode2 = new TypedLinkedList();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
+        LinkedList<Object> listNode2 = new LinkedList<Object>();
         {
+            // Block
         PExpGuarda pexpguardaNode1;
         pexpguardaNode1 = (PExpGuarda)nodeArrayList1.get(0);
 	if(pexpguardaNode1 != null)
@@ -2103,17 +2247,19 @@ public class Parser
 
 
 
-    ArrayList new73() /* reduce ANonTerminal$ExpGuarda */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    ArrayList<Object> new73() /* reduce ANonTerminal$ExpGuarda */
     {
-        ArrayList nodeList = new ArrayList();
+        @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
-        ArrayList nodeArrayList2 = (ArrayList) pop();
-        ArrayList nodeArrayList1 = (ArrayList) pop();
-        TypedLinkedList listNode3 = new TypedLinkedList();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
+        @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
+        LinkedList<Object> listNode3 = new LinkedList<Object>();
         {
-        TypedLinkedList listNode1 = new TypedLinkedList();
+            // Block
+        LinkedList<Object> listNode1 = new LinkedList<Object>();
         PExpGuarda pexpguardaNode2;
-        listNode1 = (TypedLinkedList)nodeArrayList1.get(0);
+        listNode1 = (LinkedList)nodeArrayList1.get(0);
         pexpguardaNode2 = (PExpGuarda)nodeArrayList2.get(0);
 	if(listNode1 != null)
 	{
@@ -2355,16 +2501,16 @@ public class Parser
 
             // read actionTable
             int length = s.readInt();
-            actionTable = new int[length][][];
-            for(int i = 0; i < actionTable.length; i++)
+            Parser.actionTable = new int[length][][];
+            for(int i = 0; i < Parser.actionTable.length; i++)
             {
                 length = s.readInt();
-                actionTable[i] = new int[length][3];
-                for(int j = 0; j < actionTable[i].length; j++)
+                Parser.actionTable[i] = new int[length][3];
+                for(int j = 0; j < Parser.actionTable[i].length; j++)
                 {
                 for(int k = 0; k < 3; k++)
                 {
-                    actionTable[i][j][k] = s.readInt();
+                    Parser.actionTable[i][j][k] = s.readInt();
                 }
                 }
             }

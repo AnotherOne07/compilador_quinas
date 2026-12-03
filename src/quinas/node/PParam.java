@@ -4,4 +4,5 @@ package quinas.node;
 
 public abstract class PParam extends Node
 {
+    // Empty body
 }

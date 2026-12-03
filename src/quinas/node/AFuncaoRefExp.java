@@ -2,29 +2,34 @@
 
 package quinas.node;
 
-import java.util.*;
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class AFuncaoRefExp extends PExp
 {
     private TIdfuncao _idfuncao_;
 
     public AFuncaoRefExp()
     {
+        // Constructor
     }
 
     public AFuncaoRefExp(
-        TIdfuncao _idfuncao_)
+        @SuppressWarnings("hiding") TIdfuncao _idfuncao_)
     {
+        // Constructor
         setIdfuncao(_idfuncao_);
 
     }
+
+    @Override
     public Object clone()
     {
         return new AFuncaoRefExp(
-            (TIdfuncao) cloneNode(_idfuncao_));
+            cloneNode(this._idfuncao_));
     }
 
+    @Override
     public void apply(Switch sw)
     {
         ((Analysis) sw).caseAFuncaoRefExp(this);
@@ -32,14 +37,14 @@ public final class AFuncaoRefExp extends PExp
 
     public TIdfuncao getIdfuncao()
     {
-        return _idfuncao_;
+        return this._idfuncao_;
     }
 
     public void setIdfuncao(TIdfuncao node)
     {
-        if(_idfuncao_ != null)
+        if(this._idfuncao_ != null)
         {
-            _idfuncao_.parent(null);
+            this._idfuncao_.parent(null);
         }
 
         if(node != null)
@@ -52,32 +57,39 @@ public final class AFuncaoRefExp extends PExp
             node.parent(this);
         }
 
-        _idfuncao_ = node;
+        this._idfuncao_ = node;
     }
 
+    @Override
     public String toString()
     {
         return ""
-            + toString(_idfuncao_);
+            + toString(this._idfuncao_);
     }
 
-    void removeChild(Node child)
+    @Override
+    void removeChild(@SuppressWarnings("unused") Node child)
     {
-        if(_idfuncao_ == child)
+        // Remove child
+        if(this._idfuncao_ == child)
         {
-            _idfuncao_ = null;
+            this._idfuncao_ = null;
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 
-    void replaceChild(Node oldChild, Node newChild)
+    @Override
+    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
-        if(_idfuncao_ == oldChild)
+        // Replace child
+        if(this._idfuncao_ == oldChild)
         {
             setIdfuncao((TIdfuncao) newChild);
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 }

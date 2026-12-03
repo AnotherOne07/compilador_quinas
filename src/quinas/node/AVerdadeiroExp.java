@@ -2,29 +2,34 @@
 
 package quinas.node;
 
-import java.util.*;
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class AVerdadeiroExp extends PExp
 {
     private TLitV _litV_;
 
     public AVerdadeiroExp()
     {
+        // Constructor
     }
 
     public AVerdadeiroExp(
-        TLitV _litV_)
+        @SuppressWarnings("hiding") TLitV _litV_)
     {
+        // Constructor
         setLitV(_litV_);
 
     }
+
+    @Override
     public Object clone()
     {
         return new AVerdadeiroExp(
-            (TLitV) cloneNode(_litV_));
+            cloneNode(this._litV_));
     }
 
+    @Override
     public void apply(Switch sw)
     {
         ((Analysis) sw).caseAVerdadeiroExp(this);
@@ -32,14 +37,14 @@ public final class AVerdadeiroExp extends PExp
 
     public TLitV getLitV()
     {
-        return _litV_;
+        return this._litV_;
     }
 
     public void setLitV(TLitV node)
     {
-        if(_litV_ != null)
+        if(this._litV_ != null)
         {
-            _litV_.parent(null);
+            this._litV_.parent(null);
         }
 
         if(node != null)
@@ -52,32 +57,39 @@ public final class AVerdadeiroExp extends PExp
             node.parent(this);
         }
 
-        _litV_ = node;
+        this._litV_ = node;
     }
 
+    @Override
     public String toString()
     {
         return ""
-            + toString(_litV_);
+            + toString(this._litV_);
     }
 
-    void removeChild(Node child)
+    @Override
+    void removeChild(@SuppressWarnings("unused") Node child)
     {
-        if(_litV_ == child)
+        // Remove child
+        if(this._litV_ == child)
         {
-            _litV_ = null;
+            this._litV_ = null;
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 
-    void replaceChild(Node oldChild, Node newChild)
+    @Override
+    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
-        if(_litV_ == oldChild)
+        // Replace child
+        if(this._litV_ == oldChild)
         {
             setLitV((TLitV) newChild);
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 }

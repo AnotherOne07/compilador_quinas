@@ -4,6 +4,7 @@ package quinas.node;
 
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class TEspacos extends Token
 {
     public TEspacos(String text)
@@ -18,11 +19,13 @@ public final class TEspacos extends Token
         setPos(pos);
     }
 
+    @Override
     public Object clone()
     {
       return new TEspacos(getText(), getLine(), getPos());
     }
 
+    @Override
     public void apply(Switch sw)
     {
         ((Analysis) sw).caseTEspacos(this);

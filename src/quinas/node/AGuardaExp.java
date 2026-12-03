@@ -5,60 +5,78 @@ package quinas.node;
 import java.util.*;
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class AGuardaExp extends PExp
 {
-    private final LinkedList _casos_ = new TypedLinkedList(new Casos_Cast());
+    private final LinkedList<PExpGuarda> _casos_ = new LinkedList<PExpGuarda>();
     private PExp _padrao_;
 
     public AGuardaExp()
     {
+        // Constructor
     }
 
     public AGuardaExp(
-        List _casos_,
-        PExp _padrao_)
+        @SuppressWarnings("hiding") List<?> _casos_,
+        @SuppressWarnings("hiding") PExp _padrao_)
     {
-        {
-            this._casos_.clear();
-            this._casos_.addAll(_casos_);
-        }
+        // Constructor
+        setCasos(_casos_);
 
         setPadrao(_padrao_);
 
     }
+
+    @Override
     public Object clone()
     {
         return new AGuardaExp(
-            cloneList(_casos_),
-            (PExp) cloneNode(_padrao_));
+            cloneList(this._casos_),
+            cloneNode(this._padrao_));
     }
 
+    @Override
     public void apply(Switch sw)
     {
         ((Analysis) sw).caseAGuardaExp(this);
     }
 
-    public LinkedList getCasos()
+    public LinkedList<PExpGuarda> getCasos()
     {
-        return _casos_;
+        return this._casos_;
     }
 
-    public void setCasos(List list)
+    public void setCasos(List<?> list)
     {
-        _casos_.clear();
-        _casos_.addAll(list);
+        for(PExpGuarda e : this._casos_)
+        {
+            e.parent(null);
+        }
+        this._casos_.clear();
+
+        for(Object obj_e : list)
+        {
+            PExpGuarda e = (PExpGuarda) obj_e;
+            if(e.parent() != null)
+            {
+                e.parent().removeChild(e);
+            }
+
+            e.parent(this);
+            this._casos_.add(e);
+        }
     }
 
     public PExp getPadrao()
     {
-        return _padrao_;
+        return this._padrao_;
     }
 
     public void setPadrao(PExp node)
     {
-        if(_padrao_ != null)
+        if(this._padrao_ != null)
         {
-            _padrao_.parent(null);
+            this._padrao_.parent(null);
         }
 
         if(node != null)
@@ -71,40 +89,47 @@ public final class AGuardaExp extends PExp
             node.parent(this);
         }
 
-        _padrao_ = node;
+        this._padrao_ = node;
     }
 
+    @Override
     public String toString()
     {
         return ""
-            + toString(_casos_)
-            + toString(_padrao_);
+            + toString(this._casos_)
+            + toString(this._padrao_);
     }
 
-    void removeChild(Node child)
+    @Override
+    void removeChild(@SuppressWarnings("unused") Node child)
     {
-        if(_casos_.remove(child))
+        // Remove child
+        if(this._casos_.remove(child))
         {
             return;
         }
 
-        if(_padrao_ == child)
+        if(this._padrao_ == child)
         {
-            _padrao_ = null;
+            this._padrao_ = null;
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 
-    void replaceChild(Node oldChild, Node newChild)
+    @Override
+    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
-        for(ListIterator i = _casos_.listIterator(); i.hasNext();)
+        // Replace child
+        for(ListIterator<PExpGuarda> i = this._casos_.listIterator(); i.hasNext();)
         {
             if(i.next() == oldChild)
             {
                 if(newChild != null)
                 {
-                    i.set(newChild);
+                    i.set((PExpGuarda) newChild);
+                    newChild.parent(this);
                     oldChild.parent(null);
                     return;
                 }
@@ -115,33 +140,12 @@ public final class AGuardaExp extends PExp
             }
         }
 
-        if(_padrao_ == oldChild)
+        if(this._padrao_ == oldChild)
         {
             setPadrao((PExp) newChild);
             return;
         }
 
-    }
-
-    private class Casos_Cast implements Cast
-    {
-        public Object cast(Object o)
-        {
-            PExpGuarda node = (PExpGuarda) o;
-
-            if((node.parent() != null) &&
-                (node.parent() != AGuardaExp.this))
-            {
-                node.parent().removeChild(node);
-            }
-
-            if((node.parent() == null) ||
-                (node.parent() != AGuardaExp.this))
-            {
-                node.parent(AGuardaExp.this);
-            }
-
-            return node;
-        }
+        throw new RuntimeException("Not a child.");
     }
 }

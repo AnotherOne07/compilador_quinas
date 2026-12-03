@@ -2,29 +2,34 @@
 
 package quinas.node;
 
-import java.util.*;
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class AIdExp extends PExp
 {
     private TId _id_;
 
     public AIdExp()
     {
+        // Constructor
     }
 
     public AIdExp(
-        TId _id_)
+        @SuppressWarnings("hiding") TId _id_)
     {
+        // Constructor
         setId(_id_);
 
     }
+
+    @Override
     public Object clone()
     {
         return new AIdExp(
-            (TId) cloneNode(_id_));
+            cloneNode(this._id_));
     }
 
+    @Override
     public void apply(Switch sw)
     {
         ((Analysis) sw).caseAIdExp(this);
@@ -32,14 +37,14 @@ public final class AIdExp extends PExp
 
     public TId getId()
     {
-        return _id_;
+        return this._id_;
     }
 
     public void setId(TId node)
     {
-        if(_id_ != null)
+        if(this._id_ != null)
         {
-            _id_.parent(null);
+            this._id_.parent(null);
         }
 
         if(node != null)
@@ -52,32 +57,39 @@ public final class AIdExp extends PExp
             node.parent(this);
         }
 
-        _id_ = node;
+        this._id_ = node;
     }
 
+    @Override
     public String toString()
     {
         return ""
-            + toString(_id_);
+            + toString(this._id_);
     }
 
-    void removeChild(Node child)
+    @Override
+    void removeChild(@SuppressWarnings("unused") Node child)
     {
-        if(_id_ == child)
+        // Remove child
+        if(this._id_ == child)
         {
-            _id_ = null;
+            this._id_ = null;
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 
-    void replaceChild(Node oldChild, Node newChild)
+    @Override
+    void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
-        if(_id_ == oldChild)
+        // Replace child
+        if(this._id_ == oldChild)
         {
             setId((TId) newChild);
             return;
         }
 
+        throw new RuntimeException("Not a child.");
     }
 }

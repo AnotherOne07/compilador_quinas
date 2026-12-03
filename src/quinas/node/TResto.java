@@ -4,6 +4,7 @@ package quinas.node;
 
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class TResto extends Token
 {
     public TResto(String text)
@@ -18,11 +19,13 @@ public final class TResto extends Token
         setPos(pos);
     }
 
+    @Override
     public Object clone()
     {
       return new TResto(getText(), getLine(), getPos());
     }
 
+    @Override
     public void apply(Switch sw)
     {
         ((Analysis) sw).caseTResto(this);

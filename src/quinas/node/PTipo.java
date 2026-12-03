@@ -4,4 +4,5 @@ package quinas.node;
 
 public abstract class PTipo extends Node
 {
+    // Empty body
 }

@@ -4,6 +4,7 @@ package quinas.node;
 
 import quinas.analysis.*;
 
+@SuppressWarnings("nls")
 public final class TPotencia extends Token
 {
     public TPotencia(String text)
@@ -18,11 +19,13 @@ public final class TPotencia extends Token
         setPos(pos);
     }
 
+    @Override
     public Object clone()
     {
       return new TPotencia(getText(), getLine(), getPos());
     }
 
+    @Override
     public void apply(Switch sw)
     {
         ((Analysis) sw).caseTPotencia(this);

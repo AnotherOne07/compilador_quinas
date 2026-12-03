@@ -7,29 +7,31 @@ import quinas.node.*;
 
 public class AnalysisAdapter implements Analysis
 {
-    private Hashtable in;
-    private Hashtable out;
+    private Hashtable<Node,Object> in;
+    private Hashtable<Node,Object> out;
 
+    @Override
     public Object getIn(Node node)
     {
-        if(in == null)
+        if(this.in == null)
         {
             return null;
         }
 
-        return in.get(node);
+        return this.in.get(node);
     }
 
-    public void setIn(Node node, Object in)
+    @Override
+    public void setIn(Node node, Object o)
     {
         if(this.in == null)
         {
-            this.in = new Hashtable(1);
+            this.in = new Hashtable<Node,Object>(1);
         }
 
-        if(in != null)
+        if(o != null)
         {
-            this.in.put(node, in);
+            this.in.put(node, o);
         }
         else
         {
@@ -37,383 +39,463 @@ public class AnalysisAdapter implements Analysis
         }
     }
 
+    @Override
     public Object getOut(Node node)
     {
-        if(out == null)
+        if(this.out == null)
         {
             return null;
         }
 
-        return out.get(node);
+        return this.out.get(node);
     }
 
-    public void setOut(Node node, Object out)
+    @Override
+    public void setOut(Node node, Object o)
     {
         if(this.out == null)
         {
-            this.out = new Hashtable(1);
+            this.out = new Hashtable<Node,Object>(1);
         }
 
-        if(out != null)
+        if(o != null)
         {
-            this.out.put(node, out);
+            this.out.put(node, o);
         }
         else
         {
             this.out.remove(node);
         }
     }
+
+    @Override
     public void caseStart(Start node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseAPrograma(APrograma node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseADecFuncao(ADecFuncao node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseADefParamIdParam(ADefParamIdParam node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseADefParamFuncaoParam(ADefParamFuncaoParam node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseAOuExp(AOuExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseAEExp(AEExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseAMaiorQueExp(AMaiorQueExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseAMenorQueExp(AMenorQueExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseAIgualExp(AIgualExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseASomaExp(ASomaExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseASubtracaoExp(ASubtracaoExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseAMultiplicacaoExp(AMultiplicacaoExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseADivisaoRealExp(ADivisaoRealExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseADivisaoInteiraExp(ADivisaoInteiraExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseARestoExp(ARestoExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseAPotenciaExp(APotenciaExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseANegativoExp(ANegativoExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseANegacaoExp(ANegacaoExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseARealExp(ARealExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseAInteiroExp(AInteiroExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseAVerdadeiroExp(AVerdadeiroExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseAFalsoExp(AFalsoExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseAIdExp(AIdExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseAIdconstExp(AIdconstExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseAFuncaoRefExp(AFuncaoRefExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseAChamadaExp(AChamadaExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseABlocoExp(ABlocoExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseAGuardaExp(AGuardaExp node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseAExpGuarda(AExpGuarda node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseADefConst(ADefConst node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseANumeroTipo(ANumeroTipo node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseABooleanoTipo(ABooleanoTipo node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTKwNumero(TKwNumero node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTKwBooleano(TKwBooleano node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTLitV(TLitV node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTLitF(TLitF node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTNumeralReal(TNumeralReal node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTNumeralInt(TNumeralInt node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTInicio(TInicio node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTSoma(TSoma node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTSubtracao(TSubtracao node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTMultiplicacao(TMultiplicacao node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTDivisaoInteira(TDivisaoInteira node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTDivisaoReal(TDivisaoReal node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTResto(TResto node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTPotencia(TPotencia node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTMaiorQue(TMaiorQue node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTMenorQue(TMenorQue node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTIgual(TIgual node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTE(TE node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTNao(TNao node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTOu(TOu node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTAbreColchete(TAbreColchete node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTFechaColchete(TFechaColchete node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTAbreAgrupamento(TAbreAgrupamento node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTFechaAgrupamento(TFechaAgrupamento node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTDoisPontos(TDoisPontos node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTSeparador(TSeparador node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTGuarda(TGuarda node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTAtribuicao(TAtribuicao node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTCasoPadrao(TCasoPadrao node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTIdconst(TIdconst node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTIdfuncao(TIdfuncao node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTId(TId node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTComentarioBloco(TComentarioBloco node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTComentarioLinha(TComentarioLinha node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTEspacos(TEspacos node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseTQuebra(TQuebra node)
     {
         defaultCase(node);
     }
 
+    @Override
     public void caseEOF(EOF node)
     {
         defaultCase(node);
     }
 
-    public void defaultCase(Node node)
+    @Override
+    public void caseInvalidToken(InvalidToken node)
     {
+        defaultCase(node);
+    }
+
+    public void defaultCase(@SuppressWarnings("unused") Node node)
+    {
+        // do nothing
     }
 }
