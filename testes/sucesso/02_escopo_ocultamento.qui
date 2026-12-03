@@ -1,0 +1,22 @@
+-- Escopos aninhados, ocultamento temporário de constante e restauracao apos pop()
+
+[ numero TesteOcultamento [numero base] :
+ [
+    [
+        [ numero FATOR [10] ]
+        [
+            [ booleano FATOR [V] ] -- oculta FATOR (numero) do bloco externo
+            [
+                || FATOR = 5
+                || # = 0
+            ]
+        ] + FATOR + base -- aqui o bloco interno ja saiu da pilha FATOR volta a ser numero
+    ]
+ ]
+]
+
+++ [ numero Principal [] :
+ [
+    TesteOcultamento[2,5]
+ ]
+]

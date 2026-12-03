@@ -1,0 +1,9 @@
+-- Guarda com tipos incompativeis (int e booleano)
+++ [ numero Principal [numero valor] :
+ [
+    [
+        || <valor >> 0> = 10
+        || # = F
+    ]
+ ]
+]

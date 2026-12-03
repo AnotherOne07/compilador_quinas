@@ -1,0 +1,6 @@
+-- valorB nao declarado
+++ [ numero Principal [numero valorA] :
+ [
+    valorA + valorB
+ ]
+]

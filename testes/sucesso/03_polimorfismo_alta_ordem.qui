@@ -1,0 +1,35 @@
+-- Polimorfismo (==, guardas, -), funcoes predefinidas e alta ordem
+
+[ booleano ComparaBooleanos [booleano valorA | booleano valorB] :
+ [
+    <valorA == valorB> ^ ¬F
+ ]
+]
+
+[ numero MaiorValor [numero valorA | numero valorB] :
+ [
+    [
+        || <valorA >> valorB> = valorA
+        || # = valorB
+    ]
+ ]
+]
+
+[ numero AplicaOperador [numero valorA | numero valorB | numero Operador[numero | numero]] :
+ [
+    Operador[valorA | valorB]
+ ]
+]
+
+++ [ numero Principal [] :
+ [
+    [
+        [ booleano IGUAIS [ComparaBooleanos[V | V]] ]
+        [ numero BASE [10] ]
+        [
+            || IGUAIS = AplicaOperador[BASE | 20,5 | MaiorValor] + Seno[1,57] + Logaritmo[100]
+            || # = -BASE
+        ]
+    ]
+ ]
+]

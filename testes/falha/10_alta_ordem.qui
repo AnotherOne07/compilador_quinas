@@ -1,0 +1,18 @@
+-- Argumento 3 incompativel na chamada Aplica
+[ booleano EhMaior [numero valorA | numero valorB] :
+ [
+    valorA >> valorB
+ ]
+]
+
+[ numero Aplica [numero valorA | numero valorB | numero Operador[numero | numero]] :
+ [
+    Operador[valorA | valorB]
+ ]
+]
+
+++ [ numero Principal [] :
+ [
+    Aplica[10 | 5 | EhMaior]
+ ]
+]

@@ -1,0 +1,9 @@
+-- TAXA usada na propria expressao de inicializacao
+++ [ numero Principal [] :
+ [
+    [
+        [ numero TAXA [TAXA + 1] ]
+        TAXA
+    ]
+ ]
+]

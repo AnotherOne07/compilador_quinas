@@ -1,0 +1,10 @@
+-- TAXA redeclarada no mesmo bloco
+++ [ numero Principal [] :
+ [
+    [
+        [ numero TAXA [2] ]
+        [ numero TAXA [5] ]
+        TAXA
+    ]
+ ]
+]

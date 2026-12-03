@@ -1,0 +1,22 @@
+-- Recursao, chamada a funcao declarada abaixo e coercao inteiro para real
+
+++ [ numero Principal [] :
+ [
+    Fatorial[5] + Dobro[2,5] + 0b0100
+ ]
+]
+
+[ numero Fatorial [numero num] :
+ [
+    [
+        || <num == 0> = 1
+        || # = num . Fatorial[num - 1]
+    ]
+ ]
+]
+
+[ numero Dobro [numero valor] :
+ [
+    valor . 2
+ ]
+]
