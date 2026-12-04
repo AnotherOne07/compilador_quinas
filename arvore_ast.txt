@@ -1,14 +1,78 @@
 Start
   | APrograma
   |   | ADecFuncao
-  |   |   | ++  (TInicio)
-  |   |   | ANumeroTipo
-  |   |   | Pi  (TIdfuncao)
-  |   |   | ABlocoExp
-  |   |   |   | ADefConst
+  |   |   | ABooleanoTipo
+  |   |   | Maior  (TIdfuncao)
+  |   |   | ADefParamIdParam
+  |   |   |   | ANumeroTipo
+  |   |   |   | arga  (TId)
+  |   |   | ADefParamIdParam
+  |   |   |   | ANumeroTipo
+  |   |   |   | argb  (TId)
+  |   |   | AMaiorQueExp
+  |   |   |   | AIdExp
+  |   |   |   |   | arga  (TId)
+  |   |   |   | AIdExp
+  |   |   |   |   | argb  (TId)
+  |   | ADecFuncao
+  |   |   | ABooleanoTipo
+  |   |   | Menor  (TIdfuncao)
+  |   |   | ADefParamIdParam
+  |   |   |   | ANumeroTipo
+  |   |   |   | arga  (TId)
+  |   |   | ADefParamIdParam
+  |   |   |   | ANumeroTipo
+  |   |   |   | argb  (TId)
+  |   |   | AMenorQueExp
+  |   |   |   | AIdExp
+  |   |   |   |   | arga  (TId)
+  |   |   |   | AIdExp
+  |   |   |   |   | argb  (TId)
+  |   | ADecFuncao
+  |   |   | ABooleanoTipo
+  |   |   | Igual  (TIdfuncao)
+  |   |   | ADefParamIdParam
+  |   |   |   | ANumeroTipo
+  |   |   |   | arga  (TId)
+  |   |   | ADefParamIdParam
+  |   |   |   | ANumeroTipo
+  |   |   |   | argb  (TId)
+  |   |   | AIgualExp
+  |   |   |   | AIdExp
+  |   |   |   |   | arga  (TId)
+  |   |   |   | AIdExp
+  |   |   |   |   | argb  (TId)
+  |   | ADecFuncao
+  |   |   | ABooleanoTipo
+  |   |   | Compare  (TIdfuncao)
+  |   |   | ADefParamIdParam
+  |   |   |   | ANumeroTipo
+  |   |   |   | arga  (TId)
+  |   |   | ADefParamIdParam
+  |   |   |   | ANumeroTipo
+  |   |   |   | argb  (TId)
+  |   |   | ADefParamFuncaoParam
+  |   |   |   | ABooleanoTipo
+  |   |   |   | Operacao  (TIdfuncao)
+  |   |   |   | ADefParamIdParam
   |   |   |   |   | ANumeroTipo
-  |   |   |   |   | PI  (TIdconst)
-  |   |   |   |   | ARealExp
-  |   |   |   |   |   | 3,14  (TNumeralReal)
-  |   |   |   | AIdconstExp
-  |   |   |   |   | PI  (TIdconst)
+  |   |   |   | ADefParamIdParam
+  |   |   |   |   | ANumeroTipo
+  |   |   | AChamadaExp
+  |   |   |   | Operacao  (TIdfuncao)
+  |   |   |   | AIdExp
+  |   |   |   |   | arga  (TId)
+  |   |   |   | AIdExp
+  |   |   |   |   | argb  (TId)
+  |   | ADecFuncao
+  |   |   | ++  (TInicio)
+  |   |   | ABooleanoTipo
+  |   |   | Principal  (TIdfuncao)
+  |   |   | AChamadaExp
+  |   |   |   | Compare  (TIdfuncao)
+  |   |   |   | AInteiroExp
+  |   |   |   |   | 1  (TNumeralInt)
+  |   |   |   | AInteiroExp
+  |   |   |   |   | 3  (TNumeralInt)
+  |   |   |   | AFuncaoRefExp
+  |   |   |   |   | Igual  (TIdfuncao)
