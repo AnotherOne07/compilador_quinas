@@ -21,7 +21,7 @@ public class Main {
 	public static void main(String[] args) {
 		try {
 			// Usa o arquivo passado por argumento (.qui) ou o arquivo padrao do projeto
-			String file = (args.length > 0) ? args[0] : "expressao.quinas";
+			String file = (args.length > 0) ? args[0] : "expressao.qui";
 
 			Lexer lex = new Lexer(
 					new PushbackReader(new FileReader(file, StandardCharsets.UTF_8), 1024));
