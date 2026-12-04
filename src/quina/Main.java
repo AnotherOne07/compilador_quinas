@@ -7,6 +7,7 @@ import java.io.PrintWriter;
 import java.io.PushbackReader;
 import java.nio.charset.StandardCharsets;
 
+import quina.gerador.GeradorHaskell;
 import quina.semantico.AnalisadorSemantico;
 import quinas.analysis.DepthFirstAdapter;
 import quinas.lexer.Lexer;
@@ -40,11 +41,23 @@ public class Main {
 			System.out.println("AST gravada em: " + outputFile.getAbsolutePath());
 			System.out.println("==========================================================");
 
-			// 2. Executa a Analise Semantica (Etapa 5 - versao enxuta com pilha)
+			// 2. Executa a Analise Semantica 
 			tree.apply(new AnalisadorSemantico());
 			System.out.println("=== ANALISE SEMANTICA CONCLUIDA COM SUCESSO ===");
 
-			// 3. Abre a interface grafica Swing da AST
+			// 3. Executa a Geracao de Codigo Alvo em Haskell
+			GeradorHaskell gerador = new GeradorHaskell();
+			tree.apply(gerador);
+			String hsPath = (args.length > 1) ? args[1] : "saida.hs";
+			File hsFile = new File(hsPath);
+			try (PrintWriter hsWriter = new PrintWriter(new FileWriter(hsFile, StandardCharsets.UTF_8))) {
+				hsWriter.print(gerador.getCodigo());
+			}
+			System.out.println("=== CODIGO HASKELL GERADO COM SUCESSO ===");
+			System.out.println("Arquivo Haskell: " + hsFile.getAbsolutePath());
+			System.out.println("=========================================");
+
+			// 4. Abre a interface grafica Swing da AST
 			try {
 				tree.apply(new ASTDisplay());
 			} catch (java.awt.HeadlessException e) {

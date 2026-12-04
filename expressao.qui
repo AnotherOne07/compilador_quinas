@@ -1,15 +1,22 @@
+-- Escopos aninhados, ocultamento temporário de constante e restauracao apos pop()
 
-[booleano Maior[numero arga | numero argb]: [arga >> argb] ]
-
-
-[booleano Menor[numero arga | numero argb]: [arga << argb] ]
-
-
-[booleano Igual[numero arga | numero argb]: [arga == argb] ]
-
-
-[booleano Compare[ numero arga | numero argb | booleano Operacao[numero|numero] ]: 
-   [ Operacao[arga|argb] ]
+[ numero TesteOcultamento [numero base] :
+ [
+    [
+        [ numero FATOR [10] ]
+        [
+            [ booleano FATOR [V] ] -- oculta FATOR (numero) do bloco externo
+            [
+                || FATOR = 5
+                || # = 0
+            ]
+        ] + FATOR + base -- aqui o bloco interno ja saiu da pilha FATOR volta a ser numero
+    ]
+ ]
 ]
 
-++ [booleano Principal [] : [Compare[ 1 | 3 | Igual]]]
+++ [ numero Principal [] :
+ [
+    TesteOcultamento[2,5]
+ ]
+]
