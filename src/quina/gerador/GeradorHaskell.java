@@ -9,21 +9,29 @@ import quinas.analysis.DepthFirstAdapter;
 import quinas.node.*;
 
 /**
- * Gerador de codigo alvo em Haskell para a linguagem Quinas (Etapa 6).
+ * Gerador de codigo alvo em Haskell para a linguagem Quinas
  * Deve ser executado somente apos a validacao pelo AnalisadorSemantico.
  */
 public class GeradorHaskell extends DepthFirstAdapter {
 
-	private final Map<Node, String> codigo = new HashMap<>();
-	private final StringBuilder saida = new StringBuilder();
+	/**
+	 * controlam o estado da classe
+	 * */
+	private final Map<Node, String> codigo = new HashMap<>(); // salva o código equivalente na linguagem alvo
+	// funciona como um acumulador da string que no fim da execução será o código na linguagem alvo
+	private final StringBuilder saida = new StringBuilder();  
+	// guarda a referência para a ADecFuncao marcada com ++, para que o emitirMain saiba qual função chamar
 	private ADecFuncao funcaoEntrada = null;
 
 	public String getCodigo() {
 		return saida.toString();
 	}
 
-	// Função utilizada para traduzir os tipos primitivos da linguagem quinas
-	// para os 2 tipos "equivalentes" em haskell (Double, Bool)
+	/* Função utilizada para traduzir os tipos primitivos da linguagem quinas
+	 * para os 2 tipos "equivalentes" em haskell (Double, Bool)
+	 * conversão: 	ANumeroTipo -> Double
+	 * 				ABooleanoTipo -> Bool
+	 */
 	private String gerarTipoPrimitivo(PTipo tipo) {
 		return (tipo instanceof ANumeroTipo) ? "Double" : "Bool";
 	}
@@ -162,6 +170,10 @@ public class GeradorHaskell extends DepthFirstAdapter {
 			funcaoEntrada = node;
 		}
 
+		/*
+		 *  A utilização do prefixo fn_ garante que os novos identificadores criados
+		 *  comecem com uma letra minúscula e não ocorra colisão com identificadores da linguagem 
+		 */
 		String nomeFn = "fn_" + node.getIdfuncao().getText().trim();
 		String tipoAssinatura = gerarAssinaturaTipo(node.getParametros(), node.getTipo());
 
