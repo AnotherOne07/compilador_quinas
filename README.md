@@ -303,14 +303,14 @@ Contribuições são muito bem-vindas! Se você tiver sugestões para melhorar o
 <!-- LICENSE -->
 ## Licença
 
-Distribuído sob a licença **[DEFINIR LICENÇA, ex.: MIT]**. Veja o arquivo `LICENSE` para mais informações.
+Distribuído sob a licença **MIT**. Veja o arquivo [LICENSE](LICENSE) para mais informações.
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
 <!-- CONTACT -->
 ## Contato
 
-**[Seu Nome]** - [LinkedIn](https://linkedin.com/in/seu-usuario](https://www.linkedin.com/in/francisco-almir-dos-santos-junior-94843022a/)) - francisco.prosts@gmail.com
+**Francisco Almir dos Santos Junior** - [LinkedIn](https://www.linkedin.com/in/francisco-almir-dos-santos-junior-94843022a/) - francisco.prosts@gmail.com
 
 Link do Projeto: [https://github.com/AnotherOne07/compilador_quinas](https://github.com/AnotherOne07/compilador_quinas)
 
@@ -338,7 +338,7 @@ Link do Projeto: [https://github.com/AnotherOne07/compilador_quinas](https://git
 [license-shield]: https://img.shields.io/github/license/AnotherOne07/compilador_quinas.svg?style=for-the-badge
 [license-url]: https://github.com/AnotherOne07/compilador_quinas/blob/master/LICENSE
 [linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
-[linkedin-url]: https://linkedin.com/in/seu-usuario
+[linkedin-url]: https://www.linkedin.com/in/francisco-almir-dos-santos-junior-94843022a/
 [product-screenshot]: docs/images/screenshot.png
 
 [Java-badge]: https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white
