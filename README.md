@@ -310,7 +310,7 @@ Distribuído sob a licença **[DEFINIR LICENÇA, ex.: MIT]**. Veja o arquivo `LI
 <!-- CONTACT -->
 ## Contato
 
-**[Seu Nome]** - [LinkedIn](https://linkedin.com/in/seu-usuario) - seu.email@exemplo.com
+**[Seu Nome]** - [LinkedIn](https://linkedin.com/in/seu-usuario](https://www.linkedin.com/in/francisco-almir-dos-santos-junior-94843022a/)) - francisco.prosts@gmail.com
 
 Link do Projeto: [https://github.com/AnotherOne07/compilador_quinas](https://github.com/AnotherOne07/compilador_quinas)
 
